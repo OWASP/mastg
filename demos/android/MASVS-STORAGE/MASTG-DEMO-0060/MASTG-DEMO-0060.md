@@ -40,7 +40,7 @@ This test **passes** because sensitive data is stored using `EncryptedSharedPref
 For example, to confirm this, run the following command:
 
 ```sh
-adb shell cat /data/data/org.owasp.mastestapp/shared_prefs/MasSharedPref_Sensitive_Data.xml
+adb shell cat /data/data/org.owasp.mastestapp.mastgdemo0060/shared_prefs/MasSharedPref_Sensitive_Data.xml
 ```
 
 Which returns:

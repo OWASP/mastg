@@ -39,7 +39,7 @@ class MastgTest(private val context: Context) {
                 No deep link processed yet.
 
                 Trigger the unverified App Link with:
-                adb shell am start -n org.owasp.mastestapp/.DeepLinkActivity -a android.intent.action.VIEW -d "https://deeplink.example.com/transfer?amount=100"
+                adb shell am start -n org.owasp.mastestapp.mastgdemo0151/.DeepLinkActivity -a android.intent.action.VIEW -d "https://deeplink.example.com/transfer?amount=100"
 
                 Then press Start again to see the result.
             """.trimIndent()

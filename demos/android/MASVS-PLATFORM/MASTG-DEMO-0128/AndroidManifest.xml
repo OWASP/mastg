@@ -26,11 +26,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="org.owasp.mastestapp.MastgTest$PinEntryActivity"
+            android:name=".MastgTest$PinEntryActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.Light" />
         <activity
-            android:name="org.owasp.mastestapp.MastgTest$SecretActivity"
+            android:name=".MastgTest$SecretActivity"
             android:exported="true"
             android:theme="@android:style/Theme.Material.Light" />
     </application>

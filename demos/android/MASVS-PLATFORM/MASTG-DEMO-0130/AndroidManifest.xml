@@ -26,11 +26,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="org.owasp.mastestapp.MastgTest$VaultActivity"
+            android:name=".MastgTest$VaultActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.Light" />
         <receiver
-            android:name="org.owasp.mastestapp.MastgTest$PasswordResetReceiver"
+            android:name=".MastgTest$PasswordResetReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="org.owasp.mastestapp.RESET_PASSWORD" />
