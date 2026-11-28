@@ -1,4 +1,4 @@
-package org.owasp.mastestapp;
+package org.owasp.mastestapp.mastgdemo0075;
 
 import android.content.Context;
 import java.io.IOException;
@@ -13,7 +13,6 @@ import java.security.Provider;
 import java.security.SecureRandom;
 import java.security.Security;
 import java.security.cert.CertificateException;
-import java.util.Iterator;
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
@@ -23,14 +22,13 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import kotlin.Metadata;
 import kotlin.UByte;
-import kotlin.jvm.internal.ArrayIteratorKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.CharsKt;
 import kotlin.text.Charsets;
 
-/* compiled from: MastgTest.kt */
-@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\u0010\u0012\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\u0006\u001a\u00020\u0007*\u00020\bH\u0002J\u0006\u0010\t\u001a\u00020\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lorg/owasp/mastestapp/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "toHex", "", "", "mastgTest", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
+/* JADX INFO: compiled from: MastgTest.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\u0006\u001a\u00020\u0007*\u00020\bH\u0002J\u0006\u0010\t\u001a\u00020\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u000b\u0012\b\b\f\u0012\u0004\b\u0003\u0010\u0000¨\u0006\n"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0075/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "toHex", "", "", "mastgTest", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class MastgTest {
     public static final int $stable = 8;
     private final Context context;
@@ -90,17 +88,24 @@ public final class MastgTest {
         Intrinsics.checkNotNull(ciphertext2);
         results.append("\n\nCiphertext: " + toHex(ciphertext2) + "\n\n---------------\n");
         StringBuilder builder = new StringBuilder();
-        for (Iterator it = ArrayIteratorKt.iterator(Security.getProviders()); it.hasNext(); it = it) {
-            Provider provider = (Provider) it.next();
+        Provider[] providers = Security.getProviders();
+        Intrinsics.checkNotNullExpressionValue(providers, "getProviders(...)");
+        int length = providers.length;
+        int i = 0;
+        while (i < length) {
+            Provider provider = providers[i];
             Cipher cipherCustom2 = cipherCustom;
             builder.append("provider: " + provider.getName() + " " + provider.getVersion() + " (" + provider.getInfo() + ")\n");
+            i++;
             cipherCustom = cipherCustom2;
             plaintext2 = plaintext2;
             ciphertext2 = ciphertext2;
+            providers = providers;
+            cipher = cipher;
         }
-        String providers = builder.toString();
-        Intrinsics.checkNotNullExpressionValue(providers, "toString(...)");
-        results.append("\n\nProvider list: " + providers + "\n");
+        String providers2 = builder.toString();
+        Intrinsics.checkNotNullExpressionValue(providers2, "toString(...)");
+        results.append("\n\nProvider list: " + providers2 + "\n");
         String string = results.toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         return string;
