@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of KeyguardManager.isDeviceSecure and BiometricManager.canAuthenticate with semgrep
+title: Uses of KeyguardManager.isDeviceSecure and BiometricManager.canAuthenticate with Opengrep
 id: MASTG-DEMO-0028
 code: [kotlin]
 test: MASTG-TEST-0247
@@ -14,7 +14,7 @@ This sample checks if the device has a secure lock screen via `KeyguardManager.i
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-device-passcode-present.yml }}
 
@@ -24,7 +24,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows all usages of APIs related to secure screen lock detection.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -10,7 +10,7 @@ rules:
 
     pattern-either:
         - patterns:
-            - pattern-inside: $M(...){ ... }
+            - pattern-inside: $_(...){ ... }
             - pattern-either:
                 - pattern: Math.random(...)
                 - pattern: (java.util.Random $X).$Y(...)

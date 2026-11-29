@@ -9,7 +9,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.net.Uri;
-import androidx.autofill.HintConstants;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -28,7 +27,7 @@ public final class MastgTest {
     public final String mastgTest() {
         DemoResults r = new DemoResults("0121");
         try {
-            this.context.openOrCreateDatabase(AppointmentDbHelper.DB_NAME, 0, null).close();
+            this.context.openOrCreateDatabase("appointments.db", 0, null).close();
             r.add(Status.FAIL, "Appointment database initialized. Any app can read patient records via: content://org.owasp.mastestapp.appointments/appointments");
             return r.toJson();
         } catch (Exception e) {
@@ -38,7 +37,7 @@ public final class MastgTest {
     }
 
     /* JADX INFO: compiled from: MastgTest.kt */
-    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016J \u0010\n\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0016J@\u0010\u000e\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u00102\u0006\u0010\u0013\u001a\u00020\u00102\u0006\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0015\u001a\u00020\u0010H\u0002Ê\u0001\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0017"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0121/MastgTest$AppointmentDbHelper;", "Landroid/database/sqlite/SQLiteOpenHelper;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "onCreate", "", "db", "Landroid/database/sqlite/SQLiteDatabase;", "onUpgrade", "oldVersion", "", "newVersion", "insert", HintConstants.AUTOFILL_HINT_NAME, "", "dob", "date", "doctor", "diagnosis", "notes", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016J \u0010\n\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0016J@\u0010\u000e\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u00102\u0006\u0010\u0013\u001a\u00020\u00102\u0006\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0015\u001a\u00020\u0010H\u0002Ê\u0001\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0017"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0121/MastgTest$AppointmentDbHelper;", "Landroid/database/sqlite/SQLiteOpenHelper;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "onCreate", "", "db", "Landroid/database/sqlite/SQLiteDatabase;", "onUpgrade", "oldVersion", "", "newVersion", "insert", "name", "", "dob", "date", "doctor", "diagnosis", "notes", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class AppointmentDbHelper extends SQLiteOpenHelper {
         public static final String DB_NAME = "appointments.db";
         public static final int DB_VERSION = 1;
@@ -47,7 +46,7 @@ public final class MastgTest {
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AppointmentDbHelper(Context context) {
-            super(context, DB_NAME, (SQLiteDatabase.CursorFactory) null, 1);
+            super(context, "appointments.db", (SQLiteDatabase.CursorFactory) null, 1);
             Intrinsics.checkNotNullParameter(context, "context");
         }
 
@@ -74,7 +73,7 @@ public final class MastgTest {
             cv.put("doctor", doctor);
             cv.put("diagnosis", diagnosis);
             cv.put("notes", notes);
-            db.insert(TABLE_APPOINTMENTS, null, cv);
+            db.insert("appointments", null, cv);
         }
     }
 
@@ -109,10 +108,10 @@ public final class MastgTest {
             SQLiteDatabase readableDb = appointmentDbHelper.getReadableDatabase();
             switch (MATCHER.match(uri)) {
                 case 1:
-                    return readableDb.query(AppointmentDbHelper.TABLE_APPOINTMENTS, null, null, null, null, null, "_id ASC");
+                    return readableDb.query("appointments", null, null, null, null, null, "_id ASC");
                 case 2:
                     long id = ContentUris.parseId(uri);
-                    return readableDb.query(AppointmentDbHelper.TABLE_APPOINTMENTS, null, "_id=?", new String[]{String.valueOf(id)}, null, null, "_id ASC");
+                    return readableDb.query("appointments", null, "_id=?", new String[]{String.valueOf(id)}, null, null, "_id ASC");
                 default:
                     return null;
             }
@@ -151,8 +150,8 @@ public final class MastgTest {
 
         static {
             UriMatcher uriMatcher = new UriMatcher(-1);
-            uriMatcher.addURI(AUTH, AppointmentDbHelper.TABLE_APPOINTMENTS, 1);
-            uriMatcher.addURI(AUTH, "appointments/#", 2);
+            uriMatcher.addURI("org.owasp.mastestapp.appointments", "appointments", 1);
+            uriMatcher.addURI("org.owasp.mastestapp.appointments", "appointments/#", 2);
             MATCHER = uriMatcher;
         }
     }

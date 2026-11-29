@@ -14,7 +14,7 @@ The snippet below shows sample code that uses the `MediaStore` API to write a fi
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-data-unencrypted-shared-storage-no-user-interaction-apis.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule has identified 2 locations that indicate a use of MediaStore API.
 
-{{ output.txt }}
+{{ output.json }}
 
 The first location is the import statement for the `MediaStore` API and the second location is where the `MediaStore` API is used to write to shared storage.
 

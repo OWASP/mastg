@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Caching UI Elements with semgrep
+title: Uses of Caching UI Elements with Opengrep
 id: MASTG-DEMO-0064
 code: [kotlin]
 test: MASTG-TEST-0258
@@ -20,7 +20,7 @@ A dialog is also created using `AlertDialog.Builder`, and it includes "Sign Up" 
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rule against the sample code. The rule uses a pattern that captures every call to `setInputType` along with its argument.
+Let's run @MASTG-TOOL-0x01 rule against the sample code. The rule uses a pattern that captures every call to `setInputType` along with its argument.
 
 {{ ../../../../rules/mastg-android-keyboard-cache-input-types.yml }}
 
@@ -35,7 +35,7 @@ The rule has detected several instances. For each one, the output shows:
 - The `setInputType` method itself.
 - The argument including the input type value (e.g., `129`).
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

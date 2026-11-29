@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Deep Link Intent Filter Missing android:autoVerify with semgrep
+title: Deep Link Intent Filter Missing android:autoVerify with Opengrep
 id: MASTG-DEMO-0151
 code: [kotlin]
 test: MASTG-TEST-0393
@@ -21,7 +21,7 @@ The App Link is declared in the manifest without `android:autoVerify="true"`:
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed manifest.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed manifest.
 
 {{ ../../../../rules/mastg-android-deeplink-autoverify-missing.yml }}
 
@@ -31,7 +31,7 @@ Let's run our @MASTG-TOOL-0110 rule against the reversed manifest.
 
 The rule flagged the `http` and `https` `<data>` declarations in the `DeepLinkActivity` `<intent-filter>`, which is missing the `android:autoVerify="true"` attribute.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

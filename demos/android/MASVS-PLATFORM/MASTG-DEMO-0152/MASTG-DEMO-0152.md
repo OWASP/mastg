@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Custom URL Scheme Handler Without Input Validation with semgrep
+title: Custom URL Scheme Handler Without Input Validation with Opengrep
 id: MASTG-DEMO-0152
 code: [kotlin]
 test: MASTG-TEST-0394
@@ -21,7 +21,7 @@ The custom URL scheme is declared in the manifest:
 
 ## Steps
 
-Run @MASTG-TOOL-0110 with two rules. The first rule scans the reversed manifest to locate the custom URL scheme declarations and the activity that handles them. The second rule scans the reverse-engineered handler code to locate the deep link handler entry point (`getIntent().getData()`) and where the URI parameters are read (`getQueryParameter`), so they can be reviewed for validation (see @MASTG-TECH-0023).
+Run @MASTG-TOOL-0x01 with two rules. The first rule scans the reversed manifest to locate the custom URL scheme declarations and the activity that handles them. The second rule scans the reverse-engineered handler code to locate the deep link handler entry point (`getIntent().getData()`) and where the URI parameters are read (`getQueryParameter`), so they can be reviewed for validation (see @MASTG-TECH-0023).
 
 {{ ../../../../rules/mastg-android-custom-deeplink-scheme.yml }}
 
@@ -33,7 +33,7 @@ Run @MASTG-TOOL-0110 with two rules. The first rule scans the reversed manifest 
 
 The first rule identified the `mastestapp://transfer` custom URL scheme declared on `DeepLinkActivity`, confirming that any app on the device can reach this handler. The second rule pointed to the handler entry point in `DeepLinkActivity_reversed.java` (the reverse engineered `DeepLinkActivity`), where the incoming URI is read with `getIntent().getData()` (line 24), and to `MastgTest_reversed.java`, where the `amount` query parameter is extracted with `getQueryParameter("amount")` (line 25).
 
-{{ output.txt }}
+{{ output.json }}
 
 Following the URI from the handler entry point, `DeepLinkActivity` (`DeepLinkActivity_reversed.java`) reads it with `getIntent().getData()` and the `amount` parameter is later extracted with `getQueryParameter("amount")` in `MastgTest_reversed.java`, then passed straight to `processTransfer()` without validation.
 

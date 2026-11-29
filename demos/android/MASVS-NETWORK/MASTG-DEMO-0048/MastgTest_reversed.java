@@ -1,7 +1,6 @@
 package org.owasp.mastestapp.mastgdemo0048;
 
 import android.content.Context;
-import androidx.compose.runtime.ComposerKt;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -47,7 +46,7 @@ public final class MastgTest {
                 out.flush();
                 BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 String response = TextStreamsKt.readText(reader);
-                String strSubstring = response.substring(0, Math.min(ComposerKt.invocationKey, response.length()));
+                String strSubstring = response.substring(0, Math.min(200, response.length()));
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 str = "Connection Successful: " + strSubstring;
                 try {

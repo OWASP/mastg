@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Object Deserialization Using Serializable with semgrep
+title: Object Deserialization Using Serializable with Opengrep
 id: MASTG-DEMO-0100
 code: [kotlin]
 test: MASTG-TEST-0337
@@ -31,7 +31,7 @@ This payload causes the app to accept attacker controlled serialized data and re
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-object-deserialization.yml }}
 
@@ -41,7 +41,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The output contains the locations of all `ObjectInputStream.readObject()` usages in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

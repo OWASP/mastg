@@ -1,1 +1,1 @@
-NO_COLOR=true semgrep -c ../../../../rules/mastg-android-custom-deeplink-scheme.yml -c ../../../../rules/mastg-android-deeplink-unvalidated-parameter.yml ./AndroidManifest_reversed.xml ./DeepLinkActivity_reversed.java ./MastgTest_reversed.java --text > output.txt
+opengrep -c ../../../../rules/mastg-android-custom-deeplink-scheme.yml -c ../../../../rules/mastg-android-deeplink-unvalidated-parameter.yml ./AndroidManifest_reversed.xml ./DeepLinkActivity_reversed.java ./MastgTest_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json

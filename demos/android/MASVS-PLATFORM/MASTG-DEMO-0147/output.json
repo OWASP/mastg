@@ -1,0 +1,47 @@
+[
+  {
+    "rule": "mastg-android-pendingintent-mutable",
+    "path": "MastgTest_reversed.java",
+    "lines": "24",
+    "message": "[MASVS-PLATFORM-1] PendingIntent created without FLAG_IMMUTABLE or with FLAG_MUTABLE may be vulnerable to hijacking.",
+    "code": [
+      "PendingIntent.getActivity(this.context, 0, implicitIntent, 134217728);"
+    ],
+    "vars": {
+      "$1": "134217728",
+      "$REQ": "0",
+      "$INTENT": "implicitIntent",
+      "$FLAGS": "134217728"
+    }
+  },
+  {
+    "rule": "mastg-android-pendingintent-mutable",
+    "path": "MastgTest_reversed.java",
+    "lines": "27",
+    "message": "[MASVS-PLATFORM-1] PendingIntent created without FLAG_IMMUTABLE or with FLAG_MUTABLE may be vulnerable to hijacking.",
+    "code": [
+      "PendingIntent.getService(this.context, 1, explicitMutableIntent, 33554432);"
+    ],
+    "vars": {
+      "$1": "33554432",
+      "$REQ": "1",
+      "$INTENT": "explicitMutableIntent",
+      "$FLAGS": "33554432"
+    }
+  },
+  {
+    "rule": "mastg-android-pendingintent-mutable",
+    "path": "MastgTest_reversed.java",
+    "lines": "30",
+    "message": "[MASVS-PLATFORM-1] PendingIntent created without FLAG_IMMUTABLE or with FLAG_MUTABLE may be vulnerable to hijacking.",
+    "code": [
+      "PendingIntent.getBroadcast(this.context, 2, broadcastIntent, 0);"
+    ],
+    "vars": {
+      "$1": "0",
+      "$REQ": "2",
+      "$INTENT": "broadcastIntent",
+      "$FLAGS": "0"
+    }
+  }
+]

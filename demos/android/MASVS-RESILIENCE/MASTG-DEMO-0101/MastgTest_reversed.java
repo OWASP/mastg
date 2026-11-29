@@ -8,7 +8,6 @@ import java.security.NoSuchAlgorithmException;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import kotlin.Metadata;
-import kotlin.UByte;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
@@ -37,20 +36,20 @@ public final class MastgTest {
 
     public final String mastgTest() {
         SharedPreferences prefs = prefs();
-        if (!prefs.contains(KEY_SETUP_COMPLETE)) {
+        if (!prefs.contains("setup_complete")) {
             initializeDemoData();
             return "SETUP DONE.\n\nStored values:\ninsecure = user\nsecure = user\nsecure_hmac = HMAC(user)\n\nRun the app again after editing app_settings.xml.";
         }
-        String insecureRole = loadPlain(KEY_ROLE_INSECURE, "error");
-        String secureRole = loadProtected(KEY_ROLE_SECURE, TAMPERING_DETECTED);
-        return StringsKt.trimIndent("\nStored now:\ninsecure = " + prefs.getString(KEY_ROLE_INSECURE, null) + "\nsecure = " + prefs.getString(KEY_ROLE_SECURE, null) + "\nsecure_hmac = " + prefs.getString(KEY_ROLE_SECURE_HMAC, null) + "\n\nLoaded:\ninsecure = " + insecureRole + "\nsecure = " + secureRole + "\n\nResult:\n" + describeInsecure(insecureRole) + "\n" + describeSecure(secureRole) + "\n");
+        String insecureRole = loadPlain("user_role_insecure", "error");
+        String secureRole = loadProtected("user_role_secure", "tampering_detected");
+        return StringsKt.trimIndent("\nStored now:\ninsecure = " + prefs.getString("user_role_insecure", null) + "\nsecure = " + prefs.getString("user_role_secure", null) + "\nsecure_hmac = " + prefs.getString("user_role_secure_hmac", null) + "\n\nLoaded:\ninsecure = " + insecureRole + "\nsecure = " + secureRole + "\n\nResult:\n" + describeInsecure(insecureRole) + "\n" + describeSecure(secureRole) + "\n");
     }
 
     private final String describeInsecure(String value) {
         if (Intrinsics.areEqual(value, "admin")) {
             return "❌ Insecure check bypassed.";
         }
-        return Intrinsics.areEqual(value, DEFAULT_ROLE) ? "✅ Insecure value unchanged." : "⚠️ Insecure value unexpected.";
+        return Intrinsics.areEqual(value, "user") ? "✅ Insecure value unchanged." : "⚠️ Insecure value unexpected.";
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -69,11 +68,11 @@ public final class MastgTest {
     }
 
     private final void initializeDemoData() {
-        savePlain(KEY_ROLE_INSECURE, DEFAULT_ROLE);
-        saveProtected(KEY_ROLE_SECURE, DEFAULT_ROLE);
+        savePlain("user_role_insecure", "user");
+        saveProtected("user_role_secure", "user");
         SharedPreferences.Editor editorEdit = prefs().edit();
         Intrinsics.checkNotNull(editorEdit);
-        editorEdit.putBoolean(KEY_SETUP_COMPLETE, true);
+        editorEdit.putBoolean("setup_complete", true);
         editorEdit.commit();
     }
 
@@ -82,7 +81,7 @@ public final class MastgTest {
         Intrinsics.checkNotNull(editorEdit);
         editorEdit.putString(key, value);
         editorEdit.commit();
-        Log.d(TAG, "Saved plain value, key=" + key + ", value=" + value);
+        Log.d("MASTG-TEST", "Saved plain value, key=" + key + ", value=" + value);
     }
 
     private final void saveProtected(String key, String value) {
@@ -92,7 +91,7 @@ public final class MastgTest {
         editorEdit.putString(key, value);
         editorEdit.putString(key + "_hmac", hmac);
         editorEdit.commit();
-        Log.d(TAG, "Saved protected value, key=" + key + ", value=" + value + ", hmac=" + hmac);
+        Log.d("MASTG-TEST", "Saved protected value, key=" + key + ", value=" + value + ", hmac=" + hmac);
     }
 
     private final String loadPlain(String key, String defaultValue) {
@@ -112,10 +111,10 @@ public final class MastgTest {
 
     private final String calculateHmac(String data) {
         try {
-            Mac mac = Mac.getInstance(HMAC_ALGORITHM);
-            byte[] bytes = SECRET_KEY.getBytes(Charsets.UTF_8);
+            Mac mac = Mac.getInstance("HmacSHA256");
+            byte[] bytes = "this-is-a-very-secret-key-for-the-demo".getBytes(Charsets.UTF_8);
             Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
-            SecretKeySpec key = new SecretKeySpec(bytes, HMAC_ALGORITHM);
+            SecretKeySpec key = new SecretKeySpec(bytes, "HmacSHA256");
             mac.init(key);
             byte[] bytes2 = data.getBytes(Charsets.UTF_8);
             Intrinsics.checkNotNullExpressionValue(bytes2, "getBytes(...)");
@@ -123,10 +122,10 @@ public final class MastgTest {
             Intrinsics.checkNotNullExpressionValue(bArrDoFinal, "doFinal(...)");
             return bytesToHex(bArrDoFinal);
         } catch (InvalidKeyException e) {
-            Log.e(TAG, "Invalid HMAC key", e);
+            Log.e("MASTG-TEST", "Invalid HMAC key", e);
             return "";
         } catch (NoSuchAlgorithmException e2) {
-            Log.e(TAG, "HMAC algorithm not found", e2);
+            Log.e("MASTG-TEST", "HMAC algorithm not found", e2);
             return "";
         }
     }
@@ -134,7 +133,7 @@ public final class MastgTest {
     private final String bytesToHex(byte[] bytes) {
         StringBuilder result = new StringBuilder(bytes.length * 2);
         for (byte b : bytes) {
-            int i = b & UByte.MAX_VALUE;
+            int i = b & 255;
             result.append("0123456789abcdef".charAt(i >>> 4));
             result.append("0123456789abcdef".charAt(i & 15));
         }
@@ -144,7 +143,7 @@ public final class MastgTest {
     }
 
     private final SharedPreferences prefs() {
-        SharedPreferences sharedPreferences = this.context.getSharedPreferences(PREFS_NAME, 0);
+        SharedPreferences sharedPreferences = this.context.getSharedPreferences("app_settings", 0);
         Intrinsics.checkNotNullExpressionValue(sharedPreferences, "getSharedPreferences(...)");
         return sharedPreferences;
     }

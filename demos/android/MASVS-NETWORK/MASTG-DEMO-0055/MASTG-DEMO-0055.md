@@ -14,7 +14,7 @@ This sample connects to a URL with an subject alternative name that does not mat
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-network-hostname-verification.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule identified one instance of the use of the `HostnameVerifier` in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

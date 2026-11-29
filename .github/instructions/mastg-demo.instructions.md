@@ -248,7 +248,6 @@ Attacker apps are published by OWASP, so they **MUST** be harmless by design and
 - When an API can observe or interact with other apps, restrict it to the sample's package. For example, set `android:packageNames="org.owasp.mastestapp.mastgdemo0122"` in an accessibility service configuration and `packageNames` in `AccessibilityServiceInfo`. If the demo needs to show that a real attacker wouldn't use such a filter, explain it in the "Sample" section instead of removing the filter.
 - Use dummy data only, and tell readers in the "Steps" section to use a test device or emulator and to disable or uninstall the attacker app, and revoke any special access, when they've finished.
 
-
 ### MastgTest.kt conventions
 
 Attacker-app demos **MUST** follow the same `MastgTest.kt` conventions as all other demos:
@@ -301,14 +300,14 @@ The snippet below shows sample code that sends sensitive data over the network u
 
 A concise write-up of every action needed to reproduce the test result. Always include placeholders for any testing code and scripts involved (for example, SAST rules, `run.sh`, `hooks.json`).
 
-Always reference official tool IDs (for example, `@MASTG-TOOL-0110`) and technique IDs (for example, `@MASTG-TECH-0005`). Only fall back to a well-known tool name when no official ID exists.
+Always reference official tool IDs (for example, `@MASTG-TOOL-0x01`) and technique IDs (for example, `@MASTG-TECH-0005`). Only fall back to a well-known tool name when no official ID exists.
 
-Use **prose** for single-command static analysis (for example, a semgrep rule run):
+Use **prose** for single-command static analysis (for example, an Opengrep rule run):
 
 ```md
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-random-apis-insufficient-entropy.yml }}
 
@@ -340,8 +339,10 @@ Example:
 
 The rule has identified some instances in the code file where a non-random source is used. The specified line numbers can be located in the original code for further investigation and remediation.
 
-{{ output.txt }}
+{{ output.json }}
 ```
+
+For Opengrep demos, `output.json` lists one object per finding with `rule`, `path`, `lines`, `message`, the matched `code`, and, when the rule captures them, the metavariable values in `vars` (for example, `"$DURATION": "86400"`). Refer to these values in the Evaluation instead of restating them from the code, and make sure that the line numbers you cite match `lines`.
 
 ### Evaluation
 
@@ -440,9 +441,11 @@ Every demo that can be automated must contain a `run.sh` file that runs the anal
 
 Static demos must work using the **reverse-engineered code**. The apps' repositories contain scripts or instructions to obtain the reversed files.
 
-Example: semgrep
+Example: Opengrep (@MASTG-TOOL-0x01)
 
-`NO_COLOR=true semgrep -c ../../../../rules/mastg-android-insecure-random-use.yaml ./MastgTest_reversed.java --text -o output.txt`
+`opengrep -c ../../../../rules/mastg-android-random-apis-insufficient-entropy.yml ./MastgTest_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json`
+
+The `utils/opengrep/demo-output.jq` filter turns Opengrep's JSON into the compact `output.json` format described in [Observation](#observation). To regenerate the outputs of all Opengrep demos, run `src/scripts/run_demos.sh --tool opengrep` (see `--help` for other selections, such as `--platform ios --tool r2`).
 
 #### Dynamic
 

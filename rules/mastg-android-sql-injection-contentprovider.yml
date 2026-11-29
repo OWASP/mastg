@@ -13,5 +13,5 @@ rules:
           - pattern: |
               $QB.appendWhere($VAR);
       - pattern-inside: |
-          $VAR = $URI.getPathSegments().get(...);
+          $VAR = $_.getPathSegments().get(...);
           ...

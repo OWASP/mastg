@@ -5,8 +5,6 @@ import android.content.SharedPreferences;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import androidx.autofill.HintConstants;
-import androidx.core.app.NotificationCompat;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.json.JSONException;
@@ -29,26 +27,26 @@ public final class MastgTestWebView {
     }
 
     /* JADX INFO: compiled from: MastgTestWebView.kt */
-    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0006J\u001c\u0010\u0007\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u0005H\u0007b\u0002\b\u0006J\u0014\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0005H\u0007b\u0002\b\u0006¨\u0006\r"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0097/MastgTestWebView$SupportBridge;", "", "<init>", "(Lorg/owasp/mastestapp/mastgdemo0097/MastgTestWebView;)V", "getUserProfileJson", "", "Landroid/webkit/JavascriptInterface;", "submitSupportMessage", NotificationCompat.CATEGORY_EMAIL, "message", "updateSupportPreference", "", "value", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0006J\u001c\u0010\u0007\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u0005H\u0007b\u0002\b\u0006J\u0014\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0005H\u0007b\u0002\b\u0006¨\u0006\r"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0097/MastgTestWebView$SupportBridge;", "", "<init>", "(Lorg/owasp/mastestapp/mastgdemo0097/MastgTestWebView;)V", "getUserProfileJson", "", "Landroid/webkit/JavascriptInterface;", "submitSupportMessage", "email", "message", "updateSupportPreference", "", "value", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public final class SupportBridge {
         public SupportBridge() {
         }
 
         @JavascriptInterface
         public final String getUserProfileJson() throws JSONException {
-            String name = MastgTestWebView.this.prefs.getString(HintConstants.AUTOFILL_HINT_NAME, "");
+            String name = MastgTestWebView.this.prefs.getString("name", "");
             if (name == null) {
                 name = "";
             }
-            String email = MastgTestWebView.this.prefs.getString(NotificationCompat.CATEGORY_EMAIL, "");
+            String email = MastgTestWebView.this.prefs.getString("email", "");
             if (email == null) {
                 email = "";
             }
             String string = MastgTestWebView.this.prefs.getString("jwt", "");
             String jwt = string != null ? string : "";
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put(HintConstants.AUTOFILL_HINT_NAME, name);
-            jSONObject.put(NotificationCompat.CATEGORY_EMAIL, email);
+            jSONObject.put("name", name);
+            jSONObject.put("email", email);
             jSONObject.put("jwt", jwt);
             String string2 = jSONObject.toString();
             Intrinsics.checkNotNullExpressionValue(string2, "toString(...)");
@@ -60,8 +58,8 @@ public final class MastgTestWebView {
             Intrinsics.checkNotNullParameter(email, "email");
             Intrinsics.checkNotNullParameter(message, "message");
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put(NotificationCompat.CATEGORY_STATUS, "ok");
-            jSONObject.put(NotificationCompat.CATEGORY_EMAIL, email);
+            jSONObject.put("status", "ok");
+            jSONObject.put("email", email);
             jSONObject.put("message", message);
             String string = jSONObject.toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -91,7 +89,7 @@ public final class MastgTestWebView {
     private final void seedDemoSessionData() {
         SharedPreferences.Editor editorEdit = this.prefs.edit();
         Intrinsics.checkNotNull(editorEdit);
-        editorEdit.putString(HintConstants.AUTOFILL_HINT_NAME, "John Doe").putString(NotificationCompat.CATEGORY_EMAIL, "john.doe@example.com").putString("jwt", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzE2MjM5MDIyLCJleHAiOjE5OTk5OTk5OTksImF1ZCI6Im1hc3Rlc3RhcHAiLCJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20ifQ.s5vXz8Q1w4m0l9B2x3G7g8J9k1N2p3Q4r5S6t7U8v9w");
+        editorEdit.putString("name", "John Doe").putString("email", "john.doe@example.com").putString("jwt", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzE2MjM5MDIyLCJleHAiOjE5OTk5OTk5OTksImF1ZCI6Im1hc3Rlc3RhcHAiLCJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20ifQ.s5vXz8Q1w4m0l9B2x3G7g8J9k1N2p3Q4r5S6t7U8v9w");
         editorEdit.apply();
     }
 }

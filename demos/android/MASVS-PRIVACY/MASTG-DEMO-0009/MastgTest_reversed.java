@@ -2,7 +2,6 @@ package org.owasp.mastestapp.mastgdemo0009;
 
 import android.content.Context;
 import android.util.Log;
-import androidx.autofill.HintConstants;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -41,7 +40,7 @@ public final class MastgTest {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final String mastgTest() throws InterruptedException {
-        final Map SENSITIVE_DATA = MapsKt.mapOf(TuplesKt.to("precise_location_latitude", "37.7749"), TuplesKt.to("precise_location_longitude", "-122.4194"), TuplesKt.to(HintConstants.AUTOFILL_HINT_NAME, "John Doe"), TuplesKt.to("email_address", "john.doe@example.com"), TuplesKt.to("phone_number", "+11234567890"), TuplesKt.to("credit_card_number", "1234 5678 9012 3456"));
+        final Map SENSITIVE_DATA = MapsKt.mapOf(TuplesKt.to("precise_location_latitude", "37.7749"), TuplesKt.to("precise_location_longitude", "-122.4194"), TuplesKt.to("name", "John Doe"), TuplesKt.to("email_address", "john.doe@example.com"), TuplesKt.to("phone_number", "+11234567890"), TuplesKt.to("credit_card_number", "1234 5678 9012 3456"));
         final Ref.ObjectRef result = new Ref.ObjectRef();
         result.element = "";
         Thread thread = new Thread(new Runnable() { // from class: org.owasp.mastestapp.mastgdemo0009.MastgTest$$ExternalSyntheticLambda0

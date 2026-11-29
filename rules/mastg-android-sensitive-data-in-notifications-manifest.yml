@@ -14,4 +14,4 @@ rules:
     metadata:
       summary: This rule inspects AndroidManifest.xml to obtain the minSdkVersion value.
     message: "[MASVS-PLATFORM-3] Ensure that the minSdkVersion is evaluated for notification exposure on older Android versions"
-    pattern: android:minSdkVersion="$X"
+    pattern: android:minSdkVersion="$MIN_SDK_VERSION"

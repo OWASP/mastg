@@ -3,7 +3,6 @@ package org.owasp.mastestapp.mastgdemo0147;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -22,10 +21,10 @@ public final class MastgTest {
     public final String mastgTest() {
         StringBuilder results = new StringBuilder();
         Intent implicitIntent = new Intent("android.intent.action.VIEW");
-        PendingIntent.getActivity(this.context, 0, implicitIntent, GroupFlagsKt.HasRecompositionRequiredFlag);
+        PendingIntent.getActivity(this.context, 0, implicitIntent, 134217728);
         results.append("Created mutable PendingIntent with implicit intent\n");
         Intent explicitMutableIntent = new Intent(this.context, (Class<?>) MastgTest.class);
-        PendingIntent.getService(this.context, 1, explicitMutableIntent, GroupFlagsKt.HasAuxSlotFlag);
+        PendingIntent.getService(this.context, 1, explicitMutableIntent, 33554432);
         results.append("Created explicitly mutable PendingIntent\n");
         Intent broadcastIntent = new Intent("com.example.CUSTOM_ACTION");
         PendingIntent.getBroadcast(this.context, 2, broadcastIntent, 0);

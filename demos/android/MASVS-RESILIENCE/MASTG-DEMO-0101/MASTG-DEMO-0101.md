@@ -1,6 +1,6 @@
 ---
 platform: android
-title: References to Storage Integrity Check APIs with semgrep
+title: References to Storage Integrity Check APIs with Opengrep
 id: MASTG-DEMO-0101
 code: [kotlin]
 test: MASTG-TEST-0338
@@ -26,7 +26,7 @@ App behavior:
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-local-storage-input-validation.yml }}
 
@@ -36,7 +36,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The rule reports two `SharedPreferences.getString(...)` reads inside `loadData(...)` and other matches related to nearby operations, which are useful as context.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
@@ -49,7 +49,7 @@ The output is a good starting point for analysis, not the conclusion. To determi
 Reverse engineering `mastgTest()` shows that one role is loaded through:
 
 ```java
-String insecureRole = loadPlain(KEY_ROLE_INSECURE, "error");
+String insecureRole = loadPlain("user_role_insecure", "error");
 ```
 
 The implementation of `loadPlain(...)` reads from `SharedPreferences` and returns the value directly:
@@ -83,13 +83,13 @@ Click **Start** and you'll see:
 The second role is loaded through:
 
 ```java
-String secureRole = loadProtected(KEY_ROLE_SECURE, TAMPERING_DETECTED);
+String secureRole = loadProtected("user_role_secure", "tampering_detected");
 ```
 
 Here, the app loads the stored HMAC, recomputes the HMAC over the stored value, and compares both before returning the value:
 
 ```java
-private final String loadProtected(String key, String defaultValue) throws IllegalStateException, NoSuchAlgorithmException, InvalidKeyException {
+private final String loadProtected(String key, String defaultValue) {
     String storedHmac;
     String value = prefs().getString(key, null);
     if (value == null || (storedHmac = prefs().getString(key + "_hmac", null)) == null) {

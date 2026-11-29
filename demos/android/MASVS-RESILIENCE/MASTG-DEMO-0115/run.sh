@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NO_COLOR=true semgrep -c ../../../../rules/mastg-android-debugger-checks.yml ./MastgTest_reversed.java --text > output.txt
+opengrep -c ../../../../rules/mastg-android-debugger-checks.yml ./MastgTest_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json

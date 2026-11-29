@@ -82,7 +82,7 @@ public final class MastgTest {
         Context context2 = this.context;
         Activity activity = context2 instanceof Activity ? (Activity) context2 : null;
         if (activity != null) {
-            ViewGroup viewGroup = (ViewGroup) activity.findViewById(android.R.id.content);
+            ViewGroup viewGroup = (ViewGroup) activity.findViewById(16908290);
             if (layout.getParent() == null) {
                 viewGroup.addView(layout, new FrameLayout.LayoutParams(-1, -1));
                 return "Created buttons with various overlay protections";

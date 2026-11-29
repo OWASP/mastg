@@ -14,7 +14,8 @@ files the demo already has with 'apk-extract --refresh'. No device is needed.
 
 With no demo folders, every demo under demos/android/ that has a
 *_reversed.java or *_reversed.xml file (classes, the manifest, or res/xml
-resources such as filepaths_reversed.xml) is refreshed.
+resources such as filepaths_reversed.xml) or a native library (lib*.so) is
+refreshed.
 
 Examples:
   $0                                              # all demos with reversed files
@@ -67,7 +68,7 @@ fi
 
 # ── select demos ────────────────────────────────────────────────────────────
 has_reversed() {
-  [[ -n "$(find "$1" -maxdepth 1 \( -name '*_reversed.java' -o -name '*_reversed.xml' \) -print -quit)" ]]
+  [[ -n "$(find "$1" -maxdepth 1 \( -name '*_reversed.java' -o -name '*_reversed.xml' -o -name 'lib*.so' \) -print -quit)" ]]
 }
 
 DEMOS=()
@@ -86,7 +87,7 @@ fi
 if [[ "$DRY_RUN" -eq 1 ]]; then
   info "Would refresh ${#DEMOS[@]} demo(s):"
   for d in "${DEMOS[@]}"; do
-    files="$(cd "$d" && ls -1 -- *_reversed.java *_reversed.xml 2>/dev/null | paste -s -d' ' - || true)"
+    files="$(cd "$d" && ls -1 -- *_reversed.java *_reversed.xml lib*.so 2>/dev/null | paste -s -d' ' - || true)"
     echo "  ${d#"$REPO_ROOT"/}: ${files:-(no reversed files: apk-extract will skip it)}"
   done
   exit 0

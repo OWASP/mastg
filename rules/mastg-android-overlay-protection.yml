@@ -28,6 +28,8 @@ rules:
     pattern-either:
       - pattern: $EVENT.getFlags() & MotionEvent.FLAG_WINDOW_IS_OBSCURED
       - pattern: ($EVENT.getFlags() & MotionEvent.FLAG_WINDOW_IS_OBSCURED) != 0
+      # FLAG_WINDOW_IS_OBSCURED (1) as decompiled with literal constants
+      - pattern: $EVENT.getFlags() & 1
 
   - id: mastg-android-overlay-protection-flag-window-is-partially-obscured
     severity: INFO
@@ -39,6 +41,8 @@ rules:
     pattern-either:
       - pattern: $EVENT.getFlags() & MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED
       - pattern: ($EVENT.getFlags() & MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED) != 0
+      # FLAG_WINDOW_IS_PARTIALLY_OBSCURED (2) as decompiled with literal constants
+      - pattern: $EVENT.getFlags() & 2
 
   - id: mastg-android-overlay-protection-xml-attribute
     severity: INFO
@@ -56,7 +60,7 @@ rules:
     metadata:
       summary: Detects usage of setHideOverlayWindows to prevent overlay windows from appearing over the activity
     message: "[MASVS-PLATFORM-3] setHideOverlayWindows is used to prevent overlay windows from appearing over this window"
-    pattern: $WINDOW.setHideOverlayWindows(...)
+    pattern: $_.setHideOverlayWindows(...)
 
   - id: mastg-android-overlay-protection-hide-overlay-windows-permission
     severity: INFO

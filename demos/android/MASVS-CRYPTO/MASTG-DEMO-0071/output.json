@@ -1,0 +1,15 @@
+[
+  {
+    "rule": "mastg-android-asymmetric-key-pair-used-for-multiple-purposes",
+    "path": "MastgTest_reversed.java",
+    "lines": "91",
+    "message": "[MASVS-CRYPTO-1] Detected usage of KeyGenParameterSpec.Builder. Review the configured purposes to ensure key separation (avoid mixing encryption/decryption with signing/verification or wrapping).\n",
+    "code": [
+      "KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(this.KEY_ALIAS, 15);"
+    ],
+    "vars": {
+      "$ALIAS": "this.KEY_ALIAS",
+      "$PURPOSES": "15"
+    }
+  }
+]

@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Root Detection Techniques with Semgrep
+title: Uses of Root Detection Techniques with Opengrep
 id: MASTG-DEMO-0087
 code: [kotlin, xml]
 test: MASTG-TEST-0324
@@ -23,7 +23,7 @@ To ensure that the requests using `PackageManager.getPackageInfo` work as expect
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 with the following rule:
+Let's run @MASTG-TOOL-0x01 with the following rule:
 
 {{ ../../../../rules/mastg-android-root-detection.yaml }}
 
@@ -33,14 +33,14 @@ Let's run @MASTG-TOOL-0110 with the following rule:
 
 The output shows all locations where root detection checks are implemented in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test passes because the output shows multiple root detection implementations:
 
 - Line 63: File existence checks for `su` binaries and root-related files
-- Line 83: `which su` command execution
-- Line 133: `PackageManager` checks for root management apps
-- Line 151: `Build.TAGS` check for `test-keys` indicating custom ROM
-- Line 180: `Runtime.exec()` and `getprop` calls to read system properties
+- Line 82: `which su` command execution
+- Line 141: `PackageManager` checks for root management apps
+- Line 159: `Build.TAGS` check for `test-keys` indicating custom ROM
+- Line 188: `Runtime.exec()` and `getprop` calls to read system properties

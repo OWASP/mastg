@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Broken Encryption Modes in Cipher with semgrep
+title: Uses of Broken Encryption Modes in Cipher with Opengrep
 id: MASTG-DEMO-0023
 code: [kotlin]
 test: MASTG-TEST-0232
@@ -14,7 +14,7 @@ The sample uses broken encryption modes.
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-broken-encryption-modes.yaml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule has identified six instances in the code file where broken encryption modes are used. The specified line numbers can be located in the reverse-engineered code for further investigation and remediation.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -61,9 +61,9 @@ public final class MastgTest {
 
         static {
             UriMatcher uriMatcher2 = new UriMatcher(-1);
-            uriMatcher2.addURI(AUTHORITY, "students", 1);
-            uriMatcher2.addURI(AUTHORITY, "students/#", 2);
-            uriMatcher2.addURI(AUTHORITY, "students/filter/*", 3);
+            uriMatcher2.addURI("org.owasp.mastestapp.provider", "students", 1);
+            uriMatcher2.addURI("org.owasp.mastestapp.provider", "students/#", 2);
+            uriMatcher2.addURI("org.owasp.mastestapp.provider", "students/filter/*", 3);
             uriMatcher = uriMatcher2;
         }
 

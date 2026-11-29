@@ -2,7 +2,6 @@ package org.owasp.mastestapp.mastgdemo0136;
 
 import android.content.Context;
 import android.content.Intent;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -24,7 +23,7 @@ public final class MastgTest {
         implicitIntent.setAction("org.owasp.mastestapp.INTERNAL_ACTION");
         implicitIntent.putExtra("user_id", "12345");
         implicitIntent.putExtra("session_token", "abcde-fghij-12345");
-        implicitIntent.addFlags(GroupFlagsKt.IsMovableContentFlag);
+        implicitIntent.addFlags(268435456);
         try {
             this.context.startActivity(implicitIntent);
             r.add(Status.FAIL, "Launched internal activity via implicit intent");

@@ -28,7 +28,7 @@ The following sample code demonstrates how to connect to a @MASTG-TOOL-0143 serv
 
 The output contains a list of locations where `SSLSocket` and `HostnameVerifier` are used.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

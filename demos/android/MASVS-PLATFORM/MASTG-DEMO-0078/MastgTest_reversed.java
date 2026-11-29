@@ -51,25 +51,25 @@ public final class MastgTest {
     }
 
     private final Notification createNotification() {
-        Notification notificationBuild = new Notification.Builder(this.context).setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(android.R.drawable.ic_menu_info_details).build();
+        Notification notificationBuild = new Notification.Builder(this.context).setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(17301569).build();
         Intrinsics.checkNotNullExpressionValue(notificationBuild, "build(...)");
         return notificationBuild;
     }
 
     private final Notification createNotificationOnChannel() {
-        Notification notificationBuild = new Notification.Builder(this.context, "TEST_CHANNEL_ID").setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(android.R.drawable.ic_menu_info_details).build();
+        Notification notificationBuild = new Notification.Builder(this.context, "TEST_CHANNEL_ID").setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(17301569).build();
         Intrinsics.checkNotNullExpressionValue(notificationBuild, "build(...)");
         return notificationBuild;
     }
 
     private final Notification createNotificationCompat() {
-        Notification notificationBuild = new NotificationCompat.Builder(this.context).setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(android.R.drawable.ic_menu_info_details).build();
+        Notification notificationBuild = new NotificationCompat.Builder(this.context).setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(17301569).build();
         Intrinsics.checkNotNullExpressionValue(notificationBuild, "build(...)");
         return notificationBuild;
     }
 
     private final Notification createNotificationCompatOnChannel() {
-        Notification notificationBuild = new NotificationCompat.Builder(this.context, "TEST_CHANNEL_ID").setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(android.R.drawable.ic_menu_info_details).build();
+        Notification notificationBuild = new NotificationCompat.Builder(this.context, "TEST_CHANNEL_ID").setContentTitle(this.sensitiveTitle).setContentText(this.sensitiveText).setSmallIcon(17301569).build();
         Intrinsics.checkNotNullExpressionValue(notificationBuild, "build(...)");
         return notificationBuild;
     }

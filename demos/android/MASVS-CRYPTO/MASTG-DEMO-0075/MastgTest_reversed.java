@@ -21,7 +21,6 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import kotlin.Metadata;
-import kotlin.UByte;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.CharsKt;
 import kotlin.text.Charsets;
@@ -41,7 +40,7 @@ public final class MastgTest {
     private final String toHex(byte[] $this$toHex) {
         StringBuilder sb = new StringBuilder($this$toHex.length * 2);
         for (byte b : $this$toHex) {
-            int v = b & UByte.MAX_VALUE;
+            int v = b & 255;
             if (v < 16) {
                 sb.append('0');
             }
