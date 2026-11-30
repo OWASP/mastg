@@ -15,6 +15,8 @@ Options:
   -p, --platform <android|ios>  Only demos under demos/<platform>/.
   -t, --tool <command>          Only demos whose run.sh calls <command>
                                 (for example opengrep, r2, frida, frooky).
+                                Use radare2 for demos that run a Python
+                                script with utils/radare2 (r2pipe).
   -n, --dry-run                 List the selected demos; run nothing.
   -h, --help                    Show this help message.
 
@@ -55,8 +57,8 @@ fi
 DEMOS=()
 for f in "${RUN_SH[@]}"; do
   [[ -f "$f" ]] || { [[ ${#ARGS[@]} -gt 0 ]] && echo "SKIP $(dirname "${f#"$REPO_ROOT"/}") (no run.sh)"; continue; }
-  # --tool: the command itself, not part of a file name such as script.r2
-  if [[ -n "$TOOL" ]] && ! grep -qE "(^|[;&|(]|\\\$\\(|[[:space:]])$TOOL([[:space:]]|$)" "$f"; then continue; fi
+  # --tool: the command itself (or the utils/<tool> folder), not part of a file name such as script.py
+  if [[ -n "$TOOL" ]] && ! grep -qE "(^|[;&|(/]|\\\$\\(|[[:space:]])$TOOL([[:space:]]|$)" "$f"; then continue; fi
   DEMOS+=("$(dirname "$f")")
 done
 [[ ${#DEMOS[@]} -gt 0 ]] || die "No demos selected"
