@@ -33,7 +33,7 @@ Backup pins always need to be included in the identity pinning configuration to 
 
 See the [OWASP Pinning Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Pinning_Cheat_Sheet.html#what-should-be-pinned) for more information on choosing what to pin.
 
-If your team needs control over certificate issuance and renewal, or independence from public CAs, consider issuing your own certificates. See @MASTG-KNOW-YYYY for details on self-signed certificates and internal CAs.
+If you need full control over certificate issuance and renewal, or independence from public CAs, consider issuing your own certificates. See @MASTG-KNOW-YYYY for details on self-signed certificates and internal CAs.
 
 ## Pin Safely
 
