@@ -1,2 +1,2 @@
 #!/bin/bash
-NO_COLOR=true semgrep -c ../../../../rules/mastg-android-object-deserialization.yml ./MastgTest_reversed.java --text -o output.txt
+opengrep -c ../../../../rules/mastg-android-object-deserialization.yml ./MastgTest_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json

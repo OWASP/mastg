@@ -21,7 +21,7 @@ rules:
           }
       - pattern: (WebViewClient $WVC).shouldOverrideUrlLoading(...)
       - pattern: (WebViewClient $WVC).shouldInterceptRequest(...)
-      - pattern: $WEBVIEW.setWebViewClient(...)
+      - pattern: $_.setWebViewClient(...)
 
   - id: mastg-android-webviewclient-safebrowsing-whitelist
     severity: WARNING

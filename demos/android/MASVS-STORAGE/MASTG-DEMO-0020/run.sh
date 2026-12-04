@@ -1,6 +1,6 @@
 #!/bin/bash
 
-package_name="org.owasp.mastestapp"
+package_name="org.owasp.mastestapp.mastgdemo0020"
 
 adb root
 adb shell "find /data/user/0/$package_name/files -type f" > output_before.txt

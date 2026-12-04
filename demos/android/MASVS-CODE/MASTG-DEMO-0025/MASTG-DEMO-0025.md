@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Build.VERSION.SDK_INT with semgrep
+title: Uses of Build.VERSION.SDK_INT with Opengrep
 id: MASTG-DEMO-0025
 code: [kotlin]
 test: MASTG-TEST-0245
@@ -14,7 +14,7 @@ The following sample uses the `Build.VERSION.SDK_INT` API to check the operating
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-sdk-version.yml }}
 
@@ -24,7 +24,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The output file shows usages of the API that verifies the operating system version.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

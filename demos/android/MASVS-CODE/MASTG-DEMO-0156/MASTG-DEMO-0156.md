@@ -1,6 +1,6 @@
 ---
 platform: android
-title: SafeBrowsing Disabled Detection with semgrep
+title: SafeBrowsing Disabled Detection with Opengrep
 id: MASTG-DEMO-0156
 code: [xml, kotlin]
 test: MASTG-TEST-0399
@@ -14,7 +14,7 @@ The following sample explicitly enables SafeBrowsing for WebViews in the Android
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reverse-engineered manifest and code. The rule flags SafeBrowsing being disabled, either via the `EnableSafeBrowsing` meta-data set to `false` in the AndroidManifest.xml or via a `WebSettings.setSafeBrowsingEnabled(false)` call in the WebView code.
+Let's run our @MASTG-TOOL-0x01 rule against the reverse-engineered manifest and code. The rule flags SafeBrowsing being disabled, either via the `EnableSafeBrowsing` meta-data set to `false` in the AndroidManifest.xml or via a `WebSettings.setSafeBrowsingEnabled(false)` call in the WebView code.
 
 {{ ../../../../rules/mastg-android-webview-safebrowsing.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the reverse-engineered manifest and 
 
 The output shows that SafeBrowsing is disabled in the WebView code via `setSafeBrowsingEnabled(false)`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

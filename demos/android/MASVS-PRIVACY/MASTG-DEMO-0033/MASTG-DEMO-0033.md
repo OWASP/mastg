@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Dangerous Permissions in the AndroidManifest with semgrep
+title: Dangerous Permissions in the AndroidManifest with Opengrep
 id: MASTG-DEMO-0033
 code: [kotlin]
 test: MASTG-TEST-0254
@@ -14,7 +14,7 @@ The following is a sample AndroidManifest file that declares 4 dangerous permiss
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample manifest file.
+Let's run our @MASTG-TOOL-0x01 rule against the sample manifest file.
 
 {{ ../../../../rules/mastg-android-dangerous-app-permissions.yaml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample manifest file.
 
 The rule has identified four instances in the AndroidManifest file where the app declares dangerous permissions.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

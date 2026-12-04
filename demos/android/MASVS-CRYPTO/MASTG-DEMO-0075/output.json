@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "mastg-android-hardcoded-security-provider",
+    "path": "MastgTest_reversed.java",
+    "lines": "68",
+    "message": "[MASVS-CRYPTO-1] Explicitly specified security provider found. Do not hardcode a provider unless using AndroidKeyStore.",
+    "code": [
+      "Cipher cipherBC = Cipher.getInstance(\"AES/GCM/NoPadding\", \"BC\");"
+    ],
+    "vars": {
+      "$1": "Cipher",
+      "$X": "Cipher",
+      "$ALGO": "\"AES/GCM/NoPadding\"",
+      "$PROVIDER": "\"BC\""
+    }
+  },
+  {
+    "rule": "mastg-android-hardcoded-security-provider",
+    "path": "MastgTest_reversed.java",
+    "lines": "82",
+    "message": "[MASVS-CRYPTO-1] Explicitly specified security provider found. Do not hardcode a provider unless using AndroidKeyStore.",
+    "code": [
+      "Cipher cipherCustom = Cipher.getInstance(\"AES/CBC/PKCS5Padding\", \"CustomProvider\");"
+    ],
+    "vars": {
+      "$1": "Cipher",
+      "$X": "Cipher",
+      "$ALGO": "\"AES/CBC/PKCS5Padding\"",
+      "$PROVIDER": "\"CustomProvider\""
+    }
+  }
+]

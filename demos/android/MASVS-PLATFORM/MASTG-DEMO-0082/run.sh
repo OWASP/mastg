@@ -1,3 +1,3 @@
 #!/bin/bash
 
-frida -U -n MASTestApp -l script.js -o output.json
+frida -U -N org.owasp.mastestapp.mastgdemo0082 -l script.js -o output.json

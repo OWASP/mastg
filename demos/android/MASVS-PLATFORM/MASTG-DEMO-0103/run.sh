@@ -1,4 +1,4 @@
 #!/bin/bash
 
-# Run semgrep to detect overlay protection mechanisms
-NO_COLOR=true semgrep -c ../../../../rules/mastg-android-overlay-protection.yml ./MastgTest_reversed.java --text > output.txt
+# Run Opengrep to detect overlay protection mechanisms
+opengrep -c ../../../../rules/mastg-android-overlay-protection.yml ./MastgTest_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json

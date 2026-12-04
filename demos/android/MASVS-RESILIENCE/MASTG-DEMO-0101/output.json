@@ -1,0 +1,65 @@
+[
+  {
+    "rule": "mastg-android-local-storage-input-validation",
+    "path": "MastgTest_reversed.java",
+    "lines": "98",
+    "message": "[MASVS-CODE-4] SharedPreferences value loaded. Review whether integrity and authenticity are validated before the value is trusted.",
+    "code": [
+      "String string = prefs().getString(key, defaultValue);"
+    ]
+  },
+  {
+    "rule": "mastg-android-local-storage-input-validation",
+    "path": "MastgTest_reversed.java",
+    "lines": "104",
+    "message": "[MASVS-CODE-4] SharedPreferences value loaded. Review whether integrity and authenticity are validated before the value is trusted.",
+    "code": [
+      "String value = prefs().getString(key, null);"
+    ]
+  },
+  {
+    "rule": "mastg-android-local-storage-input-validation",
+    "path": "MastgTest_reversed.java",
+    "lines": "105",
+    "message": "[MASVS-CODE-4] SharedPreferences value loaded. Review whether integrity and authenticity are validated before the value is trusted.",
+    "code": [
+      "if (value == null || (storedHmac = prefs().getString(key + \"_hmac\", null)) == null) {"
+    ]
+  },
+  {
+    "rule": "mastg-android-hmac-validation-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "114",
+    "message": "[MASVS-CODE-4] HMAC or MAC related integrity logic detected. Review whether it protects the reported local storage read and whether the secret is attacker accessible.",
+    "code": [
+      "Mac mac = Mac.getInstance(\"HmacSHA256\");"
+    ]
+  },
+  {
+    "rule": "mastg-android-hmac-validation-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "117",
+    "message": "[MASVS-CODE-4] HMAC or MAC related integrity logic detected. Review whether it protects the reported local storage read and whether the secret is attacker accessible.",
+    "code": [
+      "SecretKeySpec key = new SecretKeySpec(bytes, \"HmacSHA256\");"
+    ]
+  },
+  {
+    "rule": "mastg-android-hmac-validation-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "118",
+    "message": "[MASVS-CODE-4] HMAC or MAC related integrity logic detected. Review whether it protects the reported local storage read and whether the secret is attacker accessible.",
+    "code": [
+      "mac.init(key);"
+    ]
+  },
+  {
+    "rule": "mastg-android-hmac-validation-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "121",
+    "message": "[MASVS-CODE-4] HMAC or MAC related integrity logic detected. Review whether it protects the reported local storage read and whether the secret is attacker accessible.",
+    "code": [
+      "byte[] bArrDoFinal = mac.doFinal(bytes2);"
+    ]
+  }
+]

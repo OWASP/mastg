@@ -26,7 +26,7 @@
             </intent-filter>
         </activity>
         <provider
-            android:name="org.owasp.mastestapp.MastgTest$StudentProvider"
+            android:name=".MastgTest$StudentProvider"
             android:authorities="org.owasp.mastestapp.provider"
             android:exported="true" />
     </application>

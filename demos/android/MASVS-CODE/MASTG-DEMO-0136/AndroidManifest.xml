@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name="org.owasp.mastestapp.MainActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -13,7 +13,7 @@
 
         <!-- Internal activity with an intent-filter, making it a resolver candidate -->
         <activity
-            android:name="org.owasp.mastestapp.InternalActivity"
+            android:name=".InternalActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="org.owasp.mastestapp.INTERNAL_ACTION" />

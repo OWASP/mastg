@@ -20,7 +20,7 @@ To demonstrate this vulnerability in a live environment, you can use @MASTG-DEMO
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the decompiled code to detect overlay protection mechanisms.
+Let's run our @MASTG-TOOL-0x01 rule against the decompiled code to detect overlay protection mechanisms.
 
 {{ ../../../../rules/mastg-android-overlay-protection.yml }}
 
@@ -28,12 +28,13 @@ Let's run our @MASTG-TOOL-0110 rule against the decompiled code to detect overla
 
 ## Observation
 
-The rule detected two instances of overlay protection mechanisms in the decompiled code:
+The rules detected two overlay protection mechanisms in the decompiled code (three findings):
 
-{{ output.txt }}
+{{ output.json }}
 
 - Line 54: `setFilterTouchesWhenObscured(true)` is set on the protected button.
 - Lines 64-72: `onFilterTouchEventForSecurity` is overridden to implement custom overlay protection, including a check for the `FLAG_WINDOW_IS_OBSCURED` flag (literal value `1`) at line 67.
+- Line 67: the `FLAG_WINDOW_IS_OBSCURED` check itself, reported by the `mastg-android-overlay-protection-flag-window-is-obscured` rule.
 
 ## Evaluation
 

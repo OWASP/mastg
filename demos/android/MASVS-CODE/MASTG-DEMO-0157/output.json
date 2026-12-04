@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "mastg-android-webviewclient-url-handlers",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "28-44",
+    "message": "[MASVS-CODE-4] Detected WebViewClient URL interception method.",
+    "code": [
+      "webView.setWebViewClient(new WebViewClient() { // from class: org.owasp.mastestapp.mastgdemo0157.MastgTestWebView.mastgTest.2",
+      "    @Override // android.webkit.WebViewClient",
+      "    public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {",
+      "        Uri url;",
+      "        String url2 = (request == null || (url = request.getUrl()) == null) ? null : url.toString();",
+      "        Log.d(\"MastgTest\", \"Loading URL: \" + url2);",
+      "        return false;",
+      "    }",
+      "",
+      "    @Override // android.webkit.WebViewClient",
+      "    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {",
+      "        Uri url;",
+      "        String url2 = (request == null || (url = request.getUrl()) == null) ? null : url.toString();",
+      "        Log.d(\"MastgTest\", \"Intercepting request: \" + url2);",
+      "        return super.shouldInterceptRequest(view, request);",
+      "    }",
+      "});"
+    ]
+  }
+]

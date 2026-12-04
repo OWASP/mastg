@@ -16,7 +16,7 @@ rules:
     metadata:
       summary: Detection of package manager checks that may be used for root detection
     message: "[MASVS-RESILIENCE-1] The app checks for installed packages, which may be looking for root management apps."
-    pattern: $PM.getPackageInfo($PKG, ...)
+    pattern: $_.getPackageInfo($PKG, ...)
 
   - id: mastg-android-root-detection-test-keys
     severity: INFO

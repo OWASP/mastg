@@ -1,0 +1,28 @@
+[
+  {
+    "rule": "mastg-android-device-passcode-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "30-33",
+    "message": "[MASVS-STORAGE] Make sure to verify that your app runs on a device with a passcode set",
+    "code": [
+      "Object systemService = context.getSystemService(\"keyguard\");",
+      "Intrinsics.checkNotNull(systemService, \"null cannot be cast to non-null type android.app.KeyguardManager\");",
+      "KeyguardManager keyguardManager = (KeyguardManager) systemService;",
+      "return keyguardManager.isDeviceSecure();"
+    ]
+  },
+  {
+    "rule": "mastg-android-device-passcode-present",
+    "path": "MastgTest_reversed.java",
+    "lines": "38-39",
+    "message": "[MASVS-STORAGE] Make sure to verify that your app runs on a device with a passcode set",
+    "code": [
+      "BiometricManager biometricManager = (BiometricManager) this.context.getSystemService(BiometricManager.class);",
+      "int result = biometricManager.canAuthenticate(15);"
+    ],
+    "vars": {
+      "$BM": "biometricManager",
+      "$VAL": "15"
+    }
+  }
+]

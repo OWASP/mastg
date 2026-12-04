@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-debugger-checks",
+    "path": "MastgTest_reversed.java",
+    "lines": "23",
+    "message": "[MASVS-RESILIENCE-4] debugger checks detected.",
+    "code": [
+      "boolean debuggerConnected = Debug.isDebuggerConnected();"
+    ]
+  }
+]

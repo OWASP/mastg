@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "mastg-android-biometric-validity-duration",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "61",
+    "message": "[MASVS-AUTH-2] Key configured with authentication validity duration > 0. For sensitive operations, use setUserAuthenticationParameters(0, type) to require authentication for every cryptographic operation.",
+    "code": [
+      "keyGenerator.init(new KeyGenParameterSpec.Builder(this.KEY_NAME, 3).setBlockModes(\"GCM\").setEncryptionPaddings(\"NoPadding\").setUserAuthenticationRequired(false).setInvalidatedByBiometricEnrollment(false).setUserAuthenticationParameters(86400, 0).setUserAuthenticationValidityDurationSeconds(86400).build());"
+    ],
+    "vars": {
+      "$DURATION": "86400"
+    }
+  },
+  {
+    "rule": "mastg-android-biometric-validity-duration",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "61",
+    "message": "[MASVS-AUTH-2] Key configured with authentication validity duration > 0. For sensitive operations, use setUserAuthenticationParameters(0, type) to require authentication for every cryptographic operation.",
+    "code": [
+      "keyGenerator.init(new KeyGenParameterSpec.Builder(this.KEY_NAME, 3).setBlockModes(\"GCM\").setEncryptionPaddings(\"NoPadding\").setUserAuthenticationRequired(false).setInvalidatedByBiometricEnrollment(false).setUserAuthenticationParameters(86400, 0).setUserAuthenticationValidityDurationSeconds(86400).build());"
+    ],
+    "vars": {
+      "$DURATION": "86400"
+    }
+  }
+]

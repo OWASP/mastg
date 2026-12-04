@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "mastg-android-broken-encryption-algorithms",
+    "path": "MastgTest_reversed.java",
+    "lines": "39",
+    "message": "[MASVS-CRYPTO-1] Broken encryption algorithms found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"DES\");"
+    ],
+    "vars": {
+      "$1": "DES"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-algorithms",
+    "path": "MastgTest_reversed.java",
+    "lines": "62",
+    "message": "[MASVS-CRYPTO-1] Broken encryption algorithms found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"DESede\");"
+    ],
+    "vars": {
+      "$1": "DESede"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-algorithms",
+    "path": "MastgTest_reversed.java",
+    "lines": "81",
+    "message": "[MASVS-CRYPTO-1] Broken encryption algorithms found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"RC4\");"
+    ],
+    "vars": {
+      "$1": "RC4"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-algorithms",
+    "path": "MastgTest_reversed.java",
+    "lines": "100",
+    "message": "[MASVS-CRYPTO-1] Broken encryption algorithms found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"Blowfish\");"
+    ],
+    "vars": {
+      "$1": "Blowfish"
+    }
+  }
+]

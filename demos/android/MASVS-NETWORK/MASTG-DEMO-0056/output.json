@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "mastg-android-network-onreceivedsslerror",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "27-36",
+    "message": "Improper use of onReceivedSslError handler",
+    "code": [
+      "@Override // android.webkit.WebViewClient",
+      "public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {",
+      "    Intrinsics.checkNotNullParameter(view, \"view\");",
+      "    Intrinsics.checkNotNullParameter(handler, \"handler\");",
+      "    Intrinsics.checkNotNullParameter(error, \"error\");",
+      "    String message = this.this$0.getSslErrorMessage(error);",
+      "    Log.e(\"MastgTestWebView\", \"SSL errors onReceivedSslError: \" + message);",
+      "    Log.e(\"MastgTestWebView\", error.toString());",
+      "    handler.proceed();",
+      "}"
+    ]
+  }
+]

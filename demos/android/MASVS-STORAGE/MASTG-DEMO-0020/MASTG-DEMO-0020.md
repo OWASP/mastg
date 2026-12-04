@@ -24,7 +24,7 @@ The following samples contain:
 
 {{ run.sh # ../../../../utils/mastg-android-backup-bmgr.sh }}
 
-For simplicity, in `run.sh` we restrict the files to the `filesDir` directory (`/data/user/0/org.owasp.mastestapp/files/` which is equivalent to `/data/data/org.owasp.mastestapp/files/`).
+For simplicity, in `run.sh` we restrict the files to the `filesDir` directory (`/data/user/0/org.owasp.mastestapp.mastgdemo0020/files/` which is equivalent to `/data/data/org.owasp.mastestapp.mastgdemo0020/files/`).
 
 The `run.sh` script does the following:
 

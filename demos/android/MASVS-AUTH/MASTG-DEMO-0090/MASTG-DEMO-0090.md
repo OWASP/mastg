@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of BiometricPrompt with Event-Bound Authentication with semgrep
+title: Uses of BiometricPrompt with Event-Bound Authentication with Opengrep
 id: MASTG-DEMO-0090
 code: [kotlin]
 test: MASTG-TEST-0327
@@ -50,7 +50,7 @@ Like Test 2a, the decryption operation is bound to the authentication event thro
 
 ## Steps
 
-Run @MASTG-TOOL-0110 rules against the sample code.
+Run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-biometric-event-bound.yml }}
 
@@ -60,13 +60,13 @@ Run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows the usage of the `BiometricPrompt.authenticate` and `setUserAuthenticationRequired` APIs.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test fails because the output shows both:
 
-- Line 139: `BiometricPrompt.authenticate(PromptInfo)` is used without a `CryptoObject` and
-- Line 52: `setUserAuthenticationRequired(false)` is set for key generation.
+- Line 98: `BiometricPrompt.authenticate(...)` is called without a `CryptoObject` and
+- Line 61: `setUserAuthenticationRequired(false)` is set for key generation.
 
 For sensitive operations, the app should use `CryptoObject` when doing biometric authentication and the key generated should have set `setUserAuthenticationRequired(true)`.

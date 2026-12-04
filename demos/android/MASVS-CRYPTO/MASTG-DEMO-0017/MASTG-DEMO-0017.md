@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Use of Hardcoded AES Key in SecretKeySpec with semgrep
+title: Use of Hardcoded AES Key in SecretKeySpec with Opengrep
 id: MASTG-DEMO-0017
 test: MASTG-TEST-0212
 code: [java]
@@ -12,7 +12,7 @@ code: [java]
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-hardcoded-crypto-keys-usage.yml }}
 
@@ -20,14 +20,14 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 ## Observation
 
-The rule has identified one instance in the code file where hardcoded keys is used. The specified line numbers can be located in the reverse-engineered code for further investigation and remediation.
+The rule has identified three findings in the code file where hardcoded keys are used. The specified line numbers can be located in the reverse-engineered code for further investigation and remediation.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test fails because hardcoded cryptographic keys are present in the code. Specifically:
 
-- On line 24, a byte array that represents a cryptographic key is directly hardcoded into the source code.
-- This hardcoded key is then used on line 26 to create a `SecretKeySpec`.
-- Additionally, on line 30, another instance of hardcoded data is used to create a separate `SecretKeySpec`.
+- On line 27, a byte array that represents a cryptographic key is directly hardcoded into the source code.
+- This hardcoded key is then used on line 29 to create a `SecretKeySpec` (`$KEY` is `keyBytes` and `$ALGO` is `"AES"`).
+- Additionally, on line 33, another instance of hardcoded data (the bytes of the `"my secret here"` string) is used to create a separate `SecretKeySpec`.

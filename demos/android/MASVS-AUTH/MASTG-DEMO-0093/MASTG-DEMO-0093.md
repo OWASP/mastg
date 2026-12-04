@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Extended Validity Duration in setUserAuthenticationParameters with semgrep
+title: Uses of Extended Validity Duration in setUserAuthenticationParameters with Opengrep
 id: MASTG-DEMO-0093
 code: [kotlin]
 test: MASTG-TEST-0330
@@ -16,7 +16,7 @@ When a key is configured with `setUserAuthenticationParameters(86400, type)` (86
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-biometric-validity-duration.yml }}
 
@@ -24,15 +24,15 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 ## Observation
 
-The output shows the usage of `setUserAuthenticationParameters` and `setUserAuthenticationValidityDurationSeconds` including the duration values.
+The output shows the usage of `setUserAuthenticationParameters` and `setUserAuthenticationValidityDurationSeconds`, with the configured duration captured as `$DURATION`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test fails because the output shows:
 
-- Line 279: `setUserAuthenticationValidityDurationSeconds(86400)` is called, configuring the key to remain unlocked for 86400 seconds (24 hours) after authentication.
-- Line 281: `setUserAuthenticationParameters(86400, ...)` is also called with the same 24-hour duration.
+- Line 61: `setUserAuthenticationValidityDurationSeconds(86400)` is called, configuring the key to remain unlocked for 86400 seconds (24 hours) after authentication (`$DURATION` is `86400`).
+- Line 61: `setUserAuthenticationParameters(86400, ...)` is also called in the same key specification, with the same 24-hour duration.
 
 For sensitive operations, keys should use `setUserAuthenticationParameters(0, type)` to require authentication for every cryptographic operation, ensuring that each use of the key requires biometric verification and user presence.
