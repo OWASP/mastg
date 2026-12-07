@@ -14,7 +14,7 @@ This sample connects to <https://tlsexpired.no>, which has an expired SSL certif
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-network-onreceivedsslerror.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule identified one instance of the use of the `onReceivedSslError(...)` in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

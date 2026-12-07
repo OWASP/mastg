@@ -26,7 +26,7 @@ xmlns:tools="http://schemas.android.com/tools">
     </activity>
 
     <provider
-        android:name="org.owasp.mastestapp.MastgTest$AppointmentProvider"
+        android:name=".MastgTest$AppointmentProvider"
         android:authorities="org.owasp.mastestapp.appointments"
         android:exported="true" />
 

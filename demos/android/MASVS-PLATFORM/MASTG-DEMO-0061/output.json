@@ -1,0 +1,15 @@
+[
+  {
+    "rule": "mastg-android-flag-secure-enable-flags",
+    "path": "MastgTest_reversed.java",
+    "lines": "32",
+    "message": "[MASVS-PLATFORM] Make sure you use this flag for all screens with sensitive data",
+    "code": [
+      "((Activity) this.context).getWindow().addFlags(8192);"
+    ],
+    "vars": {
+      "$1": "8192",
+      "$F": "8192"
+    }
+  }
+]

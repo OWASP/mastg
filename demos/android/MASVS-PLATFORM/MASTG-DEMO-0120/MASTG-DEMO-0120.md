@@ -17,7 +17,7 @@ The code below implements an `AppointmentProvider` backed by a SQLite database t
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-content-provider-exported.yml }}
 
@@ -27,7 +27,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The output should contain a finding that a `<provider>` is exported (`android:exported="true"`) without `android:readPermission`, `android:writePermission`, or `android:permission`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -20,7 +20,7 @@ If the app wouldn't use the insecure `TrustManager`, you would see this message:
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-network-checkservertrusted.yml }}
 
@@ -30,7 +30,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule identified one instance in the code where `checkServerTrusted(...)` is used without exception handling.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

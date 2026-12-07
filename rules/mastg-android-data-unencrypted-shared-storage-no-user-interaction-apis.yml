@@ -7,10 +7,11 @@ rules:
       summary: This rule looks for methods that returns locations to "external storage" which is shared with other apps
     message: "[MASVS-STORAGE] Make sure to encrypt files at these locations if necessary"
     pattern-either:
-      - pattern: $X.getExternalStorageDirectory(...)
-      - pattern: $X.getExternalStoragePublicDirectory(...)
-      - pattern: $X.getDownloadCacheDirectory(...)
+      - pattern: $_.getExternalStorageDirectory(...)
+      - pattern: $_.getExternalStoragePublicDirectory(...)
+      - pattern: $_.getDownloadCacheDirectory(...)
       - pattern: Intent.ACTION_CREATE_DOCUMENT
+      - pattern: '"android.intent.action.CREATE_DOCUMENT"'
   - id: mastg-android-data-unencrypted-shared-storage-no-user-interaction-external-api-scoped
     severity: WARNING
     languages:
@@ -19,11 +20,11 @@ rules:
       summary: This rule looks for methods that returns locations to "scoped external storage"
     message: "[MASVS-STORAGE] These locations might be accessible to other apps on Android 10 and below given relevant permissions"
     pattern-either:
-      - pattern: $X.getExternalFilesDir(...)
-      - pattern: $X.getExternalFilesDirs(...)
-      - pattern: $X.getExternalCacheDir(...)
-      - pattern: $X.getExternalCacheDirs(...)
-      - pattern: $X.getExternalMediaDirs(...)
+      - pattern: $_.getExternalFilesDir(...)
+      - pattern: $_.getExternalFilesDirs(...)
+      - pattern: $_.getExternalCacheDir(...)
+      - pattern: $_.getExternalCacheDirs(...)
+      - pattern: $_.getExternalMediaDirs(...)
   - id: mastg-android-data-unencrypted-shared-storage-no-user-interaction-mediastore
     severity: WARNING
     languages:
@@ -33,4 +34,4 @@ rules:
     message: "[MASVS-STORAGE] Make sure to want this data to be shared with other apps"
     pattern-either:
       - pattern: import android.provider.MediaStore
-      - pattern: $X.MediaStore
+      - pattern: $_.MediaStore

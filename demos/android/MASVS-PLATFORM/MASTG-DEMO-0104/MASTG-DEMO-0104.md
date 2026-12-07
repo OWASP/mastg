@@ -19,7 +19,7 @@ Note that the `SYSTEM_ALERT_WINDOW` permission itself isn't a vulnerability in t
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed manifest to check for the `SYSTEM_ALERT_WINDOW` permission.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed manifest to check for the `SYSTEM_ALERT_WINDOW` permission.
 
 {{ ../../../../rules/mastg-android-system-alert-window.yml }}
 
@@ -29,7 +29,7 @@ Let's run our @MASTG-TOOL-0110 rule against the reversed manifest to check for t
 
 The rule detected the `SYSTEM_ALERT_WINDOW` permission in the manifest:
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

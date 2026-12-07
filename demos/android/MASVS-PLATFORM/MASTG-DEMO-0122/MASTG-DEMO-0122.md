@@ -17,7 +17,7 @@ The Android Manifest exports the activity `ShareReportActivity` that can be quer
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the `filepaths.xml` resource.
+Let's run our @MASTG-TOOL-0x01 rule against the `filepaths.xml` resource.
 
 {{ ../../../../rules/mastg-android-fileprovider-broad-scope.yml }}
 
@@ -27,7 +27,7 @@ Let's run our @MASTG-TOOL-0110 rule against the `filepaths.xml` resource.
 
 The rule flags the `files-path` element with `path="."`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

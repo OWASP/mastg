@@ -1,0 +1,53 @@
+[
+  {
+    "rule": "mastg-android-ssl-socket-hostnameverifier",
+    "path": "MastgTest_reversed.java",
+    "lines": "38",
+    "message": "Detected usage of SSLSocket API with or without a HostnameVerifier",
+    "code": [
+      "SocketFactory socketFactory = SSLSocketFactory.getDefault();"
+    ]
+  },
+  {
+    "rule": "mastg-android-ssl-socket-hostnameverifier",
+    "path": "MastgTest_reversed.java",
+    "lines": "40",
+    "message": "Detected usage of SSLSocket API with or without a HostnameVerifier",
+    "code": [
+      "SSLSocketFactory sslSocketFactory = (SSLSocketFactory) socketFactory;"
+    ]
+  },
+  {
+    "rule": "mastg-android-ssl-socket-hostnameverifier",
+    "path": "MastgTest_reversed.java",
+    "lines": "41",
+    "message": "Detected usage of SSLSocket API with or without a HostnameVerifier",
+    "code": [
+      "Socket socketCreateSocket = sslSocketFactory.createSocket(\"wrong.host.badssl.com\", 443);"
+    ],
+    "vars": {
+      "$SF": "sslSocketFactory"
+    }
+  },
+  {
+    "rule": "mastg-android-ssl-socket-hostnameverifier",
+    "path": "MastgTest_reversed.java",
+    "lines": "45",
+    "message": "Detected usage of SSLSocket API with or without a HostnameVerifier",
+    "code": [
+      "HostnameVerifier hostnameVerifier = HttpsURLConnection.getDefaultHostnameVerifier();"
+    ]
+  },
+  {
+    "rule": "mastg-android-ssl-socket-hostnameverifier",
+    "path": "MastgTest_reversed.java",
+    "lines": "47",
+    "message": "Detected usage of SSLSocket API with or without a HostnameVerifier",
+    "code": [
+      "if (!hostnameVerifier.verify(\"wrong.host.badssl.com\", session)) {"
+    ],
+    "vars": {
+      "$HNV": "hostnameVerifier"
+    }
+  }
+]

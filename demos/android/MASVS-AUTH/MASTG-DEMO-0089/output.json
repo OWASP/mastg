@@ -1,0 +1,23 @@
+[
+  {
+    "rule": "mastg-android-biometric-device-credential-fallback",
+    "path": "MastgTest_reversed.java",
+    "lines": "38",
+    "message": "[MASVS-AUTH-3] BiometricPrompt allows fallback to device credentials. For sensitive operations, consider using BIOMETRIC_STRONG only.",
+    "code": [
+      "final BiometricPrompt prompt1 = new BiometricPrompt.Builder(this.context).setTitle(\"Test 1: Device Credential\").setSubtitle(\"Using DEVICE_CREDENTIAL (Security: FAIL)\").setDescription(\"This allows also PIN/pattern/password authentication\").setAllowedAuthenticators(32783).setDeviceCredentialAllowed(true).build();"
+    ],
+    "vars": {
+      "$VALUE": "32783"
+    }
+  },
+  {
+    "rule": "mastg-android-biometric-device-credential-fallback",
+    "path": "MastgTest_reversed.java",
+    "lines": "38",
+    "message": "[MASVS-AUTH-3] BiometricPrompt allows fallback to device credentials. For sensitive operations, consider using BIOMETRIC_STRONG only.",
+    "code": [
+      "final BiometricPrompt prompt1 = new BiometricPrompt.Builder(this.context).setTitle(\"Test 1: Device Credential\").setSubtitle(\"Using DEVICE_CREDENTIAL (Security: FAIL)\").setDescription(\"This allows also PIN/pattern/password authentication\").setAllowedAuthenticators(32783).setDeviceCredentialAllowed(true).build();"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-data-unencrypted-shared-storage-no-user-interaction-external-api-scoped",
+    "path": "MastgTest_reversed.java",
+    "lines": "26",
+    "message": "[MASVS-STORAGE] These locations might be accessible to other apps on Android 10 and below given relevant permissions",
+    "code": [
+      "File externalStorageDir = this.context.getExternalFilesDir(null);"
+    ]
+  }
+]

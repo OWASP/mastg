@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of BiometricPrompt without Explicit User Confirmation with semgrep
+title: Uses of BiometricPrompt without Explicit User Confirmation with Opengrep
 id: MASTG-DEMO-0092
 code: [kotlin]
 test: MASTG-TEST-0329
@@ -16,7 +16,7 @@ When `setConfirmationRequired(false)` is used, passive biometrics (like face rec
 
 ## Steps
 
-Run @MASTG-TOOL-0110 rules against the sample code.
+Run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-biometric-no-confirmation-required.yml }}
 
@@ -26,10 +26,10 @@ Run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows the uses of `setConfirmationRequired()`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test fails because the output shows one reference to a biometric authentication that disables explicitly user confirmation:
 
-- Line 82: `setConfirmationRequired(false)` is called, which allows the authentication to succeed implicitly without the user actively confirming the action.
+- Line 91: `setConfirmationRequired(false)` is called, which allows the authentication to succeed implicitly without the user actively confirming the action.

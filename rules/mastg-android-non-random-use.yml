@@ -9,8 +9,8 @@ rules:
     message: "[MASVS-CRYPTO-1] The application makes use of non-random sources."
     pattern-either:
         - patterns:
-            - pattern-inside: $M(...){ ... }
+            - pattern-inside: $_(...){ ... }
             - pattern-either:
                 - pattern: new Date()
                 - pattern: System.currentTimeMillis()
-                - pattern: (Calendar $C).get(...)
+                - pattern: (Calendar $_).get(...)

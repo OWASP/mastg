@@ -24,7 +24,7 @@ The code shows four different scenarios:
 
 ## Steps
 
-Run the @MASTG-TOOL-0110 rule against the reversed Java code to identify all PendingIntent creation calls.
+Run the @MASTG-TOOL-0x01 rule against the reversed Java code to identify all PendingIntent creation calls.
 
 {{ ../../../../rules/mastg-android-pendingintent-mutable.yml }}
 
@@ -34,17 +34,17 @@ Run the @MASTG-TOOL-0110 rule against the reversed Java code to identify all Pen
 
 The rule identifies **3 findings** where `PendingIntent` creation APIs include insecure implementations.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
-Review each of the reported instances:
+Review each of the reported instances. The decompiled code shows the flag values as literals: `134217728` (`0x08000000`) is `FLAG_UPDATE_CURRENT`, `33554432` (`0x02000000`) is `FLAG_MUTABLE`, and `67108864` (`0x04000000`) is `FLAG_IMMUTABLE`.
 
-- **Line 25**: FAIL - Uses `PendingIntent.getActivity()` with an implicit intent (`ACTION_VIEW`) and `FLAG_UPDATE_CURRENT` without `FLAG_IMMUTABLE`. A malicious app could intercept this PendingIntent and modify its target.
+- **Line 24**: FAIL - Uses `PendingIntent.getActivity()` with an implicit intent (`ACTION_VIEW`) and `FLAG_UPDATE_CURRENT` without `FLAG_IMMUTABLE`. A malicious app could intercept this PendingIntent and modify its target.
 
-- **Line 28**: FAIL - Uses `PendingIntent.getService()` with `FLAG_MUTABLE` explicitly set. Even though the intent is explicit, the mutable flag allows modification of unfilled fields.
+- **Line 27**: FAIL - Uses `PendingIntent.getService()` with `FLAG_MUTABLE` explicitly set. Even though the intent is explicit, the mutable flag allows modification of unfilled fields.
 
-- **Line 31**: FAIL - Uses `PendingIntent.getBroadcast()` with an implicit intent (custom action) and no flags. On API < 31, the absence of flags results in implicit mutability.
+- **Line 30**: FAIL - Uses `PendingIntent.getBroadcast()` with an implicit intent (custom action) and no flags. On API < 31, the absence of flags results in implicit mutability.
 
 The test fails for the three instances because they either lack `FLAG_IMMUTABLE` or use implicit intents that could be hijacked.
 

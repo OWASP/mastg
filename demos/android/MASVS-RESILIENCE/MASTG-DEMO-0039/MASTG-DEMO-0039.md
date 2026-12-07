@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Detecting StrictMode PenaltyLog Usage with Semgrep
+title: Detecting StrictMode PenaltyLog Usage with Opengrep
 id: MASTG-DEMO-0039
 code: [kotlin]
 test: MASTG-TEST-0265
@@ -8,13 +8,13 @@ test: MASTG-TEST-0265
 
 ## Sample
 
-This sample demonstrates the static detection of `StrictMode` in the app using Semgrep. The app enables a `StrictMode` policy to detect leaked SQLite objects and intentionally leaves a cursor unclosed to trigger the policy.
+This sample demonstrates the static detection of `StrictMode` in the app using Opengrep. The app enables a `StrictMode` policy to detect leaked SQLite objects and intentionally leaves a cursor unclosed to trigger the policy.
 
 {{ ../MASTG-DEMO-0037/MastgTest.kt # MastgTest_reversed.java }}
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-strictmode.yml }}
 
@@ -24,7 +24,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows all usages of APIs related to `StrictMode.setVmPolicy`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -1,4 +1,4 @@
-package org.owasp.mastestapp;
+package org.owasp.mastestapp.mastgdemo0100;
 
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectOutputStream;
@@ -38,6 +38,6 @@ public class PayloadGenerator {
 
         String base64Payload = Base64.getEncoder().encodeToString(bos.toByteArray());
 
-        System.out.println("adb shell am start -n org.owasp.mastestapp/.MainActivity --es payload_b64 '" + base64Payload + "'");
+        System.out.println("adb shell am start -n org.owasp.mastestapp.mastgdemo0100/.MainActivity --es payload_b64 '" + base64Payload + "'");
     }
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "mastg-android-overlay-protection-hide-overlay-windows-permission",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "14",
+    "message": "[MASVS-PLATFORM-3] HIDE_OVERLAY_WINDOWS permission is declared, required to use setHideOverlayWindows",
+    "code": [
+      "<uses-permission android:name=\"android.permission.HIDE_OVERLAY_WINDOWS\"/>"
+    ]
+  },
+  {
+    "rule": "mastg-android-overlay-protection-sethideoverlaywindows",
+    "path": "MastgTest_reversed.java",
+    "lines": "55",
+    "message": "[MASVS-PLATFORM-3] setHideOverlayWindows is used to prevent overlay windows from appearing over this window",
+    "code": [
+      "activity.getWindow().setHideOverlayWindows(true);"
+    ]
+  }
+]

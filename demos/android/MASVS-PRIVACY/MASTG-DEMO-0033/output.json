@@ -1,0 +1,38 @@
+[
+  {
+    "rule": "detect-dangerous-android-permissions",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "14",
+    "message": "Dangerous Android permission found:",
+    "code": [
+      "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>"
+    ]
+  },
+  {
+    "rule": "detect-dangerous-android-permissions",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "15",
+    "message": "Dangerous Android permission found:",
+    "code": [
+      "<uses-permission android:name=\"android.permission.READ_CONTACTS\"/>"
+    ]
+  },
+  {
+    "rule": "detect-dangerous-android-permissions",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "16",
+    "message": "Dangerous Android permission found:",
+    "code": [
+      "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>"
+    ]
+  },
+  {
+    "rule": "detect-dangerous-android-permissions",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "17",
+    "message": "Dangerous Android permission found:",
+    "code": [
+      "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>"
+    ]
+  }
+]

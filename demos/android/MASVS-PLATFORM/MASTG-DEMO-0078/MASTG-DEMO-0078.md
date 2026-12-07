@@ -14,13 +14,13 @@ The following sample code contains:
 - the AndroidManifest.xml that declares the runtime permission `POST_NOTIFICATIONS` permission that allows the app to post notifications (Android API 33 and higher).
 
 !!! note
-    To execute the test on a device, we must ensure that the app has the `POST_NOTIFICATIONS` permission granted. This can be done either via the @MASTG-TOOL-0004 command, such as `adb shell pm grant org.owasp.mastestapp android.permission.POST_NOTIFICATIONS` or by navigating to the app settings on the device and manually enabling the permission.
+    To execute the test on a device, we must ensure that the app has the `POST_NOTIFICATIONS` permission granted. This can be done either via the @MASTG-TOOL-0004 command, such as `adb shell pm grant org.owasp.mastestapp.mastgdemo0078 android.permission.POST_NOTIFICATIONS` or by navigating to the app settings on the device and manually enabling the permission.
 
 {{ MastgTest.kt # AndroidManifest.xml }}
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed Java code.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed Java code.
 
 {{ ../../../../rules/mastg-android-sensitive-data-in-notifications.yml }}
 
@@ -32,9 +32,9 @@ And another one against the sample manifest file.
 
 ## Observation
 
-The rule detected two instances in the code where the `setContentTitle` API is used to set the notification title, and 2 cases where the `setContentText` API is used to set the notification text. It also identified the location in the manifest file where the `POST_NOTIFICATIONS` permission is declared.
+The rule detected four instances in the code where the `setContentTitle` API is used to set the notification title, and four cases where the `setContentText` API is used to set the notification text (two findings per notification, on lines 54, 60, 66 and 72). It also identified the location in the manifest file where the `POST_NOTIFICATIONS` permission is declared.
 
-{{ output.txt # output2.txt }}
+{{ output.json # output2.json }}
 
 ## Evaluation
 

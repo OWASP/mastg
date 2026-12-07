@@ -1,0 +1,13 @@
+[
+  {
+    "rule": "mastg-android-network-checkservertrusted",
+    "path": "MastgTest_reversed.java",
+    "lines": "87-89",
+    "message": "Improper Server Certificate verification detected.",
+    "code": [
+      "@Override // javax.net.ssl.X509TrustManager",
+      "public void checkServerTrusted(X509Certificate[] chain, String authType) {",
+      "}"
+    ]
+  }
+]

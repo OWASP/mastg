@@ -1,0 +1,62 @@
+[
+  {
+    "rule": "mastg-android-root-detection-file-checks",
+    "path": "MastgTest_reversed.java",
+    "lines": "63",
+    "message": "[MASVS-RESILIENCE-1] The app checks for file existence, which may be part of root detection implementation.",
+    "code": [
+      "boolean exists = new File(path).exists();"
+    ],
+    "vars": {
+      "$PATH": "path"
+    }
+  },
+  {
+    "rule": "mastg-android-root-detection-runtime-exec",
+    "path": "MastgTest_reversed.java",
+    "lines": "82",
+    "message": "[MASVS-RESILIENCE-1] The app uses Runtime.exec(), which may be attempting to execute su or other commands for root detection.",
+    "code": [
+      "Process process = Runtime.getRuntime().exec(new String[]{\"which\", \"su\"});"
+    ],
+    "vars": {
+      "$CMD": "new String{\"which\"\"su\"}"
+    }
+  },
+  {
+    "rule": "mastg-android-root-detection-package-check",
+    "path": "MastgTest_reversed.java",
+    "lines": "141",
+    "message": "[MASVS-RESILIENCE-1] The app checks for installed packages, which may be looking for root management apps.",
+    "code": [
+      "this.context.getPackageManager().getPackageInfo(packageName, 0);"
+    ],
+    "vars": {
+      "$PKG": "packageName"
+    }
+  },
+  {
+    "rule": "mastg-android-root-detection-test-keys",
+    "path": "MastgTest_reversed.java",
+    "lines": "159",
+    "message": "[MASVS-RESILIENCE-1] The app checks Build.TAGS for test-keys, indicating custom ROM or root detection.",
+    "code": [
+      "if (buildTags != null && StringsKt.contains$default((CharSequence) buildTags, (CharSequence) \"test-keys\", false, 2, (Object) null)) {"
+    ],
+    "vars": {
+      "$TAGS": "buildTags"
+    }
+  },
+  {
+    "rule": "mastg-android-root-detection-system-properties",
+    "path": "MastgTest_reversed.java",
+    "lines": "188",
+    "message": "[MASVS-RESILIENCE-1] The app reads system properties via getprop, which may be checking for root indicators.",
+    "code": [
+      "Process process = Runtime.getRuntime().exec(new String[]{\"getprop\", key});"
+    ],
+    "vars": {
+      "$PROP": "key"
+    }
+  }
+]

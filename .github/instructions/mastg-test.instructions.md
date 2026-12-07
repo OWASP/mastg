@@ -46,7 +46,7 @@ What is allowed to differ (only because the platform forces it):
 - **Storage and platform mechanisms** (for example, `UserDefaults`/`NSUserDefaults` vs. `SharedPreferences`; jailbroken vs. rooted).
 - **`knowledge` and `best-practices` pages**: each platform links its own.
 - **TECH IDs in Steps and `**Further Validation Required:**` blocks**: use the canonical per-platform technique (see [Preferred TECH IDs by Platform and Test Type](#preferred-tech-ids-by-platform-and-test-type)).
-- **Demos and tooling**: the underlying analysis tool may differ (for example, r2/disassembly on iOS vs. semgrep on Android). Keep demo structure parallel where practical.
+- **Demos and tooling**: the underlying analysis tool may differ (for example, r2/disassembly on iOS vs. Opengrep on Android). Keep demo structure parallel where practical.
 
 When you create or modify a test that has a counterpart on the other platform, update both so they stay in sync. If you intentionally diverge beyond the platform-forced differences above, that divergence must be justified and discussed with the team.
 
@@ -72,7 +72,7 @@ Follow a consistent style across all test titles.
 
 #### Conventions
 
-- Static: "References to…" (semgrep/r2)
+- Static: "References to…" (Opengrep/r2)
 - Dynamic: "Runtime Use …" (frida/frooky)
 
 Exceptions may apply where "Runtime ..." feels forced, for example, tests using adb, local backups, or filesystem snapshots.

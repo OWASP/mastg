@@ -26,7 +26,7 @@ When you tap **Start**, the app shows the form at the bottom of the screen and l
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reverse-engineered code.
+Let's run our @MASTG-TOOL-0x01 rule against the reverse-engineered code.
 
 {{ ../../../../rules/mastg-android-accessibility-data-sensitive.yaml }}
 
@@ -36,26 +36,26 @@ Let's run our @MASTG-TOOL-0110 rule against the reverse-engineered code.
 
 The rule reports the calls to `setAccessibilityDataSensitive` and `setFilterTouchesWhenObscured` in the reverse-engineered code. In the decompiled code, the constants appear as their integer values: `1` for `ACCESSIBILITY_DATA_SENSITIVE_YES` and `2` for `ACCESSIBILITY_DATA_SENSITIVE_NO`.
 
-{{ output.txt }}
+{{ output.json }}
 
-- Line 64: the password field calls `setAccessibilityDataSensitive(1)`.
-- Line 67: the one-time code field calls `setFilterTouchesWhenObscured(true)`.
-- Line 71: the payment container calls `setAccessibilityDataSensitive(1)`.
-- Line 82: the **Confirm Payment** button calls `setAccessibilityDataSensitive(2)`.
+- Line 63: the password field calls `setAccessibilityDataSensitive(1)`.
+- Line 66: the one-time code field calls `setFilterTouchesWhenObscured(true)`.
+- Line 70: the payment container calls `setAccessibilityDataSensitive(1)`.
+- Line 81: the **Confirm Payment** button calls `setAccessibilityDataSensitive(2)`.
 
 ## Evaluation
 
 The test case fails because two views that handle sensitive data aren't accessibility data sensitive:
 
-- The username field (line 61) doesn't appear in the output because the app doesn't configure any protection for it.
-- The **Confirm Payment** button (line 82) is reported by the `mastg-android-accessibility-data-sensitive-disabled` rule because the app calls `setAccessibilityDataSensitive(2)` on it, which overrides the protection inherited from the payment container.
+- The username field (line 60) doesn't appear in the output because the app doesn't configure any protection for it.
+- The **Confirm Payment** button (line 81) is reported by the `mastg-android-accessibility-data-sensitive-disabled` rule because the app calls `setAccessibilityDataSensitive(2)` on it, which overrides the protection inherited from the payment container.
 
 The remaining views are protected:
 
-- The password field (line 64) is explicitly marked as accessibility data sensitive.
-- The one-time code field (line 67) sets `filterTouchesWhenObscured` and keeps the default `ACCESSIBILITY_DATA_SENSITIVE_AUTO` value, so it's treated as accessibility data sensitive.
-- The card number field (line 72) doesn't appear in the output, but the payment container (line 71) is marked as accessibility data sensitive and the field keeps the default value, so it inherits the protection.
+- The password field (line 63) is explicitly marked as accessibility data sensitive.
+- The one-time code field (line 66) sets `filterTouchesWhenObscured` and keeps the default `ACCESSIBILITY_DATA_SENSITIVE_AUTO` value, so it's treated as accessibility data sensitive.
+- The card number field (line 71) doesn't appear in the output, but the payment container (line 70) is marked as accessibility data sensitive and the field keeps the default value, so it inherits the protection.
 
-Note that the output only lists the views for which the app configures the protection. Views without any configuration, such as the username field (line 61) and the **Cancel** button (line 85), don't appear, so you have to find them by reviewing the reverse-engineered code. This is manageable in a small sample but hard in a real app. @MASTG-DEMO-0160 shows how enumerating the views at runtime lists every view on the screen, including these, together with its effective value.
+Note that the output only lists the views for which the app configures the protection. Views without any configuration, such as the username field (line 60) and the **Cancel** button (line 84), don't appear, so you have to find them by reviewing the reverse-engineered code. This is manageable in a small sample but hard in a real app. @MASTG-DEMO-0160 shows how enumerating the views at runtime lists every view on the screen, including these, together with its effective value.
 
 When you tap **Start**, the app confirms these results at runtime by listing the value returned by `isAccessibilityDataSensitive` for each view: `false` for the username field and the **Confirm Payment** button, and `true` for the other fields.

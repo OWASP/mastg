@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of BiometricPrompt with Device Credential Fallback with semgrep
+title: Uses of BiometricPrompt with Device Credential Fallback with Opengrep
 id: MASTG-DEMO-0089
 code: [kotlin]
 test: MASTG-TEST-0326
@@ -16,7 +16,7 @@ It shows both weaker configurations that allow fallback to device credentials (P
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-biometric-device-credential-fallback.yml }}
 
@@ -26,7 +26,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows all usages of APIs that configure biometric authentication.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
