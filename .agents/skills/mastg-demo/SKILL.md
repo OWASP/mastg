@@ -1,6 +1,8 @@
 ---
 name: mastg-demo
 description: Create, update, or review MASTG-DEMO content under demos/, including Markdown, sample files, build configuration, scripts, and generated artifacts.
+metadata:
+  publish: "true"
 ---
 
 # Writing MASTG Demo Files
@@ -34,7 +36,7 @@ Demos that analyze a binary, either the iOS main binary or an Android native lib
 
 Don't edit these files to match the sample or the write-up. When you change the sample code or a script, regenerate them.
 
-A demo is not ready for review until it has been verified end to end:
+A demo isn't ready for review until it has been verified end to end:
 
 - The app builds and runs with the demo's files.
 - The artifacts come from that build, including the decompiled code for demos that only need static analysis.
@@ -47,7 +49,7 @@ Demos are required to be **fully self-contained** and should **not rely on exter
 
 **Don't create demos for outdated OS versions** that aren't supported by the MASTG. The MASTestApp is always intended to be up to date and aligned with the versions supported by the MASTG, thereby avoiding additional maintenance of the MASTestApp. However, you can include demos showcasing the "good case" in the metadata using `kind: pass` in certain cases where it can be helpful or educational. This is permitted as long as the demos work with the current version of the MASTestApp. For demos that act as a standalone attacker app targeting a victim app, use `kind: attack` (see [kind](#kind) for details).
 
-Please specify the mobile platform version, IDE version, and device.
+Every demo **MUST** include `verified-with` metadata that records the environment used for validation. If you validate a demo on an emulator or simulator, state this explicitly in the pull request description.
 
 Android Example:
 
@@ -85,6 +87,16 @@ MastgTest_reversed.java
 native-root-check.cpp
 output.txt
 run.sh*
+```
+
+## Images
+
+Store demo images in `Document/Images/Demos/<demo-id>/`. Don't use paths relative to the demo's Markdown file. The website serves the page from a different location and doesn't rewrite those paths.
+
+You can reuse images from other demos to avoid duplication. For example, @MASTG-DEMO-0140 references an image from @MASTG-DEMO-0136:
+
+```html
+<img src="Images/Demos/MASTG-DEMO-0136/implicit-intent-choose-app.png" alt="Android app chooser" width="50%" />
 ```
 
 ## Android: App Customization Files
@@ -149,6 +161,7 @@ The build system (`.github/workflows/build-ios-demos.yml`) processes the followi
 | Demo file | Purpose |
 | --- | --- |
 | `MastgTest.swift` | Replaces `MASTestApp/MastgTest.swift` (main test entry point) |
+| `MASTestAppApp.swift` | Replaces `MASTestApp/MASTestAppApp.swift` (app entry point) |
 | `Info.plist` | Replaces `MASTestApp/Info.plist` (app configuration) |
 | `entitlements.plist` | Passed to `ldid` during signing (for example, to request `com.apple.developer.associated-domains`) |
 
@@ -170,6 +183,16 @@ Example:
 id: MASTG-DEMO-0054
 ```
 
+### test
+
+The related test ID.
+
+Example:
+
+```md
+test: MASTG-TEST-0212
+```
+
 ### title
 
 The title should concisely express what the demo is about.
@@ -183,6 +206,51 @@ title: Common Uses of Insecure Random APIs
 ### platform
 
 The mobile platform. One of: `ios`, `android`.
+
+### verified-with
+
+Required. Records the exact environment used to validate the demo.
+
+Valid `environment` values are `physical`, `emulator`, `simulator`, and `host`.
+
+- `device`: the physical device or virtual device profile. Required unless `environment` is `host`.
+- `os`: the exact operating system version used for validation.
+- `tools`: the exact versions of tools used to build, execute, or produce the observation. Include the IDE when applicable.
+
+Physical Android device example:
+
+```yaml
+verified-with:
+  environment: physical
+  device: Google Pixel 8
+  os: Android 15 (API level 35)
+  tools:
+    Frida: 17.2.17
+```
+
+Android emulator example:
+
+```yaml
+verified-with:
+  environment: emulator
+  device: Pixel 8 API 35 AVD
+  os: Android 15 (API level 35)
+  tools:
+    Frooky: 1.4.0
+    Frida: 17.2.17
+```
+
+Host-only static analysis example:
+
+```yaml
+verified-with:
+  environment: host
+  os: macOS 15.5
+  tools:
+    Semgrep: 1.125.0
+```
+
+Record the versions used for validation, not the minimum supported versions.
 
 ### code
 
@@ -473,7 +541,7 @@ Example: frida-trace
 
 `frida-trace -U -f org.owasp.mastestapp --runtime=v8 -j '*!*certificate*/isu' > output.txt`
 
-Example: frida (use only when frooky is not enough, see [Frida reference](../mastg-demo-tooling/references/frida.md))
+Example: frida (use only when frooky isn't enough, see [Frida reference](../mastg-demo-tooling/references/frida.md))
 
 `frida -U org.owasp.mastestapp -l hook_edittext.js > output.txt`
 

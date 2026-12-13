@@ -1,3 +1,10 @@
+---
+metadata:
+  publish: "true"
+---
+
+# Writing Frida scripts for MASTG demos
+
 This guide defines how to write and use Frida scripts in MASTG demos. Scripts live alongside the demo content and are executed by `run.sh` to produce the demo's Observation output.
 
 **Note:** Prefer Frooky hooks over Frida scripts where possible, as they require less code. See [Frooky hook configuration](frooky.md) for details.
@@ -10,7 +17,7 @@ This guide defines how to write and use Frida scripts in MASTG demos. Scripts li
 Examples:
 
 - `demos/ios/MASVS-AUTH/MASTG-DEMO-0042/script.js`
-- `demos/android/MASVS-NETWORK/MASTG-DEMO-0007/script.js`
+- `demos/android/MASVS-CODE/MASTG-DEMO-0158/script.js`
 
 ## Runtime and invocation
 
@@ -55,10 +62,15 @@ For more details, see:
 - <https://mas.owasp.org/MASTG/tools/generic/MASTG-TOOL-0031/#frida-17>
 - <https://frida.re/news/2025/05/17/frida-17-0-0-released/>
 
-## Inspiration
+## Reusing External Frida Code
 
-- Don't reinvent the wheel when something already exists. Use existing open-source sources when available, for example, <https://codeshare.frida.re/browse>.
-- If you use a source, be sure to document it and give credit to the author. Include a link to the source in a comment at the beginning of the frida script.
+Treat external Frida code, including CodeShare scripts, as untrusted code.
+
+- Inspect the complete source before you reuse it.
+- Confirm that its license permits reuse, and preserve all required license notices.
+- Copy only the parts that the demo requires. Don't load code from an external source at runtime.
+- Add the source URL and author attribution in a comment at the start of the script.
+- Test the copied code with the supported Frida version and the target app.
 
 Example:
 
@@ -86,4 +98,4 @@ var config = {
 - If a symbol/method is missing, log and continue.
 - Spawn vs attach: use `-f` for early instrumentation when needed.
 - Consider stripped binaries and symbol resolution; prefer Objective-C/Java-level hooks over raw native symbols where possible.
-- Version compatibility: ensure `frida-tools` (CLI on the host) and the device runtime (for example, `frida-server` on Android or injected runtime on iOS) use matching major/minor versions (17.x with 17.x).
+- Version compatibility: ensure the Frida client on the host and the device runtime (for example, `frida-server` on Android or an injected runtime on iOS) use the same major version. For reproducible tests, prefer the exact same version on both sides.

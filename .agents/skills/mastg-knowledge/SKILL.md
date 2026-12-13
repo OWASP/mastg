@@ -1,6 +1,8 @@
 ---
 name: mastg-knowledge
 description: Create, update, or review MASTG-KNOW articles under knowledge/, including front matter and neutral explanations of platform features.
+metadata:
+  publish: "true"
 ---
 
 # Writing MASTG Knowledge Files
@@ -15,7 +17,7 @@ Scope boundaries (this is important for consistency across the project):
 - Tests (MASTG-TEST) are issue-focused: what can go wrong with that thing in apps, and how to detect it.
 - Best Practices (MASTG-BEST) are prescriptive: how to prevent or fix the issues that tests look for.
 
-Because of this separation, do not include "what can go wrong", threat scenarios, failure criteria, or remediation advice in Knowledge pages.
+Because of this separation, don't include "what can go wrong", threat scenarios, failure criteria, or remediation advice in Knowledge pages.
 
 Avoid language and structures that imply security testing or remediation, for example:
 
@@ -32,15 +34,15 @@ Locations and taxonomy:
 
 File naming and IDs:
 
-- The filename defines the knowledge ID: `MASTG-KNOW-\d{4}.md`.
-- Do not add an `id:` field to the YAML front matter.
+- The file name defines the knowledge ID: `MASTG-KNOW-\d{4}.md`.
+- Don't add an `id:` field to the YAML front matter.
 - Place the file in the platform (`android` or `ios`) and MASVS category folder that best matches the subject.
 
 When creating a new knowledge page (whether during porting or writing from scratch), use a **fake ID** starting at `MASTG-KNOW-0x01` and incrementing within the PR (e.g., `MASTG-KNOW-0x01`, `MASTG-KNOW-0x02`, `MASTG-KNOW-0x03`). This prevents conflicts between parallel pull requests.
 
 Once your pull request is reviewed and ready to merge, the team will assign real IDs (for example, `MASTG-KNOW-0112`) before the content is published.
 
-Follow the global Markdown rules (see [the Markdown skill](../markdown-writing/SKILL.md)). Use `##` and `###` headings in the body.
+Use `##` and `###` headings in the body.
 
 ## Markdown: Metadata
 
@@ -80,13 +82,12 @@ Considerations for writing the content:
 - Explain behavior and implications that are relevant to security testing without framing them as "risks" or "attacks". (Tests cover "what can go wrong"; Best Practices cover "what to do about it".)
 - Include specific API names, version nuances, storage locations, and configuration knobs. Try to avoid code samples. Instead, refer to the existing MASTG-DEMO code files. If you include them, keep them short and explanatory.
 - Use references from official docs and standards. Avoid non-authoritative sources.
-- In body text, reference internal MAS identifiers with a leading `@` (for example, @MASTG-KNOW-0001, @MASTG-TEST-0204, @MASTG-TECH-0014, @MASTG-TOOL-0031, MASWE-0089).
+- In body text, reference internal MAS identifiers with a leading `@` (for example, @MASTG-KNOW-0001, @MASTG-TEST-0204, @MASTG-TECH-0014, @MASTG-TOOL-0031, @MASWE-0089).
 
 ## Writing conventions
 
 - Use American spelling, second person, and active voice.
 - Prefer short paragraphs and bullet lists for scannability.
-- Use HTML `<img>` for images as per the markdown instructions.
 
 ## Edge cases and guidance
 

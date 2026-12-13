@@ -1,6 +1,8 @@
 ---
 name: mastg-demo-tooling
 description: Create, update, or review MASTG demo analysis artifacts that use Frida, Frooky, mitmproxy, or radare2. Use for JavaScript hooks, Frooky hook JSON, mitmproxy addons, r2 command files, and their run.sh integration. Do not use for MASTG tool catalog pages or general installation documentation.
+metadata:
+  publish: "false"
 ---
 
 # MASTG Demo Tooling

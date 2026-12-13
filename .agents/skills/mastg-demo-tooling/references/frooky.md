@@ -1,12 +1,19 @@
+---
+metadata:
+  publish: "true"
+---
+
+# Writing MASTG Frooky Hook Configurations
+
 This guide defines how to write and use Frooky hook configurations in MASTG demos. Frooky (@MASTG-TOOL-0145) is a Frida-based dynamic analysis tool that uses JSON-based hook configurations, providing a declarative approach to method interception without writing custom Frida scripts.
 
-### Version Requirements
+## Version Requirements
 
 - Python 3+
 - Frooky installed via pip
 - Frida server 17 or later running on the target device
 
-### Location and naming
+## Location and naming
 
 - Place hook configurations inside the demo folder and name them `hooks.json`.
 - If multiple hook configurations are needed, use specific names (for example, `hooks_ssl.json`, `hooks_keystore.json`) and document which to run in the demo Steps and `run.sh`.
@@ -16,14 +23,15 @@ Examples:
 - `demos/android/MASVS-CRYPTO/MASTG-DEMO-0058/hooks.json`
 - iOS DEMO: TBD (currently no iOS demos use Frooky)
 
-### Runtime and invocation
+## Runtime and invocation
 
 Typical spawn usage in `run.sh`:
 
 ```bash
 frooky -U -f org.owasp.mastestapp --platform android hooks.json
+```
 
-### Hook configuration format
+## Hook configuration format
 
 Hook configurations are JSON files that declare which classes and methods to instrument:
 
@@ -72,18 +80,18 @@ Key fields:
 
 See more in the [frooky Usage page](https://github.com/cpholguera/frooky#usage).
 
-### Output format
+## Output format
 
 Frooky outputs JSON Lines (NDJSON) format to `output.json`.
 
-### Best practices
+## Best practices
 
 - Keep hook configurations focused on the specific APIs relevant to the demo.
 - Use meaningful category names that align with MASVS categories.
 - The output JSON provides structured data that can be directly referenced in the demo's **Observation** section. For example as `{{ output.json }}`.
 - Stack traces are automatically captured, helping identify the code locations calling the hooked methods.
 
-### Troubleshooting
+## Troubleshooting
 
 - Ensure Frida server is running on the target device before executing frooky.
 - Use `-f` for spawn mode when early instrumentation is needed.
