@@ -40,7 +40,7 @@ Relevant documentation.
 
 - [General Contributing Guidelines](https://mas.owasp.org/contributing/)
 - [Style Guide](https://mas.owasp.org/contributing/5_Style_Guide/)
-- [Porting MASTG v1 Tests to v2](https://github.com/OWASP/mastg/blob/master/.github/instructions/porting-mastg-v1-tests-to-v2.instructions.md)
-- [Instructions for new MASTG components](https://github.com/OWASP/mastg/tree/master/.github/instructions)
+- [Porting MASTG v1 Tests to v2](https://mas.owasp.org/contributing/writing-content/porting-mastg-v1-tests-to-v2.instructions/)
+- [Instructions for new MASTG components](https://mas.owasp.org/contributing/writing-content/)
 
 Contributors are expected to understand basic git and GitHub workflows, including forks, branches, commits, and pull requests. The project does not provide training. Pull requests that do not meet these minimum requirements may be closed without review.

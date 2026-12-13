@@ -1,6 +1,6 @@
 ---
-name: 'Style and Formatting for MASTG Markdown Files'
-applyTo: '**/*.md'
+name: markdown-writing
+description: Write and review Markdown using the repository's contextual formatting rules. Use whenever creating, editing, or reviewing Markdown files.
 ---
 
 ## Markdown Content Rules

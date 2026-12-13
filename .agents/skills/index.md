@@ -10,26 +10,26 @@ The following writing guidelines are available:
 
 ### Core Content Types
 
-- **[Tests](mastg-test.instructions.md)** - Guidelines for writing security tests that validate MASWE weaknesses
-- **[Demos](mastg-demo.instructions.md)** - Guidelines for creating demonstrative examples with working code samples
-- **[Knowledge](mastg-knowledge.instructions.md)** - Guidelines for writing knowledge articles about mobile security concepts
-- **[Techniques](mastg-techniques.instructions.md)** - Guidelines for documenting security testing techniques
-- **[Tools](mastg-tools.instructions.md)** - Guidelines for documenting security testing tools
-- **[Apps](mastg-apps.instructions.md)** - Guidelines for documenting test applications
-- **[Best Practices](mastg-best-practice.instructions.md)** - Guidelines for writing security best practices and mitigations
-- **[Rules](mastg-rules.instructions.md)** - Guidelines for writing static analysis rules
+- **[Tests](mastg-test/SKILL.md)** - Guidelines for writing security tests that validate MASWE weaknesses
+- **[Demos](mastg-demo/SKILL.md)** - Guidelines for creating demonstrative examples with working code samples
+- **[Knowledge](mastg-knowledge/SKILL.md)** - Guidelines for writing knowledge articles about mobile security concepts
+- **[Techniques](mastg-techniques/SKILL.md)** - Guidelines for documenting security testing techniques
+- **[Tools](mastg-tools/SKILL.md)** - Guidelines for documenting security testing tools
+- **[Apps](mastg-apps/SKILL.md)** - Guidelines for documenting test applications
+- **[Best Practices](mastg-best-practice/SKILL.md)** - Guidelines for writing security best practices and mitigations
+- **[Rules](mastg-rules/SKILL.md)** - Guidelines for writing static analysis rules
 
 ### Scripts and Automation
 
-- **[Frida Scripts](mastg-frida-scripts.instructions.md)** - Guidelines for writing Frida instrumentation scripts
-- **[Frooky Hooks](mastg-frooky-hooks.instructions.md)** - Guidelines for writing Frooky hooks
-- **[MITMProxy Scripts](mastg-mitmproxy-scripts.instructions.md)** - Guidelines for writing MITMProxy scripts for network analysis
-- **[Radare2 Scripts](mastg-r2-scripts.instructions.md)** - Guidelines for writing Radare2 scripts for reverse engineering
+- **[Frida Scripts](mastg-demo-tooling/references/frida.md)** - Guidelines for writing Frida instrumentation scripts
+- **[Frooky Hooks](mastg-demo-tooling/references/frooky.md)** - Guidelines for writing Frooky hooks
+- **[MITMProxy Scripts](mastg-demo-tooling/references/mitmproxy.md)** - Guidelines for writing MITMProxy scripts for network analysis
+- **[Radare2 Scripts](mastg-demo-tooling/references/radare2.md)** - Guidelines for writing Radare2 scripts for reverse engineering
 
 ### General Guidelines
 
-- **[Markdown](markdown.instructions.md)** - General markdown formatting guidelines for MASTG content
-- **[Porting MASTG v1 Tests to v2](porting-mastg-v1-tests-to-v2.instructions.md)** - Guidelines for migrating legacy tests to the new format
+- **[Markdown](markdown-writing/SKILL.md)** - General markdown formatting guidelines for MASTG content
+- **[Porting MASTG v1 Tests to v2](porting-mastg-v1-tests-to-v2/SKILL.md)** - Guidelines for migrating legacy tests to the new format
 
 ## Before You Start
 

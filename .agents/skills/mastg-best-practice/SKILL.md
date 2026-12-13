@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Best Practices Files'
-applyTo: 'best-practices/*.md'
+name: mastg-best-practice
+description: Create, update, or review MASTG-BEST pages in best-practices/ that give recommendations and explain mitigations.
 ---
+
+# Writing MASTG Best Practices Files
 
 [https://mas.owasp.org/MASTG/best-practices/](https://mas.owasp.org/MASTG/best-practices/)
 [https://github.com/OWASP/owasp-mastg/tree/master/best-practices](https://github.com/OWASP/owasp-mastg/tree/master/best-practices)

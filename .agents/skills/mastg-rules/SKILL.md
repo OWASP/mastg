@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG SAST Rules'
-applyTo: 'rules/*.(yml|yaml)'
+name: mastg-rules
+description: Create, update, or review MASTG static analysis rule files in rules/ with .yml or .yaml extensions.
 ---
+
+# Writing MASTG SAST Rules
 
 SAST rules live in the `rules/` folder. They are referenced and reused by demos and should be stable and consistently named.
 

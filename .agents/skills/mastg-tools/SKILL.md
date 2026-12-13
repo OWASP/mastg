@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Tool Files'
-applyTo: 'tools/**/*.md'
+name: mastg-tools
+description: Create, update, or review MASTG-TOOL catalog pages under tools/, including their metadata, references, and deprecation notices.
 ---
+
+# Writing MASTG Tool Files
 
 Standards for authoring tool reference pages under `tools/`. These pages document tools used throughout tests, demos, and techniques in the MASTG.
 
@@ -24,7 +26,7 @@ Once your pull request is reviewed and ready to merge, the team will assign real
 
 ## Markdown structure
 
-- Follow the global Markdown rules in `.github/instructions/markdown.instructions.md`
+- Follow the global Markdown rules in [the Markdown skill](../markdown-writing/SKILL.md)
 - Headings in the body start at `##`. Use `##` and `###` only
 
 ### Metadata

@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Knowledge Files'
-applyTo: 'knowledge/**/*.md'
+name: mastg-knowledge
+description: Create, update, or review MASTG-KNOW articles under knowledge/, including front matter and neutral explanations of platform features.
 ---
+
+# Writing MASTG Knowledge Files
 
 Authoring standards for the Knowledge articles under `knowledge/`.
 
@@ -38,7 +40,7 @@ When creating a new knowledge page (whether during porting or writing from scrat
 
 Once your pull request is reviewed and ready to merge, the team will assign real IDs (for example, `MASTG-KNOW-0112`) before the content is published.
 
-Follow the global Markdown rules (see `.github/instructions/markdown.instructions.md`). Use `##` and `###` headings in the body.
+Follow the global Markdown rules (see [the Markdown skill](../markdown-writing/SKILL.md)). Use `##` and `###` headings in the body.
 
 ## Markdown: Metadata
 

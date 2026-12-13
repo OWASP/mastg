@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Test Files'
-applyTo: 'tests-beta/**/*.md'
+name: mastg-test
+description: Create, update, or review MASTG v2 test documents (MASTG-TEST) under tests-beta/, including metadata, structure, and MASWE mappings.
 ---
+
+# Writing MASTG Test Files
 
 A MASWE weakness can have one or more platform-specific tests associated with it.
 

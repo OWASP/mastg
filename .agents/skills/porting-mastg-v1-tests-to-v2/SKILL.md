@@ -1,11 +1,13 @@
 ---
-name: 'Porting MASTG v1 tests to v2'
-applyTo: 'tests*/**/*.md'
+name: porting-mastg-v1-tests-to-v2
+description: Port legacy MASTG v1 tests from tests/ to v2 in tests-beta/ or review such a migration, including coverage and deprecation of the original tests.
 ---
+
+# Porting MASTG v1 tests to v2
 
 ## Before you start
 
-This document focuses on the porting workflow. For how to write v2 tests (front matter fields, required sections, styles), see `mastg-test.instructions.md`. Do not duplicate that guidance here—follow it when drafting the ported test.
+This document focuses on the porting workflow. For how to write v2 tests (front matter fields, required sections, styles), see `../mastg-test/SKILL.md`. Do not duplicate that guidance here—follow it when drafting the ported test.
 
 Check some of the current tests and take them as a reference.
 
@@ -21,8 +23,8 @@ Also, review these. We'll be using them and creating new ones as well:
 
 ### Guidelines
 
-- How to write new **tests**: [MASTG Test Instructions](./mastg-test.instructions.md)
-- How to write **demos**: [MASTG Demo Instructions](./mastg-demo.instructions.md)
+- How to write new **tests**: [MASTG Test Instructions](../mastg-test/SKILL.md)
+- How to write **demos**: [MASTG Demo Instructions](../mastg-demo/SKILL.md)
 
 **Important** tips and guidelines:
 
@@ -84,7 +86,7 @@ Map to MASWE. You can check the new MASWE by searching for the old test ID in th
    **Example:** ["Post Quantum"](https://mas.owasp.org/MASTG/0x04g-Testing-Cryptography/#post-quantum)
 
 8. Avoid duplication: You may summarize, but focus the test on how to detect the issue in Android/iOS and why it matters for this test.
-9. Link mitigations: Ensure there is a clear mitigation in best practices; add the reference in front matter (field defined in `mastg-test.instructions.md`).
+9. Link mitigations: Ensure there is a clear mitigation in best practices; add the reference in front matter (field defined in `../mastg-test/SKILL.md`).
 10. Trim non-essential parts: If parts of the v1 test aren't relevant, remove them and note it in the ticket.
 
     **Example:** In MASTG-TEST-0017, what's written in dynamic analysis does not make sense: why should we validate that `setUserAuthenticationValidityDurationSeconds` is for real (we are not testing if Android features work; we assume they do). Perhaps we could also employ dynamic analysis, but using a different approach.
@@ -95,7 +97,7 @@ Map to MASWE. You can check the new MASWE by searching for the old test ID in th
 
 ## Porting considerations
 
-V1 tests often include techniques, tools, and theory/knowledge. Move that to the right place (or create it) and reference it (for example, @MASTG-TECH-0002, @MASTG-KNOW-0011, @MASTG-TOOL-0097). In the test body, use `@` prefixes; in YAML front matter, use bare IDs without `@`. For exact field names and section structure, see `mastg-test.instructions.md`.
+V1 tests often include techniques, tools, and theory/knowledge. Move that to the right place (or create it) and reference it (for example, @MASTG-TECH-0002, @MASTG-KNOW-0011, @MASTG-TOOL-0097). In the test body, use `@` prefixes; in YAML front matter, use bare IDs without `@`. For exact field names and section structure, see `../mastg-test/SKILL.md`.
 
 Theory must always be linked to the @MASTG-KNOW-xxxx components. If the theory is not covered yet, create a new knowledge page. If it's a general concept, it may still belong in the Document chapter under 0x04.
 
@@ -146,7 +148,7 @@ What other things should we consider here?
 
 ### Code Snippets
 
-If the v1 test has snippets that inspire a demo, prefer Kotlin and Swift for new examples (avoid Java/Objective-C). You can create a demo with `status: draft` and finish later. See `mastg-demo.instructions.md` for demo authoring.
+If the v1 test has snippets that inspire a demo, prefer Kotlin and Swift for new examples (avoid Java/Objective-C). You can create a demo with `status: draft` and finish later. See `../mastg-demo/SKILL.md` for demo authoring.
 
 You can create a demo **status: draft** and come back to it later. To ensure we extracted everything from V1. Create a ticket **"Finish Demo Draft MASTG-DEMO-xxxx"**
 
@@ -172,7 +174,7 @@ Avoid creating demos for unsupported versions.
 
 For example, WebView file access or defaults depend on this.
 
-Refer to `mastg-test.instructions.md` for:
+Refer to `../mastg-test/SKILL.md` for:
 
 - Exact front matter fields and examples
 - Required sections (Overview, Steps, Observation, Evaluation)

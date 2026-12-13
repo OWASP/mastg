@@ -6,6 +6,6 @@
     "**/*.md"
   ],
   "customRules": ["markdownlint-rule-search-replace"],
-  "ignores": ["node_modules", ".git", ".github/instructions/markdown.instructions.md", ".github/workflows", ".github/scripts", ".github/ISSUE_TEMPLATE", "src", "Crackmes", "Samples", "venv"],
+  "ignores": ["node_modules", ".git", ".agents/skills/markdown-writing/SKILL.md", ".github/workflows", ".github/scripts", ".github/ISSUE_TEMPLATE", "src", "Crackmes", "Samples", "venv"],
   "gitignore": true
 }

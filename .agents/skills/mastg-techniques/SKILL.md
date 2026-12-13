@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Technique Files'
-applyTo: 'techniques/**/*.md'
+name: mastg-techniques
+description: Create, update, or review MASTG-TECH pages under techniques/ that document reusable procedures and workflows.
 ---
+
+# Writing MASTG Technique Files
 
 Authoring standards for the techniques catalog under `techniques/`. Techniques document reusable procedures and workflows that are referenced by tests, demos, and other content across the guide.
 
@@ -21,7 +23,7 @@ When creating a new technique (whether during porting or writing from scratch), 
 
 Once your pull request is reviewed and ready to merge, the team will assign real IDs (for example, `MASTG-TECH-0018`) before the content is published.
 
-Follow the global Markdown rules (see `.github/instructions/markdown.instructions.md`). Use `##` for top-level sections inside the page.
+Follow the global Markdown rules (see [the Markdown skill](../markdown-writing/SKILL.md)). Use `##` for top-level sections inside the page.
 
 Note: YAML front matter uses `---` delimiters. Do not use `---` as a horizontal rule in the body.
 

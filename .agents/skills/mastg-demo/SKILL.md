@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Demo Files'
-applyTo: 'demos/**'
+name: mastg-demo
+description: Create, update, or review MASTG-DEMO content under demos/, including Markdown, sample files, build configuration, scripts, and generated artifacts.
 ---
+
+# Writing MASTG Demo Files
 
 A collection of demos (demonstrative examples) of the test that include working code samples and test scripts to ensure reproducibility and reliability.
 
@@ -28,7 +30,7 @@ Produce them by cloning the app of the demo, building and running it on a device
 - **Android:** [cpholguera/mas-app-android](https://github.com/cpholguera/mas-app-android). Copy the demo's files into the app at the paths listed in [Android: App Customization Files](#android-app-customization-files), build the APK with `./gradlew assembleDebug`, and install it on a device. Then follow ["MASTestApp for Android - Run the Extraction Script"](https://github.com/cpholguera/mas-app-android) to obtain the reversed `AndroidManifest.xml` and `MastgTest_reversed.java`, which is the MASTestApp's main file. Including the full version of these files is also useful for understanding the code in the context of the application, regardless of whether the demo focuses on a specific snippet. Demos with native code also include the native library (for example, `librootcheck.so`) from that same build.
 - **iOS:** [cpholguera/mas-app-ios](https://github.com/cpholguera/mas-app-ios). Copy the demo's files into the app at the paths listed in [iOS: App Customization Files](#ios-app-customization-files), then follow its README to build and run the app on a device or simulator. Then follow ["MASTestApp for iOS - Reverse Engineering"](https://github.com/cpholguera/mas-app-ios) to obtain the IPA file and the reversed `Info.plist` already converted to XML format. Currently, you need to extract the main binary, MASTestApp, manually, and include it in the demo folder (we allow this for now since the files are sufficiently small).
 
-Demos that analyze a binary, either the iOS main binary or an Android native library, typically use reverse engineering tools such as `r2` on it. See [Writing r2 scripts](mastg-r2-scripts.instructions.md).
+Demos that analyze a binary, either the iOS main binary or an Android native library, typically use reverse engineering tools such as `r2` on it. See [Writing r2 scripts](../mastg-demo-tooling/references/radare2.md).
 
 Don't edit these files to match the sample or the write-up. When you change the sample code or a script, regenerate them.
 
@@ -463,7 +465,7 @@ Example: semgrep
 
 #### Dynamic
 
-Example: frooky (preferred, see [mastg-frooky-hooks.instructions](mastg-frooky-hooks.instructions.md))
+Example: frooky (preferred, see [Frooky reference](../mastg-demo-tooling/references/frooky.md))
 
 `frooky -U -f org.owasp.mastestapp --platform android hooks.json`
 
@@ -471,12 +473,12 @@ Example: frida-trace
 
 `frida-trace -U -f org.owasp.mastestapp --runtime=v8 -j '*!*certificate*/isu' > output.txt`
 
-Example: frida (use only when frooky is not enough, see [mastg-frida-scripts.instructions](mastg-frida-scripts.instructions.md))
+Example: frida (use only when frooky is not enough, see [Frida reference](../mastg-demo-tooling/references/frida.md))
 
 `frida -U org.owasp.mastestapp -l hook_edittext.js > output.txt`
 
 #### Networking
 
-Example: mitmproxy (see [mastg-mitmproxy-scripts.instructions](mastg-mitmproxy-scripts.instructions.md))
+Example: mitmproxy (see [mitmproxy reference](../mastg-demo-tooling/references/mitmproxy.md))
 
 `mitmdump -s mitm_sensitive_logger.py`

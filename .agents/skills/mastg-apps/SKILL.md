@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG App Files'
-applyTo: 'apps/*.md'
+name: mastg-apps
+description: Create, update, or review MASTG-APP catalog entries under apps/android/ and apps/ios/, including their metadata and cross-references.
 ---
+
+# Writing MASTG App Files
 
 Standards for authoring reference application pages under `apps/`. These pages describe vulnerable or exemplary applications used across tests, techniques, and demos.
 
@@ -22,7 +24,7 @@ Once your pull request is reviewed and ready to merge, the team will assign real
 
 ## Markdown structure
 
-- Follow the global Markdown rules in `.github/instructions/markdown.instructions.md`
+- Follow the global Markdown rules in [the Markdown skill](../markdown-writing/SKILL.md)
 - Headings in the body start at `##`. Use `##` and `###` only
 
 ## Metadata
