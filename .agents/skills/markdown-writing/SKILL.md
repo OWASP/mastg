@@ -21,34 +21,6 @@ Use the following guidance for decisions that require editorial or technical con
 - **Headings**: Recommend restructuring when content includes H4 headings, and make a stronger recommendation for H5 headings.
 - **Links**: Use descriptive link text.
 
-### Writing Style and Tone
-
-See the [MAS Style Guide](https://mas.owasp.org/contributing/5_Style_Guide/) for:
-
-- [Scannability](https://mas.owasp.org/contributing/5_Style_Guide/#basic-principles)
-- [Content length and organization](https://mas.owasp.org/contributing/5_Style_Guide/#amount-of-content)
-- [Timeliness](https://mas.owasp.org/contributing/5_Style_Guide/#timeliness-of-content)
-- [Gender neutrality](https://mas.owasp.org/contributing/5_Style_Guide/#gender-neutrality)
-
-### Technical Writing Resources
-
-- [Google Technical Writing One](https://developers.google.com/tech-writing/one)
-- [Google Technical Writing Two](https://developers.google.com/tech-writing/two)
-
-### Language and Conventions
-
-- [Contractions](https://mas.owasp.org/contributing/5_Style_Guide/#contractions)
-- [Plurals](https://mas.owasp.org/contributing/5_Style_Guide/#plurals)
-- [Standardization](https://mas.owasp.org/contributing/5_Style_Guide/#standardization)
-- [Abbreviations](https://mas.owasp.org/contributing/5_Style_Guide/#abbreviations)
-- [Punctuation and typographic conventions](https://mas.owasp.org/contributing/5_Style_Guide/#6-punctuation-conventions)
-- [Technical terms](https://mas.owasp.org/contributing/5_Style_Guide/#technical-terms)
-- [Whitespace and quote rules](../../../.markdownlint.jsonc)
-
-### In-Project Identifiers
-
-Use `@` before MASTG and MASWE identifiers in body text, for example `@MASTG-TEST-0001`. In YAML front matter, omit `@` and use `MASTG-TEST-0001`.
-
 ## Images
 
 Use the [repository image directories](../../../AGENTS.md#images) and start `src` paths with `Images/`. The website doesn't rewrite paths relative to a demo's Markdown file.
@@ -74,10 +46,6 @@ Prefer Markdown inline link format:
 
 - `[TEXT](URL "TITLE")`, or
 - `[TEXT](URL)`.
-
-### References Section Links
-
-In the References section of a chapter, use `- Title - <URL>` so the URL also appears in the PDF.
 
 ### Books and Papers
 

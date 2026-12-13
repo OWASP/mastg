@@ -2,10 +2,10 @@
 name: technical-writing
 description: Write or rewrite clear technical text. Use by default for technical explanations to users, GitHub issues, pull request descriptions, documentation, release notes, tool descriptions, error messages, prompts, agent instructions, and reports.
 metadata:
-  publish: "false"
+  publish: "true"
 ---
 
-Apply every section in this skill.
+# Technical Writing
 
 ## Fundamental ASD-STE100 Rules
 
@@ -30,8 +30,6 @@ The following rules summarize the fundamental writing rules in ASD-STE100 Simpli
 17. Use gender-neutral and non-discriminatory language.
 
 ## OWASP MAS Style Guide Rules
-
-These rules come from the [OWASP MAS Style Guide](https://mas.owasp.org/contributing/5_Style_Guide/).
 
 1. State the main point first.
 2. Address the reader directly in the second person ("you").
@@ -67,6 +65,8 @@ These rules come from the [OWASP MAS Style Guide](https://mas.owasp.org/contribu
 6. Use commas or parentheses instead of em dashes or en dashes.
 
 ## Agent Writing Workflow
+
+The rules in this section apply only to AI agents.
 
 ### Preserve Uncertainty
 

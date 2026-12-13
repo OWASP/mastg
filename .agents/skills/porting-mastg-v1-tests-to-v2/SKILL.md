@@ -55,7 +55,7 @@ Use the same approach for demos (for example, `MASTG-DEMO-0x01`, `MASTG-DEMO-0x0
 - Avoid long and complex sentences
     - **bad** "In order to encrypt data, Android offers the following Android APIs".
     - **good**: "You can use these APIs to encrypt data."
-- See [Style Guide \- OWASP Mobile Application Security](https://mas.owasp.org/contributing/5_Style_Guide/)
+- See the [technical writing guidelines](../technical-writing/SKILL.md).
 
 ### List of sources
 
