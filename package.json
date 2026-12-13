@@ -1,9 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "lint:markdown": "markdownlint-cli2"
+    "lint:markdown": "markdownlint-cli2",
+    "check:links": "node .github/scripts/check_links.js",
+    "test:links": "node --test .github/scripts/check_links.test.js"
   },
   "devDependencies": {
+    "markdown-link-check": "3.15.0",
     "markdownlint-cli2": "0.24.0",
     "markdownlint-rule-search-replace": "1.2.0"
   }
