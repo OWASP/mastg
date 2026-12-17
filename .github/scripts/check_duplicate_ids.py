@@ -12,8 +12,10 @@ FOLDERS_TO_CHECK = [
     "best-practices",
     "demos",
     "tests-beta",
+    "tests",
     "tools",
     "techniques",
+    "knowledge",
 ]
 
 # Regex patterns for different file types
@@ -23,7 +25,9 @@ ID_PATTERNS = {
     "techniques": r"MASTG-TECH-(\d{4})",
     "tools": r"MASTG-TOOL-(\d{4})",
     "apps": r"MASTG-APP-(\d{4})",
-    "tests-beta": r"MASTG-TEST-(\d{4})"
+    "tests-beta": r"MASTG-TEST-(\d{4})",
+    "tests": r"MASTG-TEST-(\d{4})",
+    "knowledge": r"MASTG-KNOW-(\d{4})"
 }
 
 def find_next_available_id(prefix, existing_ids):
