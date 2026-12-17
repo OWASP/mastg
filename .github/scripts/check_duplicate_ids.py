@@ -161,18 +161,13 @@ def main():
         if file_id in id_to_path:
             has_duplicates = True
             
-            # Get the next available ID based on our tracking
-            next_id_num = next_id_numbers.get(id_prefix, 1)
-            suggested_id = f"{id_prefix}-{next_id_num:04d}"
-            
-            # Increment the next ID number for this prefix
-            next_id_numbers[id_prefix] = next_id_num + 1
-            
+            # The suggested ID is filled in after all new files are checked,
+            # so it can't clash with another new file in this PR
             duplicates.append({
                 "file_path": filepath,
                 "file_id": file_id,
                 "existing_path": id_to_path[file_id],
-                "suggested_id": suggested_id
+                "suggested_id": None
             })
             print(f"Duplicate found: {file_id} already exists in {id_to_path[file_id]}")
         else:
@@ -180,7 +175,15 @@ def main():
             # we'll catch those duplicates too
             id_to_path[file_id] = filepath
             existing_ids_by_prefix[id_prefix].append(id_number)
+            next_id_numbers[id_prefix] = max(next_id_numbers.get(id_prefix, 1), int(id_number) + 1)
             print(f"New unique ID: {file_id} in {filepath}")
+
+    # Suggest IDs that are free on the base branch and in this PR
+    for dup in duplicates:
+        id_prefix = "-".join(dup["file_id"].split("-")[:2])
+        next_id_num = next_id_numbers.get(id_prefix, 1)
+        dup["suggested_id"] = f"{id_prefix}-{next_id_num:04d}"
+        next_id_numbers[id_prefix] = next_id_num + 1
 
     # Set output for GitHub Actions using the new environment file approach
     github_output = os.environ.get('GITHUB_OUTPUT')
