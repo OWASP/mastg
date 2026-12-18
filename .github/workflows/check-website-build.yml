@@ -5,6 +5,24 @@ on:
       - "*"
 
 jobs:
+  # skills-ref checks the standard. The website build checks MASTG's publication rules.
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the Agent Skills reference validator
+        run: python -m pip install 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref'
+      - name: Validate repository skills
+        run: |
+          for skill in .agents/skills/*/; do
+            skills-ref validate "$skill"
+          done
+      - name: Test ID assignment
+        run: python .agents/skills/mastg-assign-ids/scripts/test_assign_ids.py
+
   build:
     uses: OWASP/mas-website/.github/workflows/build-website-reusable.yml@main
     with:
