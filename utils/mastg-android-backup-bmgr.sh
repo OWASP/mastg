@@ -12,9 +12,9 @@ fi
 # Script from https://developer.android.com/identity/data/testingbackup
 # Initialize and create a backup
 adb shell bmgr enable true
-adb shell bmgr transport com.android.localtransport/.LocalTransport | grep -q "Selected transport" || (echo "Error: error selecting local transport"; exit 1)
+adb shell bmgr transport com.android.localtransport/.LocalTransport | grep -q "Selected transport" || { echo "Error: error selecting local transport"; exit 1; }
 adb shell settings put secure backup_local_transport_parameters 'is_encrypted=true'
-adb shell bmgr backupnow "$package_name" | grep -F "Package $package_name with result: Success" || (echo "Backup failed"; exit 1)
+adb shell bmgr backupnow "$package_name" | grep -F "Package $package_name with result: Success" || { echo "Backup failed"; exit 1; }
 
 # Uninstall and reinstall the app to clear the data and trigger a restore
 apk_path_list=$(adb shell pm path "$package_name")
