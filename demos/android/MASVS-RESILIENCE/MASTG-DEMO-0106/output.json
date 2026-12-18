@@ -1,54 +1,38 @@
 {
-  "id": "92a98e00-64ca-4494-866a-3f0941c73294",
-  "timestamp": "2026-10-14T12:22:14.135Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "d86d5b2",
+  "javaClass": "javax.crypto.Cipher",
+  "method": "doFinal",
   "argsIn": [
     {
-      "type": "[B",
       "name": "input",
       "value": "sk-OWASP-MAS-SuperSecretKey-1234567890"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "[B",
-    "value": ".....X;5....~...w}..N...M\\.Sm......=...f...g@..8....6#"
+    "value": ".. 1..4..\t\t.&...K.|.\\.....ge.....*....*.<Y.....}..t.oC"
   },
-  "javaClassName": "javax.crypto.Cipher",
-  "method": "doFinal",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:48)"
+    ]
   }
 }
 {
-  "id": "96faf358-54d9-4121-90d2-240050934319",
-  "timestamp": "2026-10-14T12:22:14.148Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "1316903",
+  "javaClass": "javax.crypto.Cipher",
+  "method": "doFinal",
   "argsIn": [
     {
-      "type": "[B",
       "name": "input",
-      "value": ".....X;5....~...w}..N...M\\.Sm......=...f...g@..8....6#"
+      "value": ".. 1..4..\t\t.&...K.|.\\.....ge.....*....*.<Y.....}..t.oC"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "[B",
     "value": "sk-OWASP-MAS-SuperSecretKey-1234567890"
   },
-  "javaClassName": "javax.crypto.Cipher",
-  "method": "doFinal",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:58)"
+    ]
   }
 }

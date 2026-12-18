@@ -3,7 +3,13 @@ metadata:
   category: "PRIVACY"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.'
+
+hookCollections:
   - javaClass: com.google.firebase.analytics.FirebaseAnalytics
     hooks:
       - method: logEvent
@@ -11,5 +17,3 @@ hookCollection:
           - params:
               - [ java.lang.String, name ]
               - [ android.os.Bundle, params ]
-
-

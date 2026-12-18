@@ -1,121 +1,82 @@
 {
-  "id": "51c39c8d-9ab8-4b0b-ae07-5751dcfe151f",
-  "timestamp": "2026-10-14T12:28:11.518Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "e889afe",
+  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+  "method": "putString",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "key",
       "value": "UnencryptedGitHubToken"
     },
     {
-      "type": "java.lang.String",
       "name": "value",
       "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "android.content.SharedPreferences$Editor",
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@e889afe"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
     }
   },
-  "javaClassName": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putString",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:61)"
+    ]
   }
 }
 {
-  "id": "76bf490a-78dd-47b0-ab0d-fe6d9b988bdd",
-  "timestamp": "2026-10-14T12:28:11.523Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
+  "javaClass": "javax.crypto.Cipher",
+  "method": "getInstance",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "transformation",
       "value": "AES/GCM/NoPadding"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "javax.crypto.Cipher",
     "value": {
-      "type": "javax.crypto.Cipher",
-      "value": {
-        "algorithm": "AES/GCM/NoPadding",
-        "initialized": false,
-        "opmode": null,
-        "provider": null,
-        "iv": null,
-        "blockSize": null
-      }
+      "algorithm": "AES/GCM/NoPadding",
+      "initialized": false,
+      "opmode": null,
+      "provider": null,
+      "iv": null,
+      "blockSize": null
     }
   },
-  "javaClassName": "javax.crypto.Cipher",
-  "method": "getInstance",
-  "fieldType": {
-    "fieldType": "static"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.Cipher.getInstance (Cipher.java:-2)",
+      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:45)"
+    ]
   }
 }
 {
-  "id": "fbb45db5-c2e4-4587-abaa-b11bbd74de12",
-  "timestamp": "2026-10-14T12:28:11.537Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
+  "javaClass": "javax.crypto.KeyGenerator",
+  "method": "getInstance",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "algorithm",
       "value": "AES"
     },
     {
-      "type": "java.lang.String",
       "name": "provider",
       "value": "AndroidKeyStore"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "javax.crypto.KeyGenerator",
-    "value": {
-      "type": "javax.crypto.KeyGenerator",
-      "value": "javax.crypto.KeyGenerator@df22f98"
-    }
+    "value": "javax.crypto.KeyGenerator@f5a218d"
   },
-  "javaClassName": "javax.crypto.KeyGenerator",
-  "method": "getInstance",
-  "fieldType": {
-    "fieldType": "static"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.KeyGenerator.getInstance (KeyGenerator.java:-2)",
+      "org.owasp.mastestapp.MastgTest.getOrCreateSecretKey (MastgTest.kt:27)"
+    ]
   }
 }
 {
-  "id": "e618aab7-e67c-48a5-849d-0caae7289ab5",
-  "timestamp": "2026-10-14T12:28:11.595Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "df22f98",
-  "argsIn": [],
-  "argsOut": [],
+  "javaClass": "javax.crypto.KeyGenerator",
+  "method": "generateKey",
   "returnValue": {
-    "type": "javax.crypto.SecretKey",
     "value": {
       "type": "android.security.keystore2.AndroidKeyStoreSecretKey",
       "value": {
@@ -125,33 +86,25 @@
       }
     }
   },
-  "javaClassName": "javax.crypto.KeyGenerator",
-  "method": "generateKey",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.KeyGenerator.generateKey (KeyGenerator.java:-2)",
+      "org.owasp.mastestapp.MastgTest.getOrCreateSecretKey (MastgTest.kt:40)"
+    ]
   }
 }
 {
-  "id": "9b09bd8f-9d17-4ef3-a8f6-a334c0a6fb81",
-  "timestamp": "2026-10-14T12:28:11.599Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "b030bd6",
+  "javaClass": "javax.crypto.Cipher",
+  "method": "init",
   "argsIn": [
     {
-      "type": "int",
       "name": "opmode",
       "value": "ENCRYPT_MODE"
     },
     {
-      "type": "java.security.Key",
       "name": "key",
       "value": {
         "type": "android.security.keystore2.AndroidKeyStoreSecretKey",
-        "name": "key",
         "value": {
           "algorithm": "AES",
           "format": null,
@@ -160,156 +113,116 @@
       }
     }
   ],
-  "argsOut": [],
-  "returnValue": {
-    "type": "void"
-  },
-  "javaClassName": "javax.crypto.Cipher",
-  "method": "init",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.Cipher.init (Cipher.java:-2)",
+      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:46)"
+    ]
   }
 }
 {
-  "id": "7c53aa3c-fe0f-4bf4-86dd-683652a3df54",
-  "timestamp": "2026-10-14T12:28:11.601Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "b030bd6",
+  "javaClass": "javax.crypto.Cipher",
+  "method": "doFinal",
   "argsIn": [
     {
-      "type": "[B",
       "name": "input",
       "value": "AKIAABCDEFGHIJKLMNOP"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "[B",
-    "value": "0x19d2a86663ad8bec846b247c0db52a936f6df7452b87e3d6ba306adbcbc29da2d84faf94"
+    "value": "0x03eb71bfe1522141eb723794c7c251ee5ae2ebe40d2f71a2b0c4c26d4dd8b9ed45f8499c"
   },
-  "javaClassName": "javax.crypto.Cipher",
-  "method": "doFinal",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
+      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:48)"
+    ]
   }
 }
 {
-  "id": "b1c4a670-4605-497a-9cc0-1d8d2bb63c57",
-  "timestamp": "2026-10-14T12:28:11.602Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
+  "javaClass": "android.util.Base64",
+  "method": "encodeToString",
   "argsIn": [
     {
-      "type": "[B",
       "name": "input",
-      "value": "0xd24a5b4aa9bc4275d186fbf719d2a86663ad8bec846b247c0db52a936f6df7452b87e3d6ba306adbcbc29da2d84faf94"
+      "value": "0xd41a6e9166106f5720ab775c03eb71bfe1522141eb723794c7c251ee5ae2ebe40d2f71a2b0c4c26d4dd8b9ed45f8499c"
     },
     {
-      "type": "int",
       "name": "flags",
       "value": "DEFAULT"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "java.lang.String",
-    "value": "0kpbSqm8QnXRhvv3GdKoZmOti+yEayR8DbUqk29t90Urh+PWujBq28vCnaLYT6+U\n"
+    "value": "1BpukWYQb1cgq3dcA+txv+FSIUHrcjeUx8JR7lri6+QNL3GisMTCbU3Yue1F+Emc\n"
   },
-  "javaClassName": "android.util.Base64",
-  "method": "encodeToString",
-  "fieldType": {
-    "fieldType": "static"
+  "stackTrace": {
+    "javaStackTrace": [
+      "android.util.Base64.encodeToString (Base64.java:-2)",
+      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:50)"
+    ]
   }
 }
 {
-  "id": "ed4abf29-14c6-40d7-af5e-a74ed2a55c29",
-  "timestamp": "2026-10-14T12:28:11.605Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "e889afe",
+  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+  "method": "putString",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "key",
       "value": "EncryptedAwsKey"
     },
     {
-      "type": "java.lang.String",
       "name": "value",
-      "value": "0kpbSqm8QnXRhvv3GdKoZmOti+yEayR8DbUqk29t90Urh+PWujBq28vCnaLYT6+U\n"
+      "value": "1BpukWYQb1cgq3dcA+txv+FSIUHrcjeUx8JR7lri6+QNL3GisMTCbU3Yue1F+Emc\n"
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "android.content.SharedPreferences$Editor",
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@e889afe"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
     }
   },
-  "javaClassName": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putString",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:64)"
+    ]
   }
 }
 {
-  "id": "70b78624-ba4a-4db1-a65c-c41d60a905e5",
-  "timestamp": "2026-10-14T12:28:11.613Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "e889afe",
+  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+  "method": "putStringSet",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "key",
       "value": "UnencryptedPreSharedKeys"
     },
     {
-      "type": "java.util.Set",
       "name": "values",
       "value": {
         "type": "java.util.HashSet",
-        "name": "values",
         "value": [
           {
             "type": "java.lang.String",
-            "name": "values",
-            "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n---..."
+            "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----"
           },
           {
             "type": "java.lang.String",
-            "name": "values",
-            "value": "-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE ..."
+            "value": "-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----"
           }
         ]
       }
     }
   ],
-  "argsOut": [],
   "returnValue": {
-    "type": "android.content.SharedPreferences$Editor",
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@e889afe"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
     }
   },
-  "javaClassName": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putStringSet",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "android.app.SharedPreferencesImpl$EditorImpl.putStringSet (SharedPreferencesImpl.java:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:67)"
+    ]
   }
 }

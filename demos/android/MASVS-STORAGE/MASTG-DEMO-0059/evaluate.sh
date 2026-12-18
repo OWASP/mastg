@@ -21,5 +21,5 @@ jq -r -s '
       else
         tostring
       end;
-  "Class: \(.javaClassName), Method: \(.method), Params: \([.argsIn[]?.value | format_val] | join(", "))"
+  "Class: \(.javaClass), Method: \(.method), Params: \([.argsIn[]?.value | format_val] | join(", "))"
 ' output.json > evaluation.txt

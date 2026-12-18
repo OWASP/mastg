@@ -3,20 +3,20 @@ metadata:
   category: "RESILIENCE"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 3
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.MastgTest\.'
+
+hookCollections:
   - javaClass: java.io.File
-    hookSettings:
-      callerFilter:
-        - "org.owasp.mastestapp.MastgTest"
     hooks:
       - method: $init
         overloads:
           - params:
               - [ java.lang.String, pathname ]
   - javaClass: java.lang.Runtime
-    hookSettings:
-      callerFilter:
-        - "org.owasp.mastestapp.MastgTest"
     hooks:
       - method: exec
         overloads:
@@ -24,4 +24,10 @@ hookCollection:
               - [ "[Ljava.lang.String;", cmdarray ]
           - params:
               - [ java.lang.String, command ]
-
+  - javaClass: android.app.ApplicationPackageManager
+    hooks:
+      - method: getPackageInfo
+        overloads:
+          - params:
+              - [ java.lang.String, packageName ]
+              - [ int, flags ]

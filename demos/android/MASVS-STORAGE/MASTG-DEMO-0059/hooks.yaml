@@ -3,7 +3,17 @@ metadata:
   category: "STORAGE"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.'
+
+# Long enough to show the stored secrets in full
+decoderSettings:
+  maxItems: 200
+
+hookCollections:
   - javaClass: android.app.SharedPreferencesImpl$EditorImpl
     hooks:
       - method: putString
@@ -32,7 +42,7 @@ hookCollection:
         overloads:
           - params:
               - [ "[B", input, { decoder: string } ]
-            retType: { decoder: hex }
+            returns: { decoder: hex }
 
   - javaClass: javax.crypto.KeyGenerator
     hooks:

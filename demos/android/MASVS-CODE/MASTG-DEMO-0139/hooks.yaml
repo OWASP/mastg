@@ -3,7 +3,14 @@ metadata:
   category: "CODE"
   platform: Android
 
-hookCollection:
+# Only record the code that handles the result returned by the other app
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.VulnerableActivity\.onActivityResult$'
+
+hookCollections:
   - javaClass: java.io.File
     hooks:
       - method: $init
@@ -12,13 +19,8 @@ hookCollection:
               - [ java.io.File, parent ]
               - [ java.lang.String, child ]
   - javaClass: java.io.FileOutputStream
-    hookSettings:
-      callerFilter:
-        - "org.owasp.mastestapp.VulnerableActivity"
     hooks:
       - method: $init
         overloads:
           - params:
               - [ java.io.File, file ]
-
-

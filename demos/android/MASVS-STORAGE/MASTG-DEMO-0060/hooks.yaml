@@ -3,8 +3,20 @@ metadata:
   category: "STORAGE"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+
+# Long enough to show the secrets and their encrypted counterparts in full
+decoderSettings:
+  maxItems: 500
+
+hookCollections:
+  # What the app passes to EncryptedSharedPreferences (plaintext)
   - javaClass: androidx.security.crypto.EncryptedSharedPreferences$Editor
+    hookSettings:
+      maxStackFrames: 2
+      callerFilter:
+        - '^org\.owasp\.mastestapp\.'
     hooks:
       - method: putString
         overloads:
@@ -16,7 +28,12 @@ hookCollection:
           - params:
               - [ java.lang.String, key ]
               - [ java.util.Set, values ]
+  # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
   - javaClass: android.app.SharedPreferencesImpl$EditorImpl
+    hookSettings:
+      maxStackFrames: 4
+      callerFilter:
+        - '^androidx\.security\.crypto\.EncryptedSharedPreferences\$Editor\.'
     hooks:
       - method: putString
         overloads:

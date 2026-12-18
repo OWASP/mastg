@@ -3,11 +3,17 @@ metadata:
   category: "RESILIENCE"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.'
+
+hookCollections:
   - javaClass: javax.crypto.Cipher
     hooks:
       - method: doFinal
         overloads:
           - params:
               - [ "[B", input, { decoder: string } ]
-            retType: { decoder: string }
+            returns: { decoder: string }

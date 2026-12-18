@@ -1,45 +1,29 @@
 {
-  "id": "ff90714f-c6af-4d85-8096-ca92009cc161",
-  "timestamp": "2026-10-14T13:05:07.661Z",
-  "type": "hook-java",
-  "stackTrace": {
-    "platformStackTrace": [],
-    "nativeStackTrace": []
-  },
-  "hashCode": "ed0232f",
+  "javaClass": "com.google.firebase.analytics.FirebaseAnalytics",
+  "method": "logEvent",
   "argsIn": [
     {
-      "type": "java.lang.String",
       "name": "name",
       "value": "user_blood_type"
     },
     {
-      "type": "android.os.Bundle",
       "name": "params",
       "value": {
-        "type": "android.os.Bundle",
-        "value": [
-          {
-            "type": "java.lang.String",
-            "name": "blood_type",
-            "value": ""
-          },
-          {
-            "type": "java.lang.String",
-            "name": "user_id",
-            "value": "66765394"
-          }
-        ]
+        "blood_type": {
+          "type": "java.lang.String",
+          "value": "A+"
+        },
+        "user_id": {
+          "type": "java.lang.String",
+          "value": "93942341"
+        }
       }
     }
   ],
-  "argsOut": [],
-  "returnValue": {
-    "type": "void"
-  },
-  "javaClassName": "com.google.firebase.analytics.FirebaseAnalytics",
-  "method": "logEvent",
-  "fieldType": {
-    "fieldType": "instance"
+  "stackTrace": {
+    "javaStackTrace": [
+      "com.google.firebase.analytics.FirebaseAnalytics.logEvent (com.google.android.gms:play-services-measurement-api@@23.0.0:-2)",
+      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:35)"
+    ]
   }
 }

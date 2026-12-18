@@ -3,7 +3,13 @@ metadata:
   category: "CRYPTO"
   platform: Android
 
-hookCollection:
+hookSettings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter:
+    - '^org\.owasp\.mastestapp\.'
+
+hookCollections:
   - javaClass: android.security.keystore.KeyGenParameterSpec$Builder
     hooks:
       - method: setBlockModes

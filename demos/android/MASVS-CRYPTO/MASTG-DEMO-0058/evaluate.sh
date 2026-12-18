@@ -7,5 +7,5 @@ jq -r -s '
       .method=="setBlockModes"
       and any(.argsIn[]?.value[]?; . == "ECB")
     )
-  | "Class: \(.javaClassName), Method: \(.method), Block modes: \([.argsIn[]?.value[]?] | join(", "))"
+  | "Class: \(.javaClass), Method: \(.method), Block modes: \([.argsIn[]?.value[]?] | join(", "))"
 ' output.json > evaluation.txt
