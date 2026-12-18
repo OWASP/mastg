@@ -1,47 +1,33 @@
 metadata:
   name: "MASTG-DEMO-0060: EncryptedSharedPreferences Sensitive Data Storage"
-  category: "STORAGE"
   platform: Android
 
-hookSettings:
-  javaStackTrace: true
-
-# Long enough to show the secrets and their encrypted counterparts in full
 decoderSettings:
-  maxItems: 500
+  maxItems: 500 # Long enough to show the secrets and their encrypted counterparts in full
 
 hookCollections:
   # What the app passes to EncryptedSharedPreferences (plaintext)
   - javaClass: androidx.security.crypto.EncryptedSharedPreferences$Editor
-    hookSettings:
-      maxStackFrames: 2
-      callerFilter:
-        - '^org\.owasp\.mastestapp\.'
     hooks:
-      - method: putString
+      # Matches putString and putStringSet
+      - method: putString*
         overloads:
           - params:
               - [ java.lang.String, key ]
               - [ java.lang.String, value ]
-      - method: putStringSet
-        overloads:
           - params:
               - [ java.lang.String, key ]
               - [ java.util.Set, values ]
+
   # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
   - javaClass: android.app.SharedPreferencesImpl$EditorImpl
     hookSettings:
-      maxStackFrames: 4
       callerFilter:
         - '^androidx\.security\.crypto\.EncryptedSharedPreferences\$Editor\.'
     hooks:
+      # Encrypted string sets are written with putString too
       - method: putString
         overloads:
           - params:
               - [ java.lang.String, key ]
               - [ java.lang.String, value ]
-      - method: putStringSet
-        overloads:
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.util.Set, values ]

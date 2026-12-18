@@ -14,7 +14,7 @@
   "returnValue": {
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
     }
   },
   "stackTrace": {
@@ -42,55 +42,6 @@
       "iv": null,
       "blockSize": null
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.Cipher.getInstance (Cipher.java:-2)",
-      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:45)"
-    ]
-  }
-}
-{
-  "javaClass": "javax.crypto.KeyGenerator",
-  "method": "getInstance",
-  "argsIn": [
-    {
-      "name": "algorithm",
-      "value": "AES"
-    },
-    {
-      "name": "provider",
-      "value": "AndroidKeyStore"
-    }
-  ],
-  "returnValue": {
-    "value": "javax.crypto.KeyGenerator@f5a218d"
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.KeyGenerator.getInstance (KeyGenerator.java:-2)",
-      "org.owasp.mastestapp.MastgTest.getOrCreateSecretKey (MastgTest.kt:27)"
-    ]
-  }
-}
-{
-  "javaClass": "javax.crypto.KeyGenerator",
-  "method": "generateKey",
-  "returnValue": {
-    "value": {
-      "type": "android.security.keystore2.AndroidKeyStoreSecretKey",
-      "value": {
-        "algorithm": "AES",
-        "format": null,
-        "encoded": null
-      }
-    }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.KeyGenerator.generateKey (KeyGenerator.java:-2)",
-      "org.owasp.mastestapp.MastgTest.getOrCreateSecretKey (MastgTest.kt:40)"
-    ]
   }
 }
 {
@@ -112,13 +63,7 @@
         }
       }
     }
-  ],
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.Cipher.init (Cipher.java:-2)",
-      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:46)"
-    ]
-  }
+  ]
 }
 {
   "javaClass": "javax.crypto.Cipher",
@@ -130,13 +75,7 @@
     }
   ],
   "returnValue": {
-    "value": "0x03eb71bfe1522141eb723794c7c251ee5ae2ebe40d2f71a2b0c4c26d4dd8b9ed45f8499c"
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
-      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:48)"
-    ]
+    "value": "0x4dcfe56b2cbd3c7ae7f3c4b40df822dcf8e11bdd4c934dd3eda92b9f15aee92e9eaf9a82"
   }
 }
 {
@@ -145,7 +84,7 @@
   "argsIn": [
     {
       "name": "input",
-      "value": "0xd41a6e9166106f5720ab775c03eb71bfe1522141eb723794c7c251ee5ae2ebe40d2f71a2b0c4c26d4dd8b9ed45f8499c"
+      "value": "0xc3a1bbb17b0ce4a524c3f0bb4dcfe56b2cbd3c7ae7f3c4b40df822dcf8e11bdd4c934dd3eda92b9f15aee92e9eaf9a82"
     },
     {
       "name": "flags",
@@ -153,13 +92,7 @@
     }
   ],
   "returnValue": {
-    "value": "1BpukWYQb1cgq3dcA+txv+FSIUHrcjeUx8JR7lri6+QNL3GisMTCbU3Yue1F+Emc\n"
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.util.Base64.encodeToString (Base64.java:-2)",
-      "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:50)"
-    ]
+    "value": "w6G7sXsM5KUkw/C7Tc/layy9PHrn88S0Dfgi3PjhG91Mk03T7akrnxWu6S6er5qC\n"
   }
 }
 {
@@ -172,13 +105,13 @@
     },
     {
       "name": "value",
-      "value": "1BpukWYQb1cgq3dcA+txv+FSIUHrcjeUx8JR7lri6+QNL3GisMTCbU3Yue1F+Emc\n"
+      "value": "w6G7sXsM5KUkw/C7Tc/layy9PHrn88S0Dfgi3PjhG91Mk03T7akrnxWu6S6er5qC\n"
     }
   ],
   "returnValue": {
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
     }
   },
   "stackTrace": {
@@ -216,7 +149,7 @@
   "returnValue": {
     "value": {
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@76bc151"
+      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
     }
   },
   "stackTrace": {

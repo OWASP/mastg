@@ -8,13 +8,7 @@
     }
   ],
   "returnValue": {
-    "value": ".. 1..4..\t\t.&...K.|.\\.....ge.....*....*.<Y.....}..t.oC"
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:48)"
-    ]
+    "value": "0x954e0fda1f0c799ab920c95cd0a633970379f1388510116c80f85cd32f845890a5b617673badf1a2d1cd84f7fc3d752e6927df1906f5"
   }
 }
 {
@@ -23,16 +17,10 @@
   "argsIn": [
     {
       "name": "input",
-      "value": ".. 1..4..\t\t.&...K.|.\\.....ge.....*....*.<Y.....}..t.oC"
+      "value": "0x954e0fda1f0c799ab920c95cd0a633970379f1388510116c80f85cd32f845890a5b617673badf1a2d1cd84f7fc3d752e6927df1906f5"
     }
   ],
   "returnValue": {
     "value": "sk-OWASP-MAS-SuperSecretKey-1234567890"
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "javax.crypto.Cipher.doFinal (Cipher.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:58)"
-    ]
   }
 }

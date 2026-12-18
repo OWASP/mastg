@@ -3,11 +3,9 @@
   "method": "logEvent",
   "argsIn": [
     {
-      "name": "name",
       "value": "user_blood_type"
     },
     {
-      "name": "params",
       "value": {
         "blood_type": {
           "type": "java.lang.String",
@@ -15,15 +13,9 @@
         },
         "user_id": {
           "type": "java.lang.String",
-          "value": "93942341"
+          "value": "68103470"
         }
       }
     }
-  ],
-  "stackTrace": {
-    "javaStackTrace": [
-      "com.google.firebase.analytics.FirebaseAnalytics.logEvent (com.google.android.gms:play-services-measurement-api@@23.0.0:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:35)"
-    ]
-  }
+  ]
 }

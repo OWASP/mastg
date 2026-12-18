@@ -1,19 +1,8 @@
 metadata:
   name: "MASTG-DEMO-0081: Sensitive User Data Sent to Firebase Analytics"
-  category: "PRIVACY"
   platform: Android
-
-hookSettings:
-  javaStackTrace: true
-  maxStackFrames: 2
-  callerFilter:
-    - '^org\.owasp\.mastestapp\.'
 
 hookCollections:
   - javaClass: com.google.firebase.analytics.FirebaseAnalytics
     hooks:
-      - method: logEvent
-        overloads:
-          - params:
-              - [ java.lang.String, name ]
-              - [ android.os.Bundle, params ]
+      - logEvent

@@ -4,11 +4,11 @@
   "argsIn": [
     {
       "name": "key",
-      "value": "ATl3803m1K9PiJ1aqJmaqrwDHvpSXNoOg5Z8sF+OwhqYi/0Y"
+      "value": "AUTZWsa1RUWBfhapAo5xVBjB0Yf/H38rhW2yVkmzMkWjugF9"
     },
     {
       "name": "value",
-      "value": "AX1Wt5TtgRt4iIQlubIhvODMFIi6KZCiJOKRkfqmGtmWWlUK+iDDfOXDRwd/b68HaM8dM9seszpt7NQU5A=="
+      "value": "AVcQFzTVOHEpMp990GEwWT1tpbR4buLRfQnefsGBHkDoO2JGuHLmgp3WgohJyTzBeZHLt/HekysbT4WmqA=="
     }
   ],
   "returnValue": {
@@ -16,14 +16,6 @@
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
       "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putEncryptedObject (EncryptedSharedPreferences.java:389)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:262)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:-2)"
-    ]
   }
 }
 {
@@ -44,12 +36,6 @@
       "type": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
       "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:33)"
-    ]
   }
 }
 {
@@ -58,11 +44,11 @@
   "argsIn": [
     {
       "name": "key",
-      "value": "ATl3802C9UV74Y79LhF/2PHRZGs50AbqnoUugAiPefs="
+      "value": "AUTZWsaQWed3P5KVE0EDkZByM0NtLj6NsHX0W40efzE="
     },
     {
       "name": "value",
-      "value": "AX1Wt5Sb+vsDhc65UgUD2h/5VAq6H2qBNO6VImpAJU2IjAgIOlrCJ3jmN/khveUFG6BypU+gggl5tOBydUzVe8wu/NPb/SMifoVpxD1BtKey"
+      "value": "AVcQFzSl+WNqbYkyQXmy1uAGyP9XlSYiVMbnZIaogJ6zIME/pNq0cA1nl9tMLJYOi6Cmps7UzmLCZ376Qsol86XI3HORG1YOvE50Xh23kD1S"
     }
   ],
   "returnValue": {
@@ -70,14 +56,6 @@
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
       "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putEncryptedObject (EncryptedSharedPreferences.java:389)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:262)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:-2)"
-    ]
   }
 }
 {
@@ -98,12 +76,6 @@
       "type": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
       "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putString (EncryptedSharedPreferences.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:34)"
-    ]
   }
 }
 {
@@ -112,11 +84,11 @@
   "argsIn": [
     {
       "name": "key",
-      "value": "ATl3801B4tvwp5ur8S+wyRV7D4RbuhonKyxe/2Cx8w+gMA=="
+      "value": "AUTZWsb7yzL5p23JYOmxyePUuGC0DXLkUEv7wi5bGRcgxw=="
     },
     {
       "name": "value",
-      "value": "AX1Wt5TBUmmcxbfF2b+nP2r8cbU31IdYeaBOJuAFLNW/DvpHWEyRpQmB92TaBGWmHc+JLA8TcDQpEiuhCFeUbIXqOUoBO53vj5iAK9LK7fK8mxJ66XhA0CA+SvJBw05O5YdK0P53VN2EDcBGUHBRyBFxbR+MBSXpFTOYrRdEjlEfSN387fi9jZxXjrtNTKcY9zRWwjxcJG3gYe3xHZBHbhAyw+x+sQRWnfbelNjVXdOWGPurEtXv8eSxWSZi+4BceS1GXcBKVE4HbNb2XCPkDrufqdp5rp9Wm6VvRLakbS6y9g69gYGC7r7ZshVBWc+Rrcs3d5TNMel47U/OVXR/l0RL962oZNveP9FAut57RP7PeeQ="
+      "value": "AVcQFzSm/hGIm4+xb0RIh9CXx0y1imf0Keq50IdpEgX0NnG3ZmrbpChHvdocoab57aAgcxqopn9bTofh0QvNZ1yt0n6fOKhbJxhevwVobxIO/OW0aOj4pIqAelVPgcRzLusX28txleKeD9w/02bZtfGOTrKNo2mYipMb58JYiWp1BXBJ2v4PcHJuuNgsWD+tbPg0U1JDumJu33VvC5MQz/LSoYLv9+NfYvDjHN3ssJA8NqutbPt60wSjskevo3nmGEN2A9fU0uYEVvc/OV3HG10JTLIRKtLEb5yRs8v/P3SmA8DEVcDww8bbVIr9nMQ1Bx3qQlhPqB/YAD8ZZv9iUNvIsTg33gNUAUsDTeGEgDCJr8E="
     }
   ],
   "returnValue": {
@@ -124,14 +96,6 @@
       "type": "android.app.SharedPreferencesImpl$EditorImpl",
       "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putEncryptedObject (EncryptedSharedPreferences.java:389)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putStringSet (EncryptedSharedPreferences.java:287)",
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putStringSet (EncryptedSharedPreferences.java:-2)"
-    ]
   }
 }
 {
@@ -164,11 +128,5 @@
       "type": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
       "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
     }
-  },
-  "stackTrace": {
-    "javaStackTrace": [
-      "androidx.security.crypto.EncryptedSharedPreferences$Editor.putStringSet (EncryptedSharedPreferences.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:35)"
-    ]
   }
 }

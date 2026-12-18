@@ -1,13 +1,6 @@
 metadata:
   name: "MASTG-DEMO-0107: Detecting Frida hooks and terminating the application on response"
-  category: "RESILIENCE"
   platform: Android
-
-hookSettings:
-  javaStackTrace: true
-  maxStackFrames: 2
-  callerFilter:
-    - '^org\.owasp\.mastestapp\.'
 
 hookCollections:
   - javaClass: javax.crypto.Cipher
@@ -15,5 +8,4 @@ hookCollections:
       - method: doFinal
         overloads:
           - params:
-              - [ "[B", input, { decoder: string } ]
-            returns: { decoder: string }
+              - [ "[B", input ]

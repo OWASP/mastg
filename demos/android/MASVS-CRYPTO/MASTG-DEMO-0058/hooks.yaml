@@ -1,32 +1,10 @@
 metadata:
   name: "MASTG-DEMO-0058: Using KeyGenParameterSpec with a Broken ECB Block Mode"
-  category: "CRYPTO"
   platform: Android
 
-hookSettings:
-  javaStackTrace: true
-  maxStackFrames: 2
-  callerFilter:
-    - '^org\.owasp\.mastestapp\.'
-
 hookCollections:
-  - javaClass: android.security.keystore.KeyGenParameterSpec$Builder
+  # Matches KeyGenParameterSpec$Builder and KeyProtection$Builder
+  - javaClass: android.security.keystore.Key*$Builder
     hooks:
-      - method: setBlockModes
-        overloads:
-          - params:
-              - [ "[Ljava.lang.String;", blockModes ]
-      - method: setRandomizedEncryptionRequired
-        overloads:
-          - params:
-              - [ boolean, randomizedEncryptionRequired ]
-  - javaClass: android.security.keystore.KeyProtection$Builder
-    hooks:
-      - method: setBlockModes
-        overloads:
-          - params:
-              - [ "[Ljava.lang.String;", blockModes ]
-      - method: setRandomizedEncryptionRequired
-        overloads:
-          - params:
-              - [ boolean, randomizedEncryptionRequired ]
+      - setBlockModes
+      - setRandomizedEncryptionRequired
