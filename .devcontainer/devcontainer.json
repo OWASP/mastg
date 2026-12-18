@@ -14,7 +14,7 @@
   ],
 
   "remoteUser": "vscode",
-  "postCreateCommand": "sudo chown -R vscode:vscode /workspace/* && .devcontainer/fetchMasWebsite.sh && /workspace/mas-website/.devcontainer/fetchMasProject.sh maswe masvs",
+  "postCreateCommand": "sudo chown -R vscode:vscode /workspace/masvs /workspace/maswe /workspace/mas-website && .devcontainer/fetchMasWebsite.sh && /workspace/mas-website/.devcontainer/fetchMasProject.sh maswe masvs",
   "postStartCommand": "/workspace/mas-website/.devcontainer/runMasWebsite.sh --dirty",
 
   "customizations": {
