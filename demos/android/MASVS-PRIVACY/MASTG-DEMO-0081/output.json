@@ -1,21 +1,15 @@
-{
-  "javaClass": "com.google.firebase.analytics.FirebaseAnalytics",
-  "method": "logEvent",
-  "argsIn": [
-    {
-      "value": "user_blood_type"
-    },
-    {
-      "value": {
-        "blood_type": {
-          "type": "java.lang.String",
-          "value": "A+"
-        },
-        "user_id": {
-          "type": "java.lang.String",
-          "value": "68103470"
+[
+  {
+    "javaClass": "com.google.firebase.analytics.FirebaseAnalytics",
+    "method": "logEvent",
+    "argsIn": [
+      { "value": "user_blood_type" },
+      {
+        "value": {
+          "blood_type": { "type": "java.lang.String", "value": "A+" },
+          "user_id": { "type": "java.lang.String", "value": "41338195" }
         }
       }
-    }
-  ]
-}
+    ]
+  }
+]

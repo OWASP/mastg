@@ -1,8 +1,7 @@
 #!/bin/bash
 
-jq -r -s '
-  flatten
-  | .[]
+jq -r '
+  .[]
   | select(
       .method=="setBlockModes"
       and any(.argsIn[]?.value[]?; . == "ECB")

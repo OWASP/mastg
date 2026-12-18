@@ -1,54 +1,26 @@
-{
-  "javaClass": "android.security.keystore.KeyProtection$Builder",
-  "method": "setBlockModes",
-  "argsIn": [
-    {
-      "value": [
-        "ECB"
-      ]
-    }
-  ],
-  "returnValue": {
-    "value": "android.security.keystore.KeyProtection$Builder@d05dd8c"
+[
+  {
+    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "method": "setBlockModes",
+    "argsIn": [{ "value": ["ECB"] }],
+    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@45392bf" }
+  },
+  {
+    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "method": "setBlockModes",
+    "argsIn": [{ "value": ["ECB"] }],
+    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@d222cea" }
+  },
+  {
+    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "method": "setRandomizedEncryptionRequired",
+    "argsIn": [{ "value": false }],
+    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@d222cea" }
+  },
+  {
+    "javaClass": "android.security.keystore.KeyGenParameterSpec$Builder",
+    "method": "setBlockModes",
+    "argsIn": [{ "value": ["ECB"] }],
+    "returnValue": { "value": "android.security.keystore.KeyGenParameterSpec$Builder@76bc151" }
   }
-}
-{
-  "javaClass": "android.security.keystore.KeyProtection$Builder",
-  "method": "setBlockModes",
-  "argsIn": [
-    {
-      "value": [
-        "ECB"
-      ]
-    }
-  ],
-  "returnValue": {
-    "value": "android.security.keystore.KeyProtection$Builder@5f94678"
-  }
-}
-{
-  "javaClass": "android.security.keystore.KeyProtection$Builder",
-  "method": "setRandomizedEncryptionRequired",
-  "argsIn": [
-    {
-      "value": false
-    }
-  ],
-  "returnValue": {
-    "value": "android.security.keystore.KeyProtection$Builder@5f94678"
-  }
-}
-{
-  "javaClass": "android.security.keystore.KeyGenParameterSpec$Builder",
-  "method": "setBlockModes",
-  "argsIn": [
-    {
-      "value": [
-        "ECB"
-      ]
-    }
-  ],
-  "returnValue": {
-    "value": "android.security.keystore.KeyGenParameterSpec$Builder@76bc151"
-  }
-}
+]

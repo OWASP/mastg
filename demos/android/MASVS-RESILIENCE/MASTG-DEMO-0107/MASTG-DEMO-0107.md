@@ -33,7 +33,7 @@ This sample encrypts and decrypts a sensitive API key using AES/GCM via the Andr
 
 ## Observation
 
-The output is empty because the app terminated before any hooks could capture data.
+The output contains no events because the app terminated before any hooks could capture data.
 
 {{ output.json }}
 

@@ -1,161 +1,131 @@
-{
-  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putString",
-  "argsIn": [
-    {
-      "name": "key",
-      "value": "UnencryptedGitHubToken"
+[
+  {
+    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "method": "putString",
+    "argsIn": [
+      { "name": "key", "value": "UnencryptedGitHubToken" },
+      { "name": "value", "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD" }
+    ],
+    "returnValue": {
+      "value": {
+        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
+      }
     },
-    {
-      "name": "value",
-      "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD"
-    }
-  ],
-  "returnValue": {
-    "value": {
-      "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
+    "stackTrace": {
+      "javaStackTrace": [
+        "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:61)"
+      ]
     }
   },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:61)"
-    ]
-  }
-}
-{
-  "javaClass": "javax.crypto.Cipher",
-  "method": "getInstance",
-  "argsIn": [
-    {
-      "name": "transformation",
-      "value": "AES/GCM/NoPadding"
-    }
-  ],
-  "returnValue": {
-    "value": {
-      "algorithm": "AES/GCM/NoPadding",
-      "initialized": false,
-      "opmode": null,
-      "provider": null,
-      "iv": null,
-      "blockSize": null
-    }
-  }
-}
-{
-  "javaClass": "javax.crypto.Cipher",
-  "method": "init",
-  "argsIn": [
-    {
-      "name": "opmode",
-      "value": "ENCRYPT_MODE"
-    },
-    {
-      "name": "key",
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "getInstance",
+    "argsIn": [{ "name": "transformation", "value": "AES/GCM/NoPadding" }],
+    "returnValue": {
       "value": {
-        "type": "android.security.keystore2.AndroidKeyStoreSecretKey",
+        "algorithm": "AES/GCM/NoPadding",
+        "initialized": false,
+        "opmode": null,
+        "provider": null,
+        "iv": null,
+        "blockSize": null
+      }
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "argsIn": [
+      { "name": "opmode", "value": "ENCRYPT_MODE" },
+      {
+        "name": "key",
         "value": {
-          "algorithm": "AES",
-          "format": null,
-          "encoded": null
+          "type": "android.security.keystore2.AndroidKeyStoreSecretKey",
+          "value": { "algorithm": "AES", "format": null, "encoded": null }
         }
       }
-    }
-  ]
-}
-{
-  "javaClass": "javax.crypto.Cipher",
-  "method": "doFinal",
-  "argsIn": [
-    {
-      "name": "input",
-      "value": "AKIAABCDEFGHIJKLMNOP"
-    }
-  ],
-  "returnValue": {
-    "value": "0x4dcfe56b2cbd3c7ae7f3c4b40df822dcf8e11bdd4c934dd3eda92b9f15aee92e9eaf9a82"
-  }
-}
-{
-  "javaClass": "android.util.Base64",
-  "method": "encodeToString",
-  "argsIn": [
-    {
-      "name": "input",
-      "value": "0xc3a1bbb17b0ce4a524c3f0bb4dcfe56b2cbd3c7ae7f3c4b40df822dcf8e11bdd4c934dd3eda92b9f15aee92e9eaf9a82"
-    },
-    {
-      "name": "flags",
-      "value": "DEFAULT"
-    }
-  ],
-  "returnValue": {
-    "value": "w6G7sXsM5KUkw/C7Tc/layy9PHrn88S0Dfgi3PjhG91Mk03T7akrnxWu6S6er5qC\n"
-  }
-}
-{
-  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putString",
-  "argsIn": [
-    {
-      "name": "key",
-      "value": "EncryptedAwsKey"
-    },
-    {
-      "name": "value",
-      "value": "w6G7sXsM5KUkw/C7Tc/layy9PHrn88S0Dfgi3PjhG91Mk03T7akrnxWu6S6er5qC\n"
-    }
-  ],
-  "returnValue": {
-    "value": {
-      "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
+    ]
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "doFinal",
+    "argsIn": [{ "name": "input", "value": "AKIAABCDEFGHIJKLMNOP" }],
+    "returnValue": {
+      "value": "0x3e2b8e182c0370eb086b0e5ae64c367087a54bb1dd231176a0ea3c476787cb1bef12e96a"
     }
   },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:64)"
-    ]
-  }
-}
-{
-  "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
-  "method": "putStringSet",
-  "argsIn": [
-    {
-      "name": "key",
-      "value": "UnencryptedPreSharedKeys"
-    },
-    {
-      "name": "values",
-      "value": {
-        "type": "java.util.HashSet",
-        "value": [
-          {
-            "type": "java.lang.String",
-            "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----"
-          },
-          {
-            "type": "java.lang.String",
-            "value": "-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----"
-          }
-        ]
+  {
+    "javaClass": "android.util.Base64",
+    "method": "encodeToString",
+    "argsIn": [
+      {
+        "name": "input",
+        "value": "0x8f470707c82b5c47661de8813e2b8e182c0370eb086b0e5ae64c367087a54bb1dd231176a0ea3c476787cb1bef12e96a"
+      },
+      { "name": "flags", "value": "DEFAULT" }
+    ],
+    "returnValue": {
+      "value": "j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq\n"
+    }
+  },
+  {
+    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "method": "putString",
+    "argsIn": [
+      { "name": "key", "value": "EncryptedAwsKey" },
+      {
+        "name": "value",
+        "value": "j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq\n"
       }
-    }
-  ],
-  "returnValue": {
-    "value": {
-      "type": "android.app.SharedPreferencesImpl$EditorImpl",
-      "value": "android.app.SharedPreferencesImpl$EditorImpl@8389bdb"
+    ],
+    "returnValue": {
+      "value": {
+        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
+      }
+    },
+    "stackTrace": {
+      "javaStackTrace": [
+        "android.app.SharedPreferencesImpl$EditorImpl.putString (SharedPreferencesImpl.java:-2)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:64)"
+      ]
     }
   },
-  "stackTrace": {
-    "javaStackTrace": [
-      "android.app.SharedPreferencesImpl$EditorImpl.putStringSet (SharedPreferencesImpl.java:-2)",
-      "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:67)"
-    ]
+  {
+    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "method": "putStringSet",
+    "argsIn": [
+      { "name": "key", "value": "UnencryptedPreSharedKeys" },
+      {
+        "name": "values",
+        "value": {
+          "type": "java.util.HashSet",
+          "value": [
+            {
+              "type": "java.lang.String",
+              "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----"
+            },
+            {
+              "type": "java.lang.String",
+              "value": "-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----"
+            }
+          ]
+        }
+      }
+    ],
+    "returnValue": {
+      "value": {
+        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
+      }
+    },
+    "stackTrace": {
+      "javaStackTrace": [
+        "android.app.SharedPreferencesImpl$EditorImpl.putStringSet (SharedPreferencesImpl.java:-2)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:67)"
+      ]
+    }
   }
-}
+]

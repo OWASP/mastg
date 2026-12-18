@@ -1,8 +1,7 @@
 #!/bin/bash
 
-jq -r -s '
-  flatten
-  | .[]
+jq -r '
+  .[]
   | def format_val:
       if type == "object" and .value then
         if (.value | type == "array") then

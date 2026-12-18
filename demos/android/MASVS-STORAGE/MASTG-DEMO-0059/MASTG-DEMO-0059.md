@@ -76,7 +76,7 @@ After slightly processing the output using `jq`, we can get a high level view of
 Here we can see that:
 
 - the value `ghp_1234567890a...` is not preceded by any Cipher calls when written via `putString`.
-- the value `w6G7sXsM5KUkw/C7Tc/l...` has several calls to Cipher and then a `putString`.
+- the value of `EncryptedAwsKey` is preceded by several Cipher calls when written via `putString`.
 - the set of values `MIIEvAIBADAN...` and `gJXS9EwpuzK8...` are also not preceded by any Cipher calls when written via `putStringSet`.
 
 ### Option 2: Pattern matching
@@ -115,10 +115,11 @@ Entropy:     5.171928
 
 #### Option 3: Detailed trace inspection
 
-The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the `EncryptedAwsKey` with value `w6G7sXsM5KUkw/C7Tc/l...`:
+The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the value of `EncryptedAwsKey`:
 
-- `w6G7sXsM5KUkw/C7Tc/l...` is the return value of `Base64.encodeToString` for the input `0xc3a1bbb17b0ce4a524c3f0bb4dcfe56b2cbd3c7a...`, which is the 12-byte IV followed by the ciphertext.
-- `0x4dcfe56b2cbd3c7a...`, the ciphertext part of that input, is the return value of `Cipher.doFinal` for the input `AKIAABCDEFGHIJKLMNOP`.
+- The value written via `putString` is the return value of `Base64.encodeToString`.
+- The `input` of `Base64.encodeToString` is the 12-byte IV followed by the return value of `Cipher.doFinal`.
+- The `input` of `Cipher.doFinal` is the plaintext AWS key `AKIAABCDEFGHIJKLMNOP`.
 
 However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for the `UnencryptedPreSharedKeys` values written by `putStringSet` (`MIIEvAIBADAN...` and `gJXS9EwpuzK8...`).
 

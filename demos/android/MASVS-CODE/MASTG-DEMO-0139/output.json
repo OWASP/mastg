@@ -1,56 +1,46 @@
-{
-  "javaClass": "java.io.File",
-  "method": "$init",
-  "argsIn": [
-    {
-      "name": "parent",
-      "value": "/data/user/0/org.owasp.mastestapp/files"
-    },
-    {
-      "name": "child",
-      "value": "public"
+[
+  {
+    "javaClass": "java.io.File",
+    "method": "$init",
+    "argsIn": [
+      { "name": "parent", "value": "/data/user/0/org.owasp.mastestapp/files" },
+      { "name": "child", "value": "public" }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "java.io.File.<init> (File.java:-2)",
+        "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:73)"
+      ]
     }
-  ],
-  "stackTrace": {
-    "javaStackTrace": [
-      "java.io.File.<init> (File.java:-2)",
-      "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:73)"
-    ]
-  }
-}
-{
-  "javaClass": "java.io.File",
-  "method": "$init",
-  "argsIn": [
-    {
-      "name": "parent",
-      "value": "/data/user/0/org.owasp.mastestapp/files/public"
-    },
-    {
-      "name": "child",
-      "value": "../private/secret.txt"
+  },
+  {
+    "javaClass": "java.io.File",
+    "method": "$init",
+    "argsIn": [
+      { "name": "parent", "value": "/data/user/0/org.owasp.mastestapp/files/public" },
+      { "name": "child", "value": "../private/secret.txt" }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "java.io.File.<init> (File.java:-2)",
+        "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:75)"
+      ]
     }
-  ],
-  "stackTrace": {
-    "javaStackTrace": [
-      "java.io.File.<init> (File.java:-2)",
-      "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:75)"
-    ]
-  }
-}
-{
-  "javaClass": "java.io.FileOutputStream",
-  "method": "$init",
-  "argsIn": [
-    {
-      "name": "file",
-      "value": "/data/user/0/org.owasp.mastestapp/files/public/../private/secret.txt"
+  },
+  {
+    "javaClass": "java.io.FileOutputStream",
+    "method": "$init",
+    "argsIn": [
+      {
+        "name": "file",
+        "value": "/data/user/0/org.owasp.mastestapp/files/public/../private/secret.txt"
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "java.io.FileOutputStream.<init> (FileOutputStream.java:-2)",
+        "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:77)"
+      ]
     }
-  ],
-  "stackTrace": {
-    "javaStackTrace": [
-      "java.io.FileOutputStream.<init> (FileOutputStream.java:-2)",
-      "org.owasp.mastestapp.VulnerableActivity.onActivityResult (MastgTest.kt:77)"
-    ]
   }
-}
+]
