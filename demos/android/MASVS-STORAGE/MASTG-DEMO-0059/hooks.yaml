@@ -6,7 +6,7 @@ decoderSettings:
   maxItems: 200 # Long enough to show the stored secrets in full
 
 hookCollections:
-  - javaClass: android.app.SharedPreferencesImpl$EditorImpl
+  - javaClass: android.app.SharedPreferencesImpl.EditorImpl
     hookSettings:
       javaStackTrace: true # Shows where in the app the values are written
       maxStackFrames: 2
@@ -27,10 +27,10 @@ hookCollections:
           - params: [[ int, opmode, { decoder: constants } ], [ java.security.Key, key ]]
       - method: doFinal
         overloads:
-          - params: [[ "[B", input ]]
+          - params: [[ "byte[]", input ]]
 
   - javaClass: android.util.Base64
     hooks:
       - method: encodeToString
         overloads:
-          - params: [[ "[B", input ], [ int, flags, { decoder: constants } ]]
+          - params: [[ "byte[]", input ], [ int, flags, { decoder: constants } ]]

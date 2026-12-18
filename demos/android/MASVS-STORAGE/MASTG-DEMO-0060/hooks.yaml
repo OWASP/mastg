@@ -7,7 +7,7 @@ decoderSettings:
 
 hookCollections:
   # What the app passes to EncryptedSharedPreferences (plaintext)
-  - javaClass: androidx.security.crypto.EncryptedSharedPreferences$Editor
+  - javaClass: androidx.security.crypto.EncryptedSharedPreferences.Editor
     hooks:
       # Matches putString and putStringSet
       - method: putString*
@@ -16,10 +16,10 @@ hookCollections:
           - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
 
   # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
-  - javaClass: android.app.SharedPreferencesImpl$EditorImpl
+  - javaClass: android.app.SharedPreferencesImpl.EditorImpl
     hookSettings:
       callerFilter:
-        - '^androidx\.security\.crypto\.EncryptedSharedPreferences\$Editor\.'
+        - androidx.security.crypto.EncryptedSharedPreferences.Editor
     hooks:
       # Encrypted string sets are written with putString too
       - method: putString

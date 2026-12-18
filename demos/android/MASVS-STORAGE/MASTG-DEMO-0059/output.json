@@ -8,7 +8,7 @@
     ],
     "returnValue": {
       "value": {
-        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "type": "android.app.SharedPreferencesImpl.EditorImpl",
         "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
       }
     },
@@ -53,7 +53,7 @@
     "method": "doFinal",
     "argsIn": [{ "name": "input", "value": "AKIAABCDEFGHIJKLMNOP" }],
     "returnValue": {
-      "value": "0x3e2b8e182c0370eb086b0e5ae64c367087a54bb1dd231176a0ea3c476787cb1bef12e96a"
+      "value": "0xcd62b6fb7459abe37d14850dbfe890755b8a4d6999a6a7585d211c9ae159272575188da7"
     }
   },
   {
@@ -62,12 +62,12 @@
     "argsIn": [
       {
         "name": "input",
-        "value": "0x8f470707c82b5c47661de8813e2b8e182c0370eb086b0e5ae64c367087a54bb1dd231176a0ea3c476787cb1bef12e96a"
+        "value": "0x6c982e81d88d4a444062006ccd62b6fb7459abe37d14850dbfe890755b8a4d6999a6a7585d211c9ae159272575188da7"
       },
       { "name": "flags", "value": "DEFAULT" }
     ],
     "returnValue": {
-      "value": "j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq\n"
+      "value": "bJgugdiNSkRAYgBszWK2+3RZq+N9FIUNv+iQdVuKTWmZpqdYXSEcmuFZJyV1GI2n\n"
     }
   },
   {
@@ -77,12 +77,12 @@
       { "name": "key", "value": "EncryptedAwsKey" },
       {
         "name": "value",
-        "value": "j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq\n"
+        "value": "bJgugdiNSkRAYgBszWK2+3RZq+N9FIUNv+iQdVuKTWmZpqdYXSEcmuFZJyV1GI2n\n"
       }
     ],
     "returnValue": {
       "value": {
-        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "type": "android.app.SharedPreferencesImpl.EditorImpl",
         "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
       }
     },
@@ -117,7 +117,7 @@
     ],
     "returnValue": {
       "value": {
-        "type": "android.app.SharedPreferencesImpl$EditorImpl",
+        "type": "android.app.SharedPreferencesImpl.EditorImpl",
         "value": "android.app.SharedPreferencesImpl$EditorImpl@5f94678"
       }
     },

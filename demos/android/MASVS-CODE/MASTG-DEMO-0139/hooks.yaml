@@ -6,7 +6,7 @@ hookSettings:
   javaStackTrace: true # Shows that the other app's result reaches the file write
   maxStackFrames: 2
   callerFilter:
-    - '^org\.owasp\.mastestapp\.VulnerableActivity\.onActivityResult$'
+    - org.owasp.mastestapp.VulnerableActivity.onActivityResult
 
 hookCollections:
   - javaClass: java.io.File

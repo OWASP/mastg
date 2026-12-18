@@ -67,8 +67,8 @@
         "Xposed"
     ],
     "sarif-viewer.connectToGithubCodeScanning": "off",
-    // Validates the frooky hook files while editing. Keep the tag in sync with the frooky version in MASTG-TOOL-0145.
+    // Validates the frooky hook files while editing. Keep the commit in sync with the frooky commit in MASTG-TOOL-0145.
     "yaml.schemas": {
-        "https://raw.githubusercontent.com/bernhste/frooky/v0.9.0/frooky/frooky-config.schema.json": "demos/**/hooks*.yaml"
+        "https://raw.githubusercontent.com/bernhste/frooky/ee4b95fbc5ffbbae870c52fbbce326a7b76434d7/frooky/frooky-config.schema.json": "demos/**/hooks*.yaml"
     }
 }

@@ -6,7 +6,7 @@ hookSettings:
   javaStackTrace: true # Shows which root check made the call
   maxStackFrames: 3
   callerFilter:
-    - '^org\.owasp\.mastestapp\.MastgTest\.'
+    - org.owasp.mastestapp.MastgTest
 
 hookCollections:
   - javaClass: java.io.File
@@ -21,7 +21,7 @@ hookCollections:
       - method: exec
         overloads:
           - params:
-              - [ "[Ljava.lang.String;", cmdarray ]
+              - [ "java.lang.String[]", cmdarray ]
 
   - javaClass: android.app.ApplicationPackageManager
     hooks:

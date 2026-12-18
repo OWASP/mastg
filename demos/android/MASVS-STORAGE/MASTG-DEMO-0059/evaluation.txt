@@ -2,8 +2,8 @@ Class: android.app.SharedPreferencesImpl$EditorImpl, Method: putString, Params: 
 Class: javax.crypto.Cipher, Method: getInstance, Params: AES/GCM/NoPadding
 Class: javax.crypto.Cipher, Method: init, Params: ENCRYPT_MODE, {"algorithm":"AES","format":null,"encoded":null}
 Class: javax.crypto.Cipher, Method: doFinal, Params: AKIAABCDEFGHIJKLMNOP
-Class: android.util.Base64, Method: encodeToString, Params: 0x8f470707c82b5c47661de8813e2b8e182c0370eb086b0e5ae64c367087a54bb1dd231176a0ea3c476787cb1bef12e96a, DEFAULT
-Class: android.app.SharedPreferencesImpl$EditorImpl, Method: putString, Params: EncryptedAwsKey, j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq
+Class: android.util.Base64, Method: encodeToString, Params: 0x6c982e81d88d4a444062006ccd62b6fb7459abe37d14850dbfe890755b8a4d6999a6a7585d211c9ae159272575188da7, DEFAULT
+Class: android.app.SharedPreferencesImpl$EditorImpl, Method: putString, Params: EncryptedAwsKey, bJgugdiNSkRAYgBszWK2+3RZq+N9FIUNv+iQdVuKTWmZpqdYXSEcmuFZJyV1GI2n
 
 Class: android.app.SharedPreferencesImpl$EditorImpl, Method: putStringSet, Params: UnencryptedPreSharedKeys, -----BEGIN PRIVATE KEY-----
 MIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=

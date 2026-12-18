@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <string name="EncryptedAwsKey">j0cHB8grXEdmHeiBPiuOGCwDcOsIaw5a5kw2cIelS7HdIxF2oOo8R2eHyxvvEulq&#10;    </string>
+    <string name="EncryptedAwsKey">bJgugdiNSkRAYgBszWK2+3RZq+N9FIUNv+iQdVuKTWmZpqdYXSEcmuFZJyV1GI2n&#10;    </string>
     <set name="UnencryptedPreSharedKeys">
         <string>-----BEGIN PRIVATE KEY-----&#10;MIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=&#10;-----END PRIVATE KEY-----</string>
         <string>-----BEGIN PRIVATE KEY-----&#10;gJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=&#10;-----END PRIVATE KEY-----</string>
