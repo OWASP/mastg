@@ -27,7 +27,7 @@ See also [Objection's help on Disabling SSL Pinning for iOS](https://github.com/
 
 If you have a jailbroken device, you can try one of the following tools that can automatically disable SSL Pinning:
 
-- @MASTG-TOOL-0066 is one way to disable certificate pinning. It can be installed via @MASTG-TOOL-0064. It will hook onto all high-level API calls and bypass certificate pinning.
+- @MASTG-TOOL-0066 can be used to disable certificate pinning and can be installed via @MASTG-TOOL-0064.
 - The @MASTG-TOOL-0077 app can also be used to bypass certificate pinning.
 
 ## When the Automated Bypasses Fail
