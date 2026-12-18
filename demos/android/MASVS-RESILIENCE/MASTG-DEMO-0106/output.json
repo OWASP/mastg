@@ -2,9 +2,9 @@
   {
     "javaClass": "javax.crypto.Cipher",
     "method": "doFinal",
-    "argsIn": [{ "name": "input", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }],
+    "argsIn": [{ "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }],
     "returnValue": {
-      "value": "0x961673bcc39b7b5beaa70b09c78b96874fb36425b533eff5b613c5cc2c2270f85c211d200077251468d81fcc0b732c9237005a13ee89"
+      "value": "0xefa9632c78c298eda6ebc7e762842ec0b973836441d9802b569825fc19ba51fb61f378affc9adf09..."
     }
   },
   {
@@ -12,8 +12,7 @@
     "method": "doFinal",
     "argsIn": [
       {
-        "name": "input",
-        "value": "0x961673bcc39b7b5beaa70b09c78b96874fb36425b533eff5b613c5cc2c2270f85c211d200077251468d81fcc0b732c9237005a13ee89"
+        "value": "0xefa9632c78c298eda6ebc7e762842ec0b973836441d9802b569825fc19ba51fb61f378affc9adf09..."
       }
     ],
     "returnValue": { "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }

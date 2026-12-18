@@ -2,9 +2,10 @@ metadata:
   name: "MASTG-DEMO-0106: Extracting Sensitive Data from Cipher.doFinal via Frida Hooking"
   platform: Android
 
+decoderSettings:
+  maxItems: 40
+
 hookCollections:
   - javaClass: javax.crypto.Cipher
     hooks:
-      - method: doFinal
-        overloads:
-          - params: [[ "[B", input ]]
+      - doFinal
