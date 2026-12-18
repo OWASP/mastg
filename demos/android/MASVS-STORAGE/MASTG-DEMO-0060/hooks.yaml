@@ -12,12 +12,8 @@ hookCollections:
       # Matches putString and putStringSet
       - method: putString*
         overloads:
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.lang.String, value ]
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.util.Set, values ]
+          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+          - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
 
   # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
   - javaClass: android.app.SharedPreferencesImpl$EditorImpl
@@ -28,6 +24,4 @@ hookCollections:
       # Encrypted string sets are written with putString too
       - method: putString
         overloads:
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.lang.String, value ]
+          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]

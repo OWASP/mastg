@@ -14,34 +14,23 @@ hookCollections:
       # Matches putString and putStringSet
       - method: putString*
         overloads:
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.lang.String, value ]
-          - params:
-              - [ java.lang.String, key ]
-              - [ java.util.Set, values ]
+          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+          - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
 
   - javaClass: javax.crypto.Cipher
     hooks:
       - method: getInstance
         overloads:
-          - params:
-              - [ java.lang.String, transformation ]
+          - params: [[ java.lang.String, transformation ]]
       - method: init
         overloads:
-          - params:
-              - [ int, opmode, { decoder: constants } ]
-              - [ java.security.Key, key ]
+          - params: [[ int, opmode, { decoder: constants } ], [ java.security.Key, key ]]
       - method: doFinal
         overloads:
-          - params:
-              - [ "[B", input ]
-            returns: { decoder: hex }
+          - params: [[ "[B", input ]]
 
   - javaClass: android.util.Base64
     hooks:
       - method: encodeToString
         overloads:
-          - params:
-              - [ "[B", input, { decoder: hex } ]
-              - [ int, flags, { decoder: constants } ]
+          - params: [[ "[B", input ], [ int, flags, { decoder: constants } ]]

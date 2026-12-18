@@ -7,5 +7,4 @@ hookCollections:
     hooks:
       - method: doFinal
         overloads:
-          - params:
-              - [ "[B", input ]
+          - params: [[ "[B", input ]]
