@@ -1,2 +1,2 @@
 #!/bin/bash
-frooky -U -f org.owasp.mastestapp --minimal --format json hooks.yaml
+COLUMNS=135 frooky -U -f org.owasp.mastestapp -v --minimal --format json hooks.yaml | tee output.txt

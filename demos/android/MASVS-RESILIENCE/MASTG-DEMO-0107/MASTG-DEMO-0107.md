@@ -24,31 +24,24 @@ This sample encrypts and decrypts a sensitive API key using AES/GCM via the Andr
 
 1. Install the app on a device (@MASTG-TECH-0005)
 2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
-3. Run `run.sh` to spawn the app with Frida
+3. Run `run.sh` to spawn the app with Frida and record the verbose output, which includes how the app terminated
 4. Observe that the app terminates right after launch, before you can click the **Start** button
-5. Run `adb logcat -d | grep "Sending signal"` to check how the app was terminated
-6. Launch the app again from the launcher, without Frida attached, and observe that it keeps running
+5. Launch the app again from the launcher, without Frida attached, and observe that it keeps running
 
 {{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output contains no events because the app terminated before any hooks could capture data.
+`output.txt` contains the verbose output of @MASTG-TOOL-0145, which shows how the app terminated. `output.json` contains no events because the app terminated before any hooks could capture data.
 
-{{ output.json }}
+{{ output.txt # output.json }}
 
-@MASTG-TOOL-0145 reports that the process terminated without capturing any events:
+The relevant lines of `output.txt` are:
 
-```txt
-Stopped: Process terminated
-Events captured: 0
-```
-
-The system log shows that the app wasn't terminated by a crash. The process (PID 7065) sent the kill signal (`SIG: 9`) to itself:
-
-```txt
-7065  7065 I Process : Sending signal. PID: 7065 SIG: 9
-```
+- `Hooks ready: 1 hooked`: `Cipher.doFinal(byte[])` was hooked before the app terminated.
+- `The app tries to end itself: kill(20364, SIGKILL)`: the app sent the kill signal to its own process. The stack trace shows that the call to `Process.killProcess()` comes from the constructor of `MastgTest` (`MastgTest.kt:22`).
+- `No crash reported by Frida or the agent`: the app wasn't terminated by a crash.
+- `Events captured: 0`: the hooked method was never called.
 
 When launched without Frida, the app keeps running.
 
