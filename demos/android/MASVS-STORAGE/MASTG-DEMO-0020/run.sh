@@ -5,7 +5,7 @@ package_name="org.owasp.mastestapp"
 adb root
 adb shell "find /data/user/0/$package_name/files -type f" > output_before.txt
 
-../../../../utils/mastg-android-backup-bmgr.sh $package_name
+../../../../utils/mastg-android-backup-bmgr.sh $package_name || { echo "Backup script failed, stopping"; exit 1; }
 
 adb shell "find /data/user/0/$package_name/files -type f" > output_after.txt
 
