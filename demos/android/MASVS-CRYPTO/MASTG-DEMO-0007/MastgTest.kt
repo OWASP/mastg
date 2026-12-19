@@ -9,10 +9,10 @@ class MastgTest (private val context: Context){
 
     fun mastgTest(): String {
 
-        // FAIL: [android-insecure-random-use] The app insecurely uses random numbers for generating authentication tokens.
+        // FAIL: [android-insecure-random-use] Insecure random API. The value is only added to the returned string and isn't used in a security-relevant context.
         val random1 = Random().nextDouble()
 
-        // FAIL: [android-insecure-random-use] The value comes from an insecure random number generator, but it is unclear how it is actually used in the rest of the app. Review where it is used to ensure that the random number is not used in a security-relevant context.
+        // FAIL: [android-insecure-random-use] Insecure random API. The value is only added to the returned string and isn't used in a security-relevant context.
         val random2 = 1 + Math.random()
 
         val length = 16

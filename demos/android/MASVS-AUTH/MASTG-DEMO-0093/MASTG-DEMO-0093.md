@@ -10,7 +10,7 @@ test: MASTG-TEST-0330
 
 This sample demonstrates the insecure use of [`setUserAuthenticationParameters`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationParameters(int,%20int)) with an extended validity duration when generating cryptographic keys for biometric authentication.
 
-When a key is configured with `setUserAuthenticationParameters(86400, type)` (86400 seconds = 24 hours), it remains unlocked for 24 hours after successful authentication. During this window misuse of the app can be a potential risk, for example in case physical access to the device is possible executing sensitive operations without re-authenticating through biometric verification.
+The sample calls `setUserAuthenticationParameters(86400, type)` (86400 seconds = 24 hours) and `setUserAuthenticationValidityDurationSeconds(86400)`, but it also calls `setUserAuthenticationRequired(false)`. Because the key doesn't require user authentication, the validity duration has no effect in this sample. Properly demonstrating this weakness requires `setUserAuthenticationRequired(true)` together with the extended validity duration.
 
 {{ ../MASTG-DEMO-0090/MastgTest.kt # ../MASTG-DEMO-0090/MastgTest_reversed.java }}
 
@@ -36,5 +36,7 @@ The test fails because the output shows:
 - Line 52: `setUserAuthenticationValidityDurationSeconds(86400)` is also called in the same builder chain with the same duration.
 
 Both findings are on line 52 because the decompiler puts the whole builder chain on one line, and the rule reports each call on its own.
+
+Note that the same builder chain also calls `setUserAuthenticationRequired(false)`, so in this sample the validity duration has no effect and the key can be used without any authentication. The findings show the extended duration in the code, but properly demonstrating this weakness requires `setUserAuthenticationRequired(true)` with the same duration.
 
 For sensitive operations, keys should use `setUserAuthenticationParameters(0, type)` to require authentication for every cryptographic operation, ensuring that each use of the key requires biometric verification and user presence.
