@@ -1,0 +1,25 @@
+metadata:
+  name: "MASTG-DEMO-0139: Path Traversal via Malicious ContentProvider Filename"
+  platform: Android
+
+hookSettings:
+  javaStackTrace: true # Shows that the other app's result reaches the file write
+  maxStackFrames: 2
+  callerFilter:
+    - org.owasp.mastestapp.VulnerableActivity.onActivityResult
+
+hookCollections:
+  - javaClass: java.io.File
+    hooks:
+      - method: $init
+        overloads:
+          - params:
+              - [ java.io.File, parent ]
+              - [ java.lang.String, child ]
+
+  - javaClass: java.io.FileOutputStream
+    hooks:
+      - method: $init
+        overloads:
+          - params:
+              - [ java.io.File, file ]

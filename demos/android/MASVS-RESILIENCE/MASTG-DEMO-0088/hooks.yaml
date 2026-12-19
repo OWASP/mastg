@@ -1,0 +1,32 @@
+metadata:
+  name: "MASTG-DEMO-0088: Runtime Detection of Root Detection Mechanisms"
+  platform: Android
+
+hookSettings:
+  javaStackTrace: true # Shows which root check made the call
+  maxStackFrames: 3
+  callerFilter:
+    - org.owasp.mastestapp.MastgTest
+
+hookCollections:
+  - javaClass: java.io.File
+    hooks:
+      - method: $init
+        overloads:
+          - params:
+              - [ java.lang.String, pathname ]
+
+  - javaClass: java.lang.Runtime
+    hooks:
+      - method: exec
+        overloads:
+          - params:
+              - [ "java.lang.String[]", cmdarray ]
+
+  - javaClass: android.app.ApplicationPackageManager
+    hooks:
+      - method: getPackageInfo
+        overloads:
+          - params:
+              - [ java.lang.String, packageName ]
+              - [ int, flags ]

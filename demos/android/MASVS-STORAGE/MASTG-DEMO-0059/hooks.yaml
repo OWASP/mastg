@@ -1,0 +1,36 @@
+metadata:
+  name: "MASTG-DEMO-0059: SharedPreferences Sensitive Data Storage"
+  platform: Android
+
+decoderSettings:
+  maxItems: 200 # Long enough to show the stored secrets in full
+
+hookCollections:
+  - javaClass: android.app.SharedPreferencesImpl.EditorImpl
+    hookSettings:
+      javaStackTrace: true # Shows where in the app the values are written
+      maxStackFrames: 2
+    hooks:
+      # Matches putString and putStringSet
+      - method: putString*
+        overloads:
+          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+          - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
+
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - method: getInstance
+        overloads:
+          - params: [[ java.lang.String, transformation ]]
+      - method: init
+        overloads:
+          - params: [[ int, opmode, { decoder: constants } ], [ java.security.Key, key ]]
+      - method: doFinal
+        overloads:
+          - params: [[ "byte[]", input ]]
+
+  - javaClass: android.util.Base64
+    hooks:
+      - method: encodeToString
+        overloads:
+          - params: [[ "byte[]", input ], [ int, flags, { decoder: constants } ]]

@@ -49,15 +49,13 @@ These are the relevant methods we are hooking to detect the use of `SharedPrefer
 
 Our hooks also trace calls to cryptographic methods to help determine whether the written values are encrypted or not; whether the Android KeyStore is used; and whether Base64 encoding is used to convert binary data to strings:
     - [`javax.crypto.Cipher.*(...)`](https://developer.android.com/reference/javax/crypto/Cipher)
-    - [`java.security.KeyStore.*(...)`](https://developer.android.com/reference/java/security/KeyStore)
-    - [`javax.crypto.KeyGenerator.*(...)`](https://developer.android.com/reference/javax/crypto/KeyGenerator)
     - [`android.util.Base64.*(...)`](https://developer.android.com/reference/android/util/Base64)
 
-{{ hooks.json # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows all instances of strings written via `SharedPreferences` that were found at runtime. A backtrace is also provided to help identify the corresponding locations in the code.
+The output shows all instances of strings written via `SharedPreferences` that were found at runtime.
 
 {{ output.json }}
 
@@ -78,7 +76,7 @@ After slightly processing the output using `jq`, we can get a high level view of
 Here we can see that:
 
 - the value `ghp_1234567890a...` is not preceded by any Cipher calls when written via `putString`.
-- the value `V1QyXhGV88RQLmMjoTLLl...` has several calls to Cipher and then a `putString`.
+- the value of `EncryptedAwsKey` is preceded by several Cipher calls when written via `putString`.
 - the set of values `MIIEvAIBADAN...` and `gJXS9EwpuzK8...` are also not preceded by any Cipher calls when written via `putStringSet`.
 
 ### Option 2: Pattern matching
@@ -94,22 +92,22 @@ cat ./output.json | gitleaks -v stdin
     ○ ░
     ░    gitleaks
 
-Finding:     "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-...,-----BEGIN PRIVATE ...
-Secret:      -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-...
+Finding:     -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----
+Secret:      -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----
 RuleID:      private-key
 Entropy:     4.884846
 
-Finding:     ...END PRIVATE KEY-----,-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVAT...
-Secret:      -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVAT...
+Finding:     -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----
+Secret:      -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----
 RuleID:      private-key
 Entropy:     4.945110
 
-Finding:     "value": "AKIAABCDEFGHIJKLMNOP
+Finding:     AKIAABCDEFGHIJKLMNOP
 Secret:      AKIAABCDEFGHIJKLMNOP
 RuleID:      aws-access-token
 Entropy:     3.884184
 
-Finding:     "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD
+Finding:     ghp_1234567890abcdefghijklmnopqrstuvABCD
 Secret:      ghp_1234567890abcdefghijklmnopqrstuvABCD
 RuleID:      github-pat
 Entropy:     5.171928
@@ -117,12 +115,13 @@ Entropy:     5.171928
 
 #### Option 3: Detailed trace inspection
 
-The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the `EncryptedAwsKey` with value `V1QyXhGV88RQLmMjoTLLl...`:
+The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the value of `EncryptedAwsKey`:
 
-- `V1QyXhGV88RQLmMjoTLLl...` is the return value of `Base64.encodeToString` for the input `0x5754325e1195f3c45...`.
-- `0xa132cb95022985be` is the return value of `Cipher.doFinal` for the input `AKIAABCDEFGHIJKLMNOP`.
+- The value written via `putString` is the return value of `Base64.encodeToString`.
+- The `input` of `Base64.encodeToString` is the 12-byte IV followed by the return value of `Cipher.doFinal`.
+- The `input` of `Cipher.doFinal` is the plaintext AWS key `AKIAABCDEFGHIJKLMNOP`.
 
-However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for the `preSharedKeys` values written by `putStringSet` (`MIIEvAIBADAN...` and `gJXS9EwpuzK8...`).
+However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for the `UnencryptedPreSharedKeys` values written by `putStringSet` (`MIIEvAIBADAN...` and `gJXS9EwpuzK8...`).
 
 #### Option 4: Manual reverse engineering
 
