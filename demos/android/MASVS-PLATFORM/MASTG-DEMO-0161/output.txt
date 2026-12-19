@@ -1,0 +1,17 @@
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                                  
+    MastgTestWebView_reversed.java
+    ❯❱ rules.mastg-android-webview-bridge-loads-remote-content
+          ❰❰ Blocking ❱❱
+          [MASVS-PLATFORM-2] This WebView registers a native bridge via addJavascriptInterface() and loads 
+          remote content. Any script served by (or injected into) the remote page can call the bridged     
+          @JavascriptInterface methods. Load only trusted, app-controlled content into bridged WebViews, or
+          scope the bridge to specific origins (e.g. WebViewCompat.addWebMessageListener with              
+          allowedOriginRules).                                                                             
+                                                                                                           
+           47┆ webView.loadUrl("https://promo.example.com/account/welcome.html");
+
