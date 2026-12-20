@@ -7,10 +7,13 @@ rules:
       summary: Detects runtime permission requests, which show where the app starts using each permission.
     message: "[MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs them is one-time or limited in time."
     pattern-either:
-      - pattern: $X.requestPermissions(...)
-      - pattern: requestPermissions(...)
-      - pattern: new ActivityResultContracts.RequestPermission()
-      - pattern: new ActivityResultContracts.RequestMultiplePermissions()
+      - pattern: $X.requestPermissions($A, ...)
+      - pattern: requestPermissions($A, ...)
+      - pattern: new $C.RequestPermission()
+      - pattern: new RequestPermission()
+      - pattern: new $C.RequestMultiplePermissions()
+      - pattern: new RequestMultiplePermissions()
+      - pattern: '"androidx.activity.result.contract.action.REQUEST_PERMISSIONS"'
 
   - id: mastg-android-unused-permission-reset-self-revocation
     severity: INFO
@@ -33,7 +36,7 @@ rules:
       summary: Detects checks of whether permission auto-reset and app hibernation apply to the app.
     message: "[MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it. Hits inside AndroidX classes come from the library."
     pattern-either:
-      - pattern: PackageManagerCompat.getUnusedAppRestrictionsStatus(...)
+      - pattern: $T.getUnusedAppRestrictionsStatus(...)
       - pattern: $PM.isAutoRevokeWhitelisted(...)
 
   - id: mastg-android-unused-permission-reset-exemption-request
@@ -44,5 +47,6 @@ rules:
       summary: Detects intents that open the settings screen where the user can turn off permission auto-reset and app hibernation for the app.
     message: "[MASVS-PRIVACY-1] The app may ask the user to turn off permission auto-reset. Hits inside AndroidX classes come from the library."
     pattern-either:
-      - pattern: IntentCompat.createManageUnusedAppRestrictionsIntent(...)
+      - pattern: $T.createManageUnusedAppRestrictionsIntent(...)
+      - pattern: Intent.ACTION_AUTO_REVOKE_PERMISSIONS
       - pattern: '"android.intent.action.AUTO_REVOKE_PERMISSIONS"'
