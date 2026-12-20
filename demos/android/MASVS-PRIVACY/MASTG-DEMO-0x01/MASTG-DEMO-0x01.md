@@ -9,7 +9,7 @@ kind: fail
 
 ## Sample
 
-The sample declares `CAMERA`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` for a one-time setup. To keep the sample short, `scanPairingCode` and `detectHomeRegion` only simulate the camera scan and the location lookup. After setup, the app revokes both location permissions but keeps `CAMERA`. It then opens the settings screen to turn off permission auto-reset, although it has no feature that runs in the background.
+The sample declares `CAMERA`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` for a one-time setup. To keep the sample short, `scanPairingCode` and `detectHomeRegion` only simulate the camera scan and the location lookup. After setup, the app revokes both location permissions but keeps `CAMERA`. It then opens the settings screen to turn off permission auto-reset, without having a background feature.
 
 {{ MastgTest.kt # MastgTest_reversed.java # AndroidManifest.xml # AndroidManifest_reversed.xml }}
 
@@ -37,10 +37,10 @@ The output shows the three dangerous permissions declared on lines 14 to 16 of t
 
 The test case fails because:
 
-- `CAMERA` (line 14 of the reversed manifest) is never revoked, although the app only uses it once in `scanPairingCode` (line 72). It doesn't appear in the code findings because the problem is a missing call.
+- `CAMERA` (line 14 of the reversed manifest) is never revoked, although the app only uses it once in `scanPairingCode` (line 72). There's no code finding for it because the call is missing.
 - The app opens the auto-reset setting (line 85) without a feature that runs in the background.
 
-You can confirm this on a device using @MASTG-TOOL-0004. After you tap **Start** and the app's processes are gone, for example after `adb shell am force-stop org.owasp.mastestapp`, location is revoked while `CAMERA` stays granted:
+You can confirm this on a device using @MASTG-TOOL-0004. Tap **Start**, stop the app (for example, `adb shell am force-stop org.owasp.mastestapp`), and check the grants. Location is revoked, but `CAMERA` is still granted. The system marks self-revoked permissions as `ONE_TIME`:
 
 ```shell
 adb shell dumpsys package org.owasp.mastestapp | grep -E "(CAMERA|_LOCATION): granted"
