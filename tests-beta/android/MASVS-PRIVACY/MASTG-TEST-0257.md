@@ -37,7 +37,7 @@ The test case fails if:
 
 **Further Validation Required:**
 
-Inspect each reported code location using @MASTG-TECH-0023 to determine whether the app keeps permissions or turns off auto-reset without need:
+Inspect each reported code location using @MASTG-TECH-0023 to determine whether the app keeps permissions or asks users to turn off auto-reset without need:
 
 - Determine which feature uses each declared dangerous permission and whether it's a one-time feature, such as onboarding or pairing. A permission that is never revoked produces no code finding, so compare the declared permissions with the ones passed to the revocation calls.
 - Determine whether the revocation code runs and passes only runtime permissions declared in the manifest. If any permission in the call isn't, nothing is revoked.
