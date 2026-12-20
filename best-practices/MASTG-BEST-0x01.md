@@ -22,7 +22,7 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 
 As the [Android documentation](https://developer.android.com/training/permissions/requesting#remove-app-access) recommends:
 
-- Revoke all permissions of a group that the app no longer needs, so it doesn't keep access through the remaining ones.
+- Revoke all permissions of a group that the app no longer needs. The system settings show the group as granted as long as any of them is granted.
 - Tell users the next time they open the app that it no longer has access.
 
 Only pass runtime permissions that the app declares in its manifest. Otherwise, none of the permissions in the call are revoked (see @MASTG-KNOW-0017).
