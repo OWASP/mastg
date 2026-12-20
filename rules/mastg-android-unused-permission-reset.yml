@@ -11,6 +11,8 @@ rules:
       - pattern: revokeSelfPermissionOnKill(...)
       - pattern: $X.revokeSelfPermissionsOnKill(...)
       - pattern: revokeSelfPermissionsOnKill(...)
+      - pattern: $X::revokeSelfPermissionOnKill
+      - pattern: $X::revokeSelfPermissionsOnKill
 
   - id: mastg-android-unused-permission-reset-status-check
     severity: INFO
