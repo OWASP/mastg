@@ -7,8 +7,10 @@ on:
       - 'best-practices/**'
       - 'demos/**'
       - 'tests-beta/**'
+      - 'tests/**'
       - 'tools/**'
       - 'techniques/**'
+      - 'knowledge/**'
 
 jobs:
   check-duplicates:
@@ -36,7 +38,7 @@ jobs:
           git fetch origin $BASE_REF
           
           # Create a file with the list of new files in this PR
-          git diff --name-status --diff-filter=A origin/$BASE_REF..HEAD | grep -E "^A\s+(apps/|best-practices/|demos/|tests-beta/|tools/|techniques/)" | cut -f2 > new_files_in_pr.txt || echo "No new files matching the pattern"
+          git diff --name-status --diff-filter=A origin/$BASE_REF..HEAD | grep -E "^A\s+(apps/|best-practices/|demos/|tests-beta/|tests/|tools/|techniques/|knowledge/)" | cut -f2 > new_files_in_pr.txt || echo "No new files matching the pattern"
           
           echo "New files in PR:"
           cat new_files_in_pr.txt

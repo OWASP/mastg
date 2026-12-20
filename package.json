@@ -4,7 +4,7 @@
     "lint:markdown": "markdownlint-cli2"
   },
   "devDependencies": {
-    "markdownlint-cli2": "0.24.0",
+    "markdownlint-cli2": "0.24.2",
     "markdownlint-rule-search-replace": "1.2.0"
   }
 }
