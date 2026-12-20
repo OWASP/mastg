@@ -9,7 +9,7 @@ kind: fail
 
 ## Sample
 
-The sample declares `CAMERA`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` and uses them once during a simulated setup: `scanPairingCode` uses the camera and `detectHomeRegion` uses the location. After setup, the app revokes both location permissions but keeps `CAMERA`. It then opens the settings screen to turn off permission auto-reset, although it has no feature that runs in the background.
+The sample declares `CAMERA`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` for a one-time setup. To keep the sample short, `scanPairingCode` and `detectHomeRegion` only simulate the camera scan and the location lookup. After setup, the app revokes both location permissions but keeps `CAMERA`. It then opens the settings screen to turn off permission auto-reset, although it has no feature that runs in the background.
 
 {{ MastgTest.kt # MastgTest_reversed.java # AndroidManifest.xml # AndroidManifest_reversed.xml }}
 
