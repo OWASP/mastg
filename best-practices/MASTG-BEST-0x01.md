@@ -6,11 +6,11 @@ platform: android
 knowledge: [MASTG-KNOW-0017]
 ---
 
-Revoke runtime permissions as soon as the feature that needs them is done, and don't ask users to turn off permission auto-reset unless a core feature of your app runs in the background. Every permission the app keeps is access that the app and the SDKs it embeds can still use, and that users may not remember granting.
+Revoke runtime permissions as soon as the feature that needs them is done, and don't ask users to turn off permission auto-reset unless a core feature of your app runs in the background. Every permission the app keeps can still be used by the app and its SDKs.
 
 ## Revoke Permissions After One-Time Features
 
-On Android 13 (API level 33) and higher, call [`revokeSelfPermissionOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionOnKill(java.lang.String)) or [`revokeSelfPermissionsOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionsOnKill(java.util.Collection%3Cjava.lang.String%3E)) when a feature that needed a permission is done, for example, after onboarding, pairing a device, or account setup. Also do this in an app update that removes a feature, so the app doesn't keep access granted to an earlier version.
+On Android 13 (API level 33) and higher, call [`revokeSelfPermissionOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionOnKill(java.lang.String)) or [`revokeSelfPermissionsOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionsOnKill(java.util.Collection%3Cjava.lang.String%3E)) when a feature that needed a permission is done, for example, after onboarding, pairing a device, or account setup.
 
 ```kotlin
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
