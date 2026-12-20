@@ -1,7 +1,7 @@
                    
                    
 ┌─────────────────┐
-│ 6 Code Findings │
+│ 5 Code Findings │
 └─────────────────┘
                                 
     AndroidManifest_reversed.xml
@@ -21,13 +21,6 @@
           [MASVS-PRIVACY-1] The app revokes runtime permissions
                                                                
            75┆ this.context.revokeSelfPermissionsOnKill(this.locationPermissions);
-   
-     ❱ rules.mastg-android-unused-permission-reset-status-check
-          ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it
-                                                                                      
-           82┆ Integer status = PackageManagerCompat.getUnusedAppRestrictionsStatus(this.context).get(5L,
-               TimeUnit.SECONDS);                                                                        
    
     ❯❱ rules.mastg-android-unused-permission-reset-exemption-request
           ❰❰ Blocking ❱❱

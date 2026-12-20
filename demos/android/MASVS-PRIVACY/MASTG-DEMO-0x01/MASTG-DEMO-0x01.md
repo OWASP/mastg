@@ -25,11 +25,10 @@ Let's run our @MASTG-TOOL-0110 rules against the AndroidManifest and the reverse
 
 ## Observation
 
-The output shows the three dangerous permissions declared on lines 14 to 16 of the reversed manifest, and three locations in the code:
+The output shows the three dangerous permissions declared on lines 14 to 16 of the reversed manifest, and two locations in the code:
 
 - Line 75: the app revokes `this.locationPermissions` (set on line 33 to `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`), which covers the whole location group.
-- Line 82: the app checks the status of permission auto-reset.
-- Line 85: the app creates the intent that opens the settings screen to turn it off.
+- Line 85: the app creates the intent that opens the settings screen to turn off permission auto-reset.
 
 {{ output.txt }}
 

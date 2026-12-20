@@ -2,7 +2,7 @@
 platform: android
 title: Not Resetting Unused Permissions
 id: MASTG-TEST-0257
-apis: [Context.revokeSelfPermissionOnKill, Context.revokeSelfPermissionsOnKill, PackageManagerCompat.getUnusedAppRestrictionsStatus, PackageManager.isAutoRevokeWhitelisted, IntentCompat.createManageUnusedAppRestrictionsIntent, Intent.ACTION_AUTO_REVOKE_PERMISSIONS]
+apis: [Context.revokeSelfPermissionOnKill, Context.revokeSelfPermissionsOnKill, IntentCompat.createManageUnusedAppRestrictionsIntent, Intent.ACTION_AUTO_REVOKE_PERMISSIONS]
 type: [static, config, code, manual]
 maswe: [MASWE-0066]
 best-practices: [MASTG-BEST-0x01]
@@ -26,7 +26,7 @@ This test checks whether the app revokes permissions it needs only once, and whe
 
 ## Observation
 
-The output should contain the list of declared dangerous permissions and the locations where the app revokes permissions, checks the status of permission auto-reset, or opens the settings screen to turn it off.
+The output should contain the list of declared dangerous permissions and the locations where the app revokes permissions or opens the settings screen to turn off permission auto-reset.
 
 ## Evaluation
 

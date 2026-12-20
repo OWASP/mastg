@@ -14,17 +14,6 @@ rules:
       - pattern: $X::revokeSelfPermissionOnKill
       - pattern: $X::revokeSelfPermissionsOnKill
 
-  - id: mastg-android-unused-permission-reset-status-check
-    severity: INFO
-    languages:
-      - java
-    metadata:
-      summary: Detects checks of whether permission auto-reset and app hibernation apply to the app.
-    message: "[MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it"
-    pattern-either:
-      - pattern: $T.getUnusedAppRestrictionsStatus(...)
-      - pattern: $PM.isAutoRevokeWhitelisted(...)
-
   - id: mastg-android-unused-permission-reset-exemption-request
     severity: WARNING
     languages:
