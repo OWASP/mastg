@@ -1,0 +1,85 @@
+package org.owasp.mastestapp;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.IntentCompat;
+import androidx.core.content.PackageManagerCompat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: MastgTest.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\n\u001a\u00020\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00070\tX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\f\u0012\b\b\r\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u000b"}, d2 = {"Lorg/owasp/mastestapp/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "cameraPermission", "", "locationPermissions", "", "mastgTest", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+public final class MastgTest {
+    public static final int $stable = 8;
+    private final String cameraPermission;
+    private final Context context;
+    private final List<String> locationPermissions;
+
+    public MastgTest(Context context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        this.context = context;
+        this.cameraPermission = "android.permission.CAMERA";
+        this.locationPermissions = CollectionsKt.listOf((Object[]) new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"});
+    }
+
+    public final String mastgTest() {
+        DemoResults r = new DemoResults("0x01");
+        Context context = this.context;
+        final Activity activity = context instanceof Activity ? (Activity) context : null;
+        Iterable iterablePlus = CollectionsKt.plus((Collection<? extends String>) this.locationPermissions, this.cameraPermission);
+        Collection arrayList = new ArrayList();
+        for (Object obj : iterablePlus) {
+            if (ContextCompat.checkSelfPermission(this.context, (String) obj) != 0) {
+                arrayList.add(obj);
+            }
+        }
+        final List missing = (List) arrayList;
+        if (!missing.isEmpty()) {
+            if (activity == null) {
+                r.add(Status.ERROR, "The context isn't an Activity, so the permissions can't be requested.");
+                return r.toJson();
+            }
+            ContextCompat.getMainExecutor(this.context).execute(new Runnable() { // from class: org.owasp.mastestapp.MastgTest$$ExternalSyntheticLambda0
+                @Override // java.lang.Runnable
+                public final void run() {
+                    ActivityCompat.requestPermissions(activity, (String[]) missing.toArray(new String[0]), 1);
+                }
+            });
+            r.add(Status.ERROR, "Grant " + CollectionsKt.joinToString$default(missing, null, null, null, 0, null, null, 63, null) + " and tap Start again.");
+            return r.toJson();
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            this.context.revokeSelfPermissionsOnKill(this.locationPermissions);
+            r.add(Status.PASS, "Home region 'EU' set. Revocation of " + CollectionsKt.joinToString$default(this.locationPermissions, null, null, null, 0, null, null, 63, null) + " requested; it takes effect when the app's processes are killed.");
+        } else {
+            r.add(Status.ERROR, "Self-revocation requires Android 13 (API level 33) or higher.");
+        }
+        r.add(Status.FAIL, "Pairing code 'PAIR-1234' scanned. " + this.cameraPermission + " is still granted and the app never gives it back.");
+        Integer status = PackageManagerCompat.getUnusedAppRestrictionsStatus(this.context).get();
+        if ((status != null && status.intValue() == 3) || ((status != null && status.intValue() == 4) || (status != null && status.intValue() == 5))) {
+            final Intent intent = IntentCompat.createManageUnusedAppRestrictionsIntent(this.context, this.context.getPackageName());
+            Intrinsics.checkNotNullExpressionValue(intent, "createManageUnusedAppRestrictionsIntent(...)");
+            if (activity != null) {
+                ContextCompat.getMainExecutor(this.context).execute(new Runnable() { // from class: org.owasp.mastestapp.MastgTest$$ExternalSyntheticLambda1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        activity.startActivityForResult(intent, 2);
+                    }
+                });
+            }
+            r.add(Status.FAIL, "Unused app restrictions status: " + status + ". The app opened the settings screen to ask the user to turn them off.");
+        } else {
+            r.add(Status.FAIL, "Unused app restrictions status: " + status + ". The user already turned them off after the app asked.");
+        }
+        return r.toJson();
+    }
+}

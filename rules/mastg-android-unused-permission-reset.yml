@@ -1,0 +1,48 @@
+rules:
+  - id: mastg-android-unused-permission-reset-permission-request
+    severity: INFO
+    languages:
+      - java
+    metadata:
+      summary: Detects runtime permission requests, which show where the app starts using each permission.
+    message: "[MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs them is one-time or limited in time."
+    pattern-either:
+      - pattern: $X.requestPermissions(...)
+      - pattern: requestPermissions(...)
+      - pattern: new ActivityResultContracts.RequestPermission()
+      - pattern: new ActivityResultContracts.RequestMultiplePermissions()
+
+  - id: mastg-android-unused-permission-reset-self-revocation
+    severity: INFO
+    languages:
+      - java
+    metadata:
+      summary: Detects calls to revokeSelfPermissionOnKill and revokeSelfPermissionsOnKill (Android 13, API level 33), which give back runtime permissions.
+    message: "[MASVS-PRIVACY-1] The app gives back runtime permissions here. Check which permissions are passed."
+    pattern-either:
+      - pattern: $X.revokeSelfPermissionOnKill(...)
+      - pattern: revokeSelfPermissionOnKill(...)
+      - pattern: $X.revokeSelfPermissionsOnKill(...)
+      - pattern: revokeSelfPermissionsOnKill(...)
+
+  - id: mastg-android-unused-permission-reset-status-check
+    severity: INFO
+    languages:
+      - java
+    metadata:
+      summary: Detects checks of whether permission auto-reset and app hibernation apply to the app.
+    message: "[MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it. Hits inside AndroidX classes come from the library."
+    pattern-either:
+      - pattern: PackageManagerCompat.getUnusedAppRestrictionsStatus(...)
+      - pattern: $PM.isAutoRevokeWhitelisted(...)
+
+  - id: mastg-android-unused-permission-reset-exemption-request
+    severity: INFO
+    languages:
+      - java
+    metadata:
+      summary: Detects intents that open the settings screen where the user can turn off permission auto-reset and app hibernation for the app.
+    message: "[MASVS-PRIVACY-1] The app may ask the user to turn off permission auto-reset. Hits inside AndroidX classes come from the library."
+    pattern-either:
+      - pattern: IntentCompat.createManageUnusedAppRestrictionsIntent(...)
+      - pattern: '"android.intent.action.AUTO_REVOKE_PERMISSIONS"'

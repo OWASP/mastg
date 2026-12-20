@@ -1,0 +1,46 @@
+                   
+                   
+┌─────────────────┐
+│ 7 Code Findings │
+└─────────────────┘
+                                
+    AndroidManifest_reversed.xml
+    ❯❱ rules.detect-dangerous-android-permissions
+          ❰❰ Blocking ❱❱
+          Dangerous Android permission found:
+                                             
+           14┆ <uses-permission android:name="android.permission.CAMERA"/>
+            ⋮┆----------------------------------------
+           15┆ <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+            ⋮┆----------------------------------------
+           16┆ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+                           
+    MastgTest_reversed.java
+     ❱ rules.mastg-android-unused-permission-reset-permission-request
+          ❰❰ Blocking ❱❱
+          [MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs
+          them is one-time or limited in time.                                                             
+                                                                                                           
+           54┆ ActivityCompat.requestPermissions(activity, (String[]) missing.toArray(new String[0]), 1);
+   
+     ❱ rules.mastg-android-unused-permission-reset-self-revocation
+          ❰❰ Blocking ❱❱
+          [MASVS-PRIVACY-1] The app gives back runtime permissions here. Check which permissions are passed.
+                                                                                                            
+           61┆ this.context.revokeSelfPermissionsOnKill(this.locationPermissions);
+   
+     ❱ rules.mastg-android-unused-permission-reset-status-check
+          ❰❰ Blocking ❱❱
+          [MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it. Hits inside AndroidX
+          classes come from the library.                                                                    
+                                                                                                            
+           67┆ Integer status = PackageManagerCompat.getUnusedAppRestrictionsStatus(this.context).get();
+   
+     ❱ rules.mastg-android-unused-permission-reset-exemption-request
+          ❰❰ Blocking ❱❱
+          [MASVS-PRIVACY-1] The app may ask the user to turn off permission auto-reset. Hits inside AndroidX
+          classes come from the library.                                                                    
+                                                                                                            
+           69┆ final Intent intent = IntentCompat.createManageUnusedAppRestrictionsIntent(this.context,
+               this.context.getPackageName());                                                         
+
