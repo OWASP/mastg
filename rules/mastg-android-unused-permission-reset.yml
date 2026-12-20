@@ -4,7 +4,7 @@ rules:
     languages:
       - java
     metadata:
-      summary: Detects runtime permission requests, which show where the app starts using each permission.
+      summary: Detects runtime permission requests made with the Android or AndroidX APIs, which show where the app starts using each permission.
     message: "[MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs them is one-time or limited in time."
     pattern-either:
       - pattern: $X.requestPermissions($A, ...)
@@ -20,8 +20,8 @@ rules:
     languages:
       - java
     metadata:
-      summary: Detects calls to revokeSelfPermissionOnKill and revokeSelfPermissionsOnKill (Android 13, API level 33), which give back runtime permissions.
-    message: "[MASVS-PRIVACY-1] The app gives back runtime permissions here. Check which permissions are passed."
+      summary: Detects calls to revokeSelfPermissionOnKill and revokeSelfPermissionsOnKill on Android 13 (API level 33) and higher, which revoke runtime permissions.
+    message: "[MASVS-PRIVACY-1] The app revokes runtime permissions here. Check which permissions are passed."
     pattern-either:
       - pattern: $X.revokeSelfPermissionOnKill(...)
       - pattern: revokeSelfPermissionOnKill(...)
