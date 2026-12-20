@@ -1,20 +1,4 @@
 rules:
-  - id: mastg-android-unused-permission-reset-permission-request
-    severity: INFO
-    languages:
-      - java
-    metadata:
-      summary: Detects runtime permission requests made with the Android or AndroidX APIs, which show where the app starts using each permission.
-    message: "[MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs them is one-time or limited in time."
-    pattern-either:
-      - pattern: $X.requestPermissions($A, ...)
-      - pattern: requestPermissions($A, ...)
-      - pattern: new $C.RequestPermission()
-      - pattern: new RequestPermission()
-      - pattern: new $C.RequestMultiplePermissions()
-      - pattern: new RequestMultiplePermissions()
-      - pattern: '"androidx.activity.result.contract.action.REQUEST_PERMISSIONS"'
-
   - id: mastg-android-unused-permission-reset-self-revocation
     severity: INFO
     languages:

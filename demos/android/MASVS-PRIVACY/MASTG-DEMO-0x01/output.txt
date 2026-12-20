@@ -1,7 +1,7 @@
                    
                    
 ┌─────────────────┐
-│ 7 Code Findings │
+│ 6 Code Findings │
 └─────────────────┘
                                 
     AndroidManifest_reversed.xml
@@ -16,13 +16,6 @@
            16┆ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
                            
     MastgTest_reversed.java
-     ❱ rules.mastg-android-unused-permission-reset-permission-request
-          ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app requests runtime permissions here. Check whether the feature that needs
-          them is one-time or limited in time.                                                             
-                                                                                                           
-           66┆ ActivityCompat.requestPermissions(activity, (String[]) missing.toArray(new String[0]), 1);
-   
      ❱ rules.mastg-android-unused-permission-reset-self-revocation
           ❰❰ Blocking ❱❱
           [MASVS-PRIVACY-1] The app revokes runtime permissions here. Check which permissions are passed.
