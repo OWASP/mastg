@@ -13,9 +13,9 @@ knowledge: [MASTG-KNOW-0017]
 
 Apps often need a runtime permission only once, for example, the camera to scan a pairing QR code. If the app keeps the permission after that, the app and every SDK it embeds keep that access. The system only resets it if the app isn't used for a few months (see @MASTG-KNOW-0017).
 
-On Android 13 (API level 33) and higher, apps can revoke permissions they no longer need with `revokeSelfPermissionOnKill` or `revokeSelfPermissionsOnKill`. Apps can also ask the user to turn off permission auto-reset with `IntentCompat.createManageUnusedAppRestrictionsIntent`, which keeps all runtime permissions granted even when the app isn't used. This is only justified for apps with a core feature that runs in the background.
+On Android 13 (API level 33) and higher, apps can revoke permissions they no longer need with `revokeSelfPermissionOnKill` or `revokeSelfPermissionsOnKill`. Apps can also send the user to the setting that turns off permission auto-reset (`IntentCompat.createManageUnusedAppRestrictionsIntent`). If the user turns it off, the app keeps all its runtime permissions even when it isn't used, which is only justified if a core feature runs in the background.
 
-This test checks whether the app revokes permissions it only needs for a one-time feature, and whether it asks the user to turn off permission auto-reset without needing it.
+This test checks whether the app revokes permissions it needs only once, and whether it asks users to turn off auto-reset without a background feature.
 
 ## Steps
 
