@@ -25,7 +25,7 @@ Let's run our @MASTG-TOOL-0110 rules against the AndroidManifest and the reverse
 
 ## Observation
 
-The output shows the three dangerous permissions declared on lines 14 to 16 of the manifest, and three locations in the code:
+The output shows the three dangerous permissions declared on lines 14 to 16 of the reversed manifest, and three locations in the code:
 
 - Line 75: the app revokes `this.locationPermissions` (set on line 33 to `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`).
 - Line 82: the app checks the status of permission auto-reset.
@@ -37,7 +37,7 @@ The output shows the three dangerous permissions declared on lines 14 to 16 of t
 
 The test case fails because:
 
-- `CAMERA` (line 14 of the manifest) is never revoked, although the app only uses it once in `scanPairingCode` (line 72). It doesn't appear in the code findings because the problem is a missing call.
+- `CAMERA` (line 14 of the reversed manifest) is never revoked, although the app only uses it once in `scanPairingCode` (line 72). It doesn't appear in the code findings because the problem is a missing call.
 - The app opens the auto-reset setting (line 85) without a feature that runs in the background.
 
 Both location permissions are revoked on line 75, which covers the whole location group.
