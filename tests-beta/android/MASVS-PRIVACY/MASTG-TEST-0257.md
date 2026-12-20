@@ -32,7 +32,7 @@ The output should contain the list of declared dangerous permissions and the loc
 
 The test case fails if:
 
-- the app uses a runtime permission only for a one-time feature and doesn't revoke it, including all permissions of the same group, once the feature is done.
+- the app uses a runtime permission only for a one-time feature and doesn't revoke it, together with the other permissions in its group, once the feature is done, or
 - the app asks the user to turn off permission auto-reset but has no core feature that runs in the background.
 
 **Further Validation Required:**
