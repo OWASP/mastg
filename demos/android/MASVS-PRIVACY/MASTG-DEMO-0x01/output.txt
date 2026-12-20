@@ -30,10 +30,10 @@
            82┆ Integer status = PackageManagerCompat.getUnusedAppRestrictionsStatus(this.context).get(5L,
                TimeUnit.SECONDS);                                                                        
    
-     ❱ rules.mastg-android-unused-permission-reset-exemption-request
+    ❯❱ rules.mastg-android-unused-permission-reset-exemption-request
           ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app may ask the user to turn off permission auto-reset. Hits inside AndroidX
-          classes come from the library.                                                                    
+          [MASVS-PRIVACY-1] The app opens the settings screen to turn off permission auto-reset. Hits inside
+          AndroidX classes come from the library.                                                           
                                                                                                             
            85┆ final Intent intent = IntentCompat.createManageUnusedAppRestrictionsIntent(this.context,
                ((Activity) this.context).getPackageName());                                            

@@ -24,13 +24,14 @@ rules:
       - pattern: $PM.isAutoRevokeWhitelisted(...)
 
   - id: mastg-android-unused-permission-reset-exemption-request
-    severity: INFO
+    severity: WARNING
     languages:
       - java
     metadata:
       summary: Detects intents that open the settings screen where the user can turn off permission auto-reset and app hibernation for the app.
-    message: "[MASVS-PRIVACY-1] The app may ask the user to turn off permission auto-reset. Hits inside AndroidX classes come from the library."
+    message: "[MASVS-PRIVACY-1] The app opens the settings screen to turn off permission auto-reset. Hits inside AndroidX classes come from the library."
     pattern-either:
       - pattern: $T.createManageUnusedAppRestrictionsIntent(...)
       - pattern: Intent.ACTION_AUTO_REVOKE_PERMISSIONS
       - pattern: '"android.intent.action.AUTO_REVOKE_PERMISSIONS"'
+      - pattern: $C.ACTION_PERMISSION_REVOCATION_SETTINGS
