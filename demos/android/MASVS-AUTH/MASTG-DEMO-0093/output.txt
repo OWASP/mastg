@@ -18,21 +18,13 @@
           use setUserAuthenticationParameters(0, type) to require authentication for every cryptographic
           operation.
 
-           22┆ KeyGenParameterSpec keySpec = new KeyGenParameterSpec.Builder(
-           23┆         this.legacyKeyName,
-           24┆         KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-           25┆         .setBlockModes("GCM")
-           26┆         .setEncryptionPaddings("NoPadding")
-           27┆         .setUserAuthenticationRequired(true)
-           28┆         .setUserAuthenticationValidityDurationSeconds(86400)
+           41┆ KeyGenParameterSpec keySpec = new KeyGenParameterSpec.Builder(this.legacyKeyName, 3).setBlo
+               ckModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(true).setUs
+               erAuthenticationValidityDurationSeconds(86400).build();
             ⋮┆----------------------------------------
-           36┆ KeyGenParameterSpec keySpec = new KeyGenParameterSpec.Builder(
-           37┆         this.modernKeyName,
-           38┆         KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-           39┆         .setBlockModes("GCM")
-           40┆         .setEncryptionPaddings("NoPadding")
-           41┆         .setUserAuthenticationRequired(true)
-           42┆         .setUserAuthenticationParameters(86400, KeyProperties.AUTH_BIOMETRIC_STRONG)
+           49┆ KeyGenParameterSpec keySpec = new KeyGenParameterSpec.Builder(this.modernKeyName, 3).setBlo
+               ckModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(true).setUs
+               erAuthenticationParameters(86400, 2).build();
 
 
 
