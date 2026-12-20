@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of Extended Validity Duration in setUserAuthenticationParameters with semgrep
+title: Uses of Extended Authentication Validity Duration
 id: MASTG-DEMO-0093
 code: [kotlin]
 test: MASTG-TEST-0330
@@ -8,11 +8,11 @@ test: MASTG-TEST-0330
 
 ## Sample
 
-This sample demonstrates the insecure use of [`setUserAuthenticationParameters`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationParameters(int,%20int)) with an extended validity duration when generating cryptographic keys for biometric authentication.
+This sample creates two Android Keystore keys that require user authentication but remain available for 24 hours after authentication. One key uses the deprecated `setUserAuthenticationValidityDurationSeconds` API; the other uses [`setUserAuthenticationParameters`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserAuthenticationParameters(int,%20int)) with `AUTH_BIOMETRIC_STRONG`. Each API configures a separate key, and the sample explicitly enables user authentication for both.
 
-When a key is configured with `setUserAuthenticationParameters(86400, type)` (86400 seconds = 24 hours), it remains unlocked for 24 hours after successful authentication. During this window misuse of the app can be a potential risk, for example in case physical access to the device is possible executing sensitive operations without re-authenticating through biometric verification.
+With a 24-hour validity period, a successful authentication can authorize later cryptographic operations without another authentication during that period. If an attacker gains access to the unlocked app or device, they may be able to perform sensitive operations using the key without prompting the user again.
 
-{{ ../MASTG-DEMO-0090/MastgTest.kt # ../MASTG-DEMO-0090/MastgTest_reversed.java }}
+{{ MastgTest.kt # MastgTest_reversed.java }}
 
 ## Steps
 
@@ -24,15 +24,15 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 ## Observation
 
-The output shows the usage of `setUserAuthenticationParameters` and `setUserAuthenticationValidityDurationSeconds` including the duration values.
+The output reports both non-zero validity-duration configurations. One finding is for the deprecated API and the other is for the modern API; both configure different keys with user authentication enabled.
 
 {{ output.txt }}
 
 ## Evaluation
 
-The test fails because the output shows:
+The test case fails because both keys require user authentication but allow cryptographic operations for 86400 seconds (24 hours) after that authentication.
 
-- Line 279: `setUserAuthenticationValidityDurationSeconds(86400)` is called, configuring the key to remain unlocked for 86400 seconds (24 hours) after authentication.
-- Line 281: `setUserAuthenticationParameters(86400, ...)` is also called with the same 24-hour duration.
+- The finding for `setUserAuthenticationValidityDurationSeconds(86400)` identifies the legacy key's excessive validity period.
+- The finding for `setUserAuthenticationParameters(86400, AUTH_BIOMETRIC_STRONG)` identifies the modern key's excessive validity period. This key is explicitly restricted to strong biometric authentication when initially authorized.
 
-For sensitive operations, keys should use `setUserAuthenticationParameters(0, type)` to require authentication for every cryptographic operation, ensuring that each use of the key requires biometric verification and user presence.
+An excessive validity period weakens the protection provided by requiring user authentication: someone with access to the device during the validity window may perform sensitive cryptographic operations without another biometric prompt. For sensitive operations, use `setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)` to require authentication for every cryptographic operation, or choose a suitably short timeout based on the threat model.
