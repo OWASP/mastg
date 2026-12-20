@@ -18,23 +18,21 @@
     MastgTest_reversed.java
      ❱ rules.mastg-android-unused-permission-reset-self-revocation
           ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app revokes runtime permissions here. Check which permissions are passed.
-                                                                                                         
+          [MASVS-PRIVACY-1] The app revokes runtime permissions
+                                                               
            75┆ this.context.revokeSelfPermissionsOnKill(this.locationPermissions);
    
      ❱ rules.mastg-android-unused-permission-reset-status-check
           ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it. Hits inside AndroidX
-          classes come from the library.                                                                    
-                                                                                                            
+          [MASVS-PRIVACY-1] The app checks whether permission auto-reset applies to it
+                                                                                      
            82┆ Integer status = PackageManagerCompat.getUnusedAppRestrictionsStatus(this.context).get(5L,
                TimeUnit.SECONDS);                                                                        
    
     ❯❱ rules.mastg-android-unused-permission-reset-exemption-request
           ❰❰ Blocking ❱❱
-          [MASVS-PRIVACY-1] The app opens the settings screen to turn off permission auto-reset. Hits inside
-          AndroidX classes come from the library.                                                           
-                                                                                                            
+          [MASVS-PRIVACY-1] The app opens the settings screen to turn off permission auto-reset
+                                                                                               
            85┆ final Intent intent = IntentCompat.createManageUnusedAppRestrictionsIntent(this.context,
                ((Activity) this.context).getPackageName());                                            
 
