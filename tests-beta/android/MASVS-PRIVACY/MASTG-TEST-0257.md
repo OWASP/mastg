@@ -45,4 +45,4 @@ Inspect each reported code location using @MASTG-TECH-0023:
 
 **Expected False Negatives:**
 
-If the app is obfuscated, matches may only point to AndroidX code, and you need to find the app code that calls it. On Android 12 (API level 31) and higher, the intent that opens the auto-reset setting uses the generic `ACTION_APPLICATION_DETAILS_SETTINGS` action, so an app that builds it without AndroidX isn't detected.
+This test may produce false negatives if the app is obfuscated, because R8 may rename the AndroidX methods so that matches only point to library code. It may also miss apps that open the app info screen directly with `ACTION_APPLICATION_DETAILS_SETTINGS`, as the Android documentation suggests when not using AndroidX, because that action is also used for other purposes.
