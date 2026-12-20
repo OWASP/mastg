@@ -31,6 +31,6 @@ Only pass runtime permissions that the app declares in its manifest. Otherwise, 
 
 Only ask users to turn off permission auto-reset and app hibernation with [`IntentCompat.createManageUnusedAppRestrictionsIntent`](https://developer.android.com/reference/androidx/core/content/IntentCompat#createManageUnusedAppRestrictionsIntent(android.content.Context,java.lang.String)) if a core feature of your app works in the background without user interaction. The [Android documentation](https://developer.android.com/topic/performance/app-hibernation#user-exemption) lists examples such as periodically reporting the location of family members, syncing data, or communicating with smart or companion devices.
 
-## Caveats
+## Caveats and Considerations
 
 The revocation isn't immediate: it happens once the system kills the app's processes, which doesn't happen while the app is in the foreground. Users can also grant the permissions again at any time, so keep checking permissions before using them.
