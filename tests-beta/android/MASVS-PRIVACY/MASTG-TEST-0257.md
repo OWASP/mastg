@@ -22,7 +22,7 @@ This test checks whether the app revokes permissions it needs only once, and whe
 1. Use @MASTG-TECH-0013 to reverse engineer the app.
 2. Use @MASTG-TECH-0117 to obtain the AndroidManifest.xml.
 3. Use @MASTG-TECH-0126 to obtain the list of declared permissions.
-4. Use @MASTG-TECH-0014 to look for the relevant APIs.
+4. Use @MASTG-TECH-0014 to look for calls to the APIs listed above.
 
 ## Observation
 
@@ -32,7 +32,7 @@ The output should contain the list of declared dangerous permissions and the loc
 
 The test case fails if:
 
-- the app uses a runtime permission only for a one-time feature and doesn't revoke it, together with the other permissions in its group, once the feature is done, or
+- the app uses a runtime permission only for a one-time feature and doesn't revoke it (and the other permissions in its group) after the feature is done, or
 - the app asks the user to turn off permission auto-reset but has no core feature that runs in the background.
 
 **Further Validation Required:**
@@ -45,4 +45,4 @@ Inspect each reported code location using @MASTG-TECH-0023 to determine whether 
 
 **Expected False Negatives:**
 
-This test may produce false negatives if the app is obfuscated, because R8 may rename the AndroidX methods so that matches only point to library code. It may also miss apps that open the app info screen directly with `ACTION_APPLICATION_DETAILS_SETTINGS`, as the Android documentation suggests when not using AndroidX, because that action is also used for other purposes.
+This test may produce false negatives if the app is obfuscated, because R8 may rename the AndroidX methods. Then the app's own calls don't match, and any matches point to library code instead. It may also miss apps that open the app info screen directly with `ACTION_APPLICATION_DETAILS_SETTINGS`, as the Android documentation suggests when not using AndroidX, because that action is also used for other purposes.
