@@ -18,7 +18,6 @@ Balance this protection against the risk of losing connectivity. If the server c
 
 Adopt pinning only if you can coordinate key and certificate-chain changes for the endpoint and maintain pins throughout the app's supported lifetime.
 
-
 ## What to Pin Against
 
 You can pin the public key of a root CA, an intermediate CA, or a leaf certificate. Pin the public key (its SPKI hash) rather than the whole certificate, so that renewing a certificate with the same key does not invalidate the pin. Choose based on your app's threat model and the following security and operational tradeoffs:
@@ -45,8 +44,8 @@ Plan pin management before release so you can rotate keys and recover from compr
 - Use the platform's recommended declarative pinning techniques as described in @MASTG-KNOW-0015 for Android and @MASTG-KNOW-0072 for iOS where possible. Pinning does not replace chain and hostname validation; if you replace the platform's default validation with custom verification code, you must perform these checks yourself.
 - Avoid pinning third-party services that may change their keys or certificate chains without advance notice, as these changes can prevent your app from connecting.
 - Ensure key rollover is possible without deploying an app update. Include backup public-key pins based on your pin target:
-  - **Leaf public keys**: Generate a backup key pair, include its public-key pin in the app, and obtain a valid CA-issued certificate for that key in advance.
-  - **Intermediate or root CA public keys**: Pin an alternative CA's public key and prepare a valid certificate chain that contains it. Note that this expands trust to both CAs from the start.
+    - **Leaf public keys**: Generate a backup key pair, include its public-key pin in the app, and obtain a valid CA-issued certificate for that key in advance.
+    - **Intermediate or root CA public keys**: Pin an alternative CA's public key and prepare a valid certificate chain that contains it. Note that this expands trust to both CAs from the start.
 - Choose backup pins according to the same threat model as active pins. Including a backup intermediate CA public key alongside a leaf public-key pin allows replacement server keys under that CA. However, the app trusts that CA from the start. If the CA is compromised, an attacker could issue a fraudulent certificate for your server that the app would accept. Use this option only if the broader trust is acceptable for your app.
 - Verify that your app rejects revoked server and intermediate CA certificates. Consider blocking connections when revocation information is unavailable.
 - Before releasing the app with backup pins, test planned rotation and emergency recovery, including rejection of connections that don't match the configured pins.
