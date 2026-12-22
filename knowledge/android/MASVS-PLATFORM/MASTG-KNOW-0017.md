@@ -219,6 +219,15 @@ Android 10 (API level 29) introduces several [user privacy enhancements](https:/
 - **Restricted access to screen contents**: `READ_FRAME_BUFFER`, `CAPTURE_VIDEO_OUTPUT`, and `CAPTURE_SECURE_VIDEO_OUTPUT` permissions are now signature-access only, which prevents silent access to the device's screen contents.
 - **User-facing permission check on legacy apps**: when running an app targeting Android 5.1 (API level 22) or lower for the first time, users will be prompted with a permissions screen where they can revoke access to specific _legacy permissions_ (which previously would be automatically granted at installation time).
 
+**Android 11 (API level 30) Changes:**
+
+- **One-time permissions**: for location, microphone, and camera, users can choose [**Only this time**](https://developer.android.com/training/permissions/requesting#one-time "One-time permissions"). The system revokes the grant shortly after the user leaves the app.
+- **Permission auto-reset**: if an app isn't used for a few months, the system [resets its runtime permissions](https://developer.android.com/topic/performance/app-hibernation "App hibernation"). Apps can open the setting where the user turns this off with [`IntentCompat.createManageUnusedAppRestrictionsIntent`](https://developer.android.com/reference/androidx/core/content/IntentCompat#createManageUnusedAppRestrictionsIntent(android.content.Context,java.lang.String) "createManageUnusedAppRestrictionsIntent"). On Android 12 (API level 31) and higher, this intent uses the `ACTION_APPLICATION_DETAILS_SETTINGS` action, and on earlier versions it uses [`Intent.ACTION_AUTO_REVOKE_PERMISSIONS`](https://developer.android.com/reference/android/content/Intent#ACTION_AUTO_REVOKE_PERMISSIONS "ACTION_AUTO_REVOKE_PERMISSIONS").
+
+**Android 13 (API level 33) Changes:**
+
+- **Self-revocation of runtime permissions**: apps can [revoke runtime permissions](https://developer.android.com/training/permissions/requesting#remove-app-access "Remove app access") they no longer need with [`Context.revokeSelfPermissionOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionOnKill(java.lang.String) "revokeSelfPermissionOnKill") or [`Context.revokeSelfPermissionsOnKill`](https://developer.android.com/reference/android/content/Context#revokeSelfPermissionsOnKill(java.util.Collection%3Cjava.lang.String%3E) "revokeSelfPermissionsOnKill"). The revocation happens later, once the app isn't in the foreground and the system kills its processes. The settings show a permission group as granted as long as any permission in it is granted. In AOSP, if the call includes a permission that isn't a runtime permission declared in the manifest, the [call fails](https://android.googlesource.com/platform/packages/modules/Permission/+/refs/tags/android-16.0.0_r1/PermissionController/src/com/android/permissioncontroller/permission/service/PermissionControllerServiceImpl.java#823 "PermissionControllerServiceImpl.java") and nothing is revoked.
+
 ## Permission Enforcement
 
 **Activity Permission Enforcement:**

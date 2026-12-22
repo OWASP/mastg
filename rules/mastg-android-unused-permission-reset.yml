@@ -1,0 +1,28 @@
+rules:
+  - id: mastg-android-unused-permission-reset-self-revocation
+    severity: INFO
+    languages:
+      - java
+    metadata:
+      summary: Detects calls to revokeSelfPermissionOnKill and revokeSelfPermissionsOnKill on Android 13 (API level 33) and higher, which revoke runtime permissions.
+    message: "[MASVS-PRIVACY-1] The app revokes runtime permissions"
+    pattern-either:
+      - pattern: $X.revokeSelfPermissionOnKill(...)
+      - pattern: revokeSelfPermissionOnKill(...)
+      - pattern: $X.revokeSelfPermissionsOnKill(...)
+      - pattern: revokeSelfPermissionsOnKill(...)
+      - pattern: $X::revokeSelfPermissionOnKill
+      - pattern: $X::revokeSelfPermissionsOnKill
+
+  - id: mastg-android-unused-permission-reset-exemption-request
+    severity: WARNING
+    languages:
+      - java
+    metadata:
+      summary: Detects intents that open the settings screen where the user can turn off permission auto-reset and app hibernation for the app.
+    message: "[MASVS-PRIVACY-1] The app opens the settings screen to turn off permission auto-reset"
+    pattern-either:
+      - pattern: $T.createManageUnusedAppRestrictionsIntent(...)
+      - pattern: Intent.ACTION_AUTO_REVOKE_PERMISSIONS
+      - pattern: '"android.intent.action.AUTO_REVOKE_PERMISSIONS"'
+      - pattern: $C.ACTION_PERMISSION_REVOCATION_SETTINGS
