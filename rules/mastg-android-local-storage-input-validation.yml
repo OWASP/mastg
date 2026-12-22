@@ -9,7 +9,6 @@ rules:
     pattern-either:
       - patterns:
           - pattern-inside: |
-              ...
               private final String loadPlain(...) {
                 ...
               }
@@ -22,7 +21,6 @@ rules:
               - pattern: prefs().getBoolean(...)
       - patterns:
           - pattern-inside: |
-              ...
               private final String loadProtected(...) {
                 ...
               }
@@ -44,5 +42,5 @@ rules:
     pattern-either:
       - pattern: Mac.getInstance(...)
       - pattern: new SecretKeySpec(...)
-      - pattern: $MAC.init(...)
-      - pattern: $MAC.doFinal(...)
+      - pattern: $_.init(...)
+      - pattern: $_.doFinal(...)

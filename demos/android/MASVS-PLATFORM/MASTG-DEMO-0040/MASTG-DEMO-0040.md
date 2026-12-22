@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Debuggable Flag Enabled in the AndroidManifest with semgrep
+title: Debuggable Flag Enabled in the AndroidManifest with Opengrep
 id: MASTG-DEMO-0040
 code: [kotlin]
 test: MASTG-TEST-0226
@@ -14,7 +14,7 @@ The code snippet below shows a sample manifest file with the debuggable flag ena
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the manifest file.
+Let's run our @MASTG-TOOL-0x01 rule against the manifest file.
 
 {{ ../../../../rules/mastg-android-debuggable-flag.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the manifest file.
 
 The rule has identified the `android:debuggable` attribute in the AndroidManifest.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-webview-safebrowsing-disabled-code",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "26",
+    "message": "[MASVS-CODE-4] SafeBrowsing is disabled for WebViews in code via setSafeBrowsingEnabled(false). This takes precedence over the AndroidManifest and removes an important security protection against known malicious URLs.",
+    "code": [
+      "webView.getSettings().setSafeBrowsingEnabled(false);"
+    ]
+  }
+]

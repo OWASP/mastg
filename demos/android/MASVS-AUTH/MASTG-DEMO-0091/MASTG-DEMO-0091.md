@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of setInvalidatedByBiometricEnrollment with semgrep
+title: Uses of setInvalidatedByBiometricEnrollment with Opengrep
 id: MASTG-DEMO-0091
 code: [kotlin]
 test: MASTG-TEST-0328
@@ -14,7 +14,7 @@ This sample demonstrates the insecure use of [`setInvalidatedByBiometricEnrollme
 
 ## Steps
 
-Run @MASTG-TOOL-0110 rules against the sample code.
+Run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-biometric-invalidated-enrollment.yml }}
 
@@ -24,12 +24,12 @@ Run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows the usage of `setInvalidatedByBiometricEnrollment()`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
 The test fails because the output shows:
 
-- Line 52: `setInvalidatedByBiometricEnrollment(false)` is called when creating a key for biometric authentication.
+- Line 61: `setInvalidatedByBiometricEnrollment(false)` is called when creating a key for biometric authentication.
 
 For sensitive operations, keys should use `setInvalidatedByBiometricEnrollment(true)` (or rely on the default behavior) to ensure that keys are permanently invalidated when biometric enrollment changes, preventing newly enrolled biometrics from accessing existing encrypted data.

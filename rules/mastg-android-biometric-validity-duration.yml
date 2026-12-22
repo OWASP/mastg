@@ -11,14 +11,14 @@ rules:
     pattern-either:
       # Pattern 1: setUserAuthenticationParameters with non-zero duration
       - patterns:
-          - pattern: $BUILDER.setUserAuthenticationParameters($DURATION, ...)
+          - pattern: $_.setUserAuthenticationParameters($DURATION, ...)
           - metavariable-comparison:
               metavariable: $DURATION
               comparison: $DURATION > 0
 
       # Pattern 2: Deprecated setUserAuthenticationValidityDurationSeconds with non-zero duration
       - patterns:
-          - pattern: $BUILDER.setUserAuthenticationValidityDurationSeconds($DURATION)
+          - pattern: $_.setUserAuthenticationValidityDurationSeconds($DURATION)
           - metavariable-comparison:
               metavariable: $DURATION
               comparison: $DURATION > 0

@@ -15,7 +15,7 @@ The sample shows an app that uses `setHideOverlayWindows(true)` at the activity 
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the decompiled code and the reversed manifest to detect the overlay protection mechanisms.
+Let's run our @MASTG-TOOL-0x01 rule against the decompiled code and the reversed manifest to detect the overlay protection mechanisms.
 
 {{ ../../../../rules/mastg-android-overlay-protection.yml }}
 
@@ -25,7 +25,7 @@ Let's run our @MASTG-TOOL-0110 rule against the decompiled code and the reversed
 
 The rule detected the `setHideOverlayWindows` call in the decompiled code and the `HIDE_OVERLAY_WINDOWS` permission in the manifest:
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

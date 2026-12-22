@@ -26,11 +26,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="org.owasp.mastestapp.MastgTest$VaultActivity"
+            android:name=".MastgTest$VaultActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.Light" />
         <service
-            android:name="org.owasp.mastestapp.MastgTest$AuthService"
+            android:name=".MastgTest$AuthService"
             android:exported="true" />
     </application>
 

@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-biometric-invalidated-enrollment",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "61",
+    "message": "[MASVS-AUTH-2] Key configured with setInvalidatedByBiometricEnrollment(false). For sensitive operations, keys should be invalidated when biometric enrollment changes to prevent unauthorized access by newly enrolled biometrics.",
+    "code": [
+      "keyGenerator.init(new KeyGenParameterSpec.Builder(this.KEY_NAME, 3).setBlockModes(\"GCM\").setEncryptionPaddings(\"NoPadding\").setUserAuthenticationRequired(false).setInvalidatedByBiometricEnrollment(false).setUserAuthenticationParameters(86400, 0).setUserAuthenticationValidityDurationSeconds(86400).build());"
+    ]
+  }
+]

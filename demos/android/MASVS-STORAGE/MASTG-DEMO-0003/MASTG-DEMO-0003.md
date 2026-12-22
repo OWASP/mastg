@@ -16,7 +16,7 @@ This requires special app access called ["All files access"](https://developer.a
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed java code.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed java code.
 
 {{ ../../../../rules/mastg-android-data-unencrypted-shared-storage-no-user-interaction-apis.yml }}
 
@@ -30,7 +30,7 @@ And another one against the sample manifest file.
 
 The rule has identified one location in the code file where an API, `getExternalStorageDirectory`, is used to write to external storage as well as the location in the manifest file where the `MANAGE_EXTERNAL_STORAGE` permission is declared.
 
-{{ output.txt # output2.txt }}
+{{ output.json # output2.json }}
 
 ## Evaluation
 

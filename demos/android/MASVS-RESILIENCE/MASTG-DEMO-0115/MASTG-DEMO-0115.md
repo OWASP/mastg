@@ -15,7 +15,7 @@ This sample detects an attached JDWP debugger at runtime by calling `Debug.isDeb
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 with the following rule:
+Let's run @MASTG-TOOL-0x01 with the following rule:
 
 {{ ../../../../rules/mastg-android-debugger-checks.yml }}
 
@@ -25,7 +25,7 @@ Let's run @MASTG-TOOL-0110 with the following rule:
 
 The output lists code locations where runtime debugger checks are performed.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

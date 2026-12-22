@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Backup and Restore App Data with semgrep
+title: Backup and Restore App Data with Opengrep
 id: MASTG-DEMO-0034
 code: [kotlin]
 test: MASTG-TEST-0262
@@ -15,7 +15,7 @@ This demo uses the sample from @MASTG-DEMO-0020.
 ## Steps
 
 1. Read the AndroidManifest.xml and backup_rules.xml files.
-2. Run the semgrep script.
+2. Run the Opengrep script.
 
 {{ run.sh # ../../../../rules/mastg-android-backup-manifest.yml }}
 
@@ -23,7 +23,7 @@ This demo uses the sample from @MASTG-DEMO-0020.
 
 The output contains all backup-related attributes from the AndroidManifest.xml file.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

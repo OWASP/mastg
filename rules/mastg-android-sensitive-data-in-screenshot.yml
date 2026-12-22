@@ -7,12 +7,12 @@ rules:
     message: "[MASVS-PLATFORM] Make sure you use this flag for all screens with sensitive data"
     pattern-either:
       - patterns:
-          - pattern: $W.addFlags($F)
+          - pattern: $_.addFlags($F)
           - metavariable-regex:
               metavariable: $F
               regex: ^(FLAG_SECURE|8192|0x2000)$
       - patterns:
-          - pattern: $W.setFlags($FLAGS, $FLAGS)
+          - pattern: $_.setFlags($FLAGS, $FLAGS)
           - metavariable-regex:
               metavariable: $FLAGS
               regex: ^(FLAG_SECURE|8192|0x2000)$

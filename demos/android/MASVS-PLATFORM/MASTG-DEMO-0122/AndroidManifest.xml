@@ -34,7 +34,7 @@
         </provider>
 
         <activity
-            android:name="org.owasp.mastestapp.MastgTest$ShareReportActivity"
+            android:name=".MastgTest$ShareReportActivity"
             android:exported="true" />
 
     </application>

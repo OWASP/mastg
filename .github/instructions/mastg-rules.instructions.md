@@ -5,9 +5,9 @@ applyTo: 'rules/*.(yml|yaml)'
 
 SAST rules live in the `rules/` folder. They are referenced and reused by demos and should be stable and consistently named.
 
-## Semgrep rules
+## Opengrep rules
 
-We use [Semgrep](https://semgrep.dev/) for static analysis rules. Semgrep is a powerful, open-source static analysis tool that supports multiple programming languages, including those used in mobile app development. See the official documentation for installation and getting started:
+We write static analysis rules in the Semgrep rule format and run them with [Opengrep](https://github.com/opengrep/opengrep) (@MASTG-TOOL-0x01), the open-source fork of Semgrep Community Edition. Rules remain compatible with @MASTG-TOOL-0110. The Semgrep documentation is the reference for the rule syntax:
 
 - [https://semgrep.dev/docs/getting-started/quickstart/](https://semgrep.dev/docs/getting-started/quickstart/)
 - [https://semgrep.dev/learn](https://semgrep.dev/learn)
@@ -44,9 +44,15 @@ Multiple rules per file
 
 General guidance
 
-- Do not include authors in the semgrep rules. If it was copied from another source, **include the link to the source**. Since many people will contribute, authorship is tracked via git history.
+- Do not include authors in the rules. If it was copied from another source, **include the link to the source**. Since many people will contribute, authorship is tracked via git history.
 - Keep messages concise and actionable; they should be understandable without reading the pattern body.
-- Test rules in the Semgrep Playground and against reversed code from the demos.
+- Test rules in the Semgrep Playground and with Opengrep against reversed code from the demos.
+
+Metavariables
+
+- Demo outputs report the value each metavariable captures, so give the values a finding is about a descriptive name (for example, `$DURATION`, `$ALGO`, `$PROVIDER`, `$SCHEME`). Reviewers then see the value right next to the finding.
+- Use `$_` for parts of a pattern that don't matter for the finding, such as builders, contexts, or receivers. `$_` matches like any metavariable but isn't reported. Only use it where the value isn't needed elsewhere in the same pattern: unlike a named metavariable, two `$_` don't have to match the same code.
+- Don't start a `pattern-inside` block with a line that contains only `...`; Opengrep can't parse it. Start the block with the code you're matching inside of instead.
 
 Example (single rule):
 

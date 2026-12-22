@@ -62,7 +62,7 @@ class MastgTestWebView(private val context: Context) {
               <body>
                 <h1>MASTG-DEMO-0030</h1>
                 <p>This HTML page is vulnerable to XSS. An attacker was able to inject JavaScript to exfiltrate data from the app internal storage using content:// URIs.</p>
-                <p>The file is located in /data/data/org.owasp.mastestapp/files/</p>
+                <p>The file is located in /data/data/org.owasp.mastestapp.mastgdemo0030/files/</p>
                 <p>NOTE: For demo purposes we display the exfiltrated data on screen. However, the user wouldn't even notice as the data is exfiltrated silently.</p>
                 <script type="text/javascript">
                   function exfiltrate(data) {

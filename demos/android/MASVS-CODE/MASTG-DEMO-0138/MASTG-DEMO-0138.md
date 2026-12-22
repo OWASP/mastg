@@ -17,7 +17,7 @@ Because the intent is implicit, any application that registers an activity with 
 
 ## Steps
 
-Let's use @MASTG-TECH-0014 with an @MASTG-TOOL-0110 rule to scan the reverse-engineered code for implicit intents that carry sensitive extras.
+Let's use @MASTG-TECH-0014 with an @MASTG-TOOL-0x01 rule to scan the reverse-engineered code for implicit intents that carry sensitive extras.
 
 {{ ../../../../rules/mastg-android-implicit-intent-leaking-extras.yml }}
 
@@ -32,7 +32,7 @@ The output shows one `Intent` dispatch with extras:
 - Extra keys and values: `user_id` with value `12345` and `session_token` with value `abcde-fghij-12345`.
 - Dispatch API: `this.context.startActivity(implicitIntent)`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

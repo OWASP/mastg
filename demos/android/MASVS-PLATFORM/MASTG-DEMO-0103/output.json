@@ -1,0 +1,43 @@
+[
+  {
+    "rule": "mastg-android-overlay-protection-setfiltertoucheswhenobscured",
+    "path": "MastgTest_reversed.java",
+    "lines": "54",
+    "message": "[MASVS-PLATFORM-3] setFilterTouchesWhenObscured is used to protect against overlay attacks",
+    "code": [
+      "button2.setFilterTouchesWhenObscured(true);"
+    ],
+    "vars": {
+      "$VIEW": "button2"
+    }
+  },
+  {
+    "rule": "mastg-android-overlay-protection-onfiltertoucheventforsecurity",
+    "path": "MastgTest_reversed.java",
+    "lines": "64-72",
+    "message": "[MASVS-PLATFORM-3] onFilterTouchEventForSecurity is overridden for custom overlay protection",
+    "code": [
+      "@Override // android.view.View",
+      "public boolean onFilterTouchEventForSecurity(MotionEvent event) {",
+      "    Intrinsics.checkNotNullParameter(event, \"event\");",
+      "    if ((event.getFlags() & 1) != 0) {",
+      "        Toast.makeText(getContext(), \"Blocked obscured touch\", 0).show();",
+      "        return false;",
+      "    }",
+      "    return super.onFilterTouchEventForSecurity(event);",
+      "}"
+    ]
+  },
+  {
+    "rule": "mastg-android-overlay-protection-flag-window-is-obscured",
+    "path": "MastgTest_reversed.java",
+    "lines": "67",
+    "message": "[MASVS-PLATFORM-3] FLAG_WINDOW_IS_OBSCURED is checked to detect overlay attacks",
+    "code": [
+      "if ((event.getFlags() & 1) != 0) {"
+    ],
+    "vars": {
+      "$EVENT": "event"
+    }
+  }
+]

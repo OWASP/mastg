@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "mastg-android-backup-manifest-allow-backup",
+    "path": "../MASTG-DEMO-0020/AndroidManifest.xml",
+    "lines": "6",
+    "message": "[MASVS-STORAGE-2] allowBackup detected as true.",
+    "code": [
+      "android:allowBackup=\"true\""
+    ],
+    "vars": {
+      "$ARG": "true"
+    }
+  },
+  {
+    "rule": "mastg-android-backup-manifest-backup-rules",
+    "path": "../MASTG-DEMO-0020/AndroidManifest.xml",
+    "lines": "7",
+    "message": "[MASVS-STORAGE-2] Backup rules detected.",
+    "code": [
+      "android:dataExtractionRules=\"@xml/data_extraction_rules\""
+    ]
+  },
+  {
+    "rule": "mastg-android-backup-manifest-backup-rules",
+    "path": "../MASTG-DEMO-0020/AndroidManifest.xml",
+    "lines": "8",
+    "message": "[MASVS-STORAGE-2] Backup rules detected.",
+    "code": [
+      "android:fullBackupContent=\"@xml/backup_rules\""
+    ]
+  }
+]

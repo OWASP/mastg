@@ -28,7 +28,7 @@ However, the code implements a custom `HostnameVerifier` that performs hostname 
 
 The output contains a list of locations where `SSLSocket` and `HostnameVerifier` are used.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -1,0 +1,13 @@
+[
+  {
+    "rule": "mastg-android-fileprovider-broad-path-scope",
+    "path": "filepaths_reversed.xml",
+    "lines": "3-5",
+    "message": "[MASVS-PLATFORM] FileProvider path element is declared with path=\".\", which maps the entire corresponding base directory into the provider's addressable namespace. Any file under that directory becomes reachable through FileProvider.getUriForFile(), including secrets or files added later. Narrow the path to a specific subdirectory containing only files intended for sharing (e.g. path=\"reports/\").\n",
+    "code": [
+      "<files-path",
+      "    name=\"app_files\"",
+      "    path=\".\"/>"
+    ]
+  }
+]

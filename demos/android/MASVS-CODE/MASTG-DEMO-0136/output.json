@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "mastg-android-implicit-intent-internal-communication",
+    "path": "MastgTest_reversed.java",
+    "lines": "22-32",
+    "message": "[MASVS-CODE-4] The app uses an implicit intent for internal component communication. Use explicit intents by specifying the package or component.",
+    "code": [
+      "Intent implicitIntent = new Intent();",
+      "implicitIntent.setAction(\"org.owasp.mastestapp.INTERNAL_ACTION\");",
+      "implicitIntent.putExtra(\"user_id\", \"12345\");",
+      "implicitIntent.putExtra(\"session_token\", \"abcde-fghij-12345\");",
+      "implicitIntent.addFlags(268435456);",
+      "try {",
+      "    this.context.startActivity(implicitIntent);",
+      "    r.add(Status.FAIL, \"Launched internal activity via implicit intent\");",
+      "} catch (Exception e) {",
+      "    r.add(Status.ERROR, e.toString());",
+      "}"
+    ],
+    "vars": {
+      "$INTENT": "implicitIntent",
+      "$ACTION": "\"org.owasp.mastestapp.INTERNAL_ACTION\"",
+      "$CONTEXT": "this.context"
+    }
+  }
+]

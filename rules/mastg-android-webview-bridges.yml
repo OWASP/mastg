@@ -8,7 +8,7 @@ rules:
     patterns:
       - pattern: $WEBVIEW.addJavascriptInterface($BRIDGE, $_)
       - pattern-inside: |
-          $RET $METHOD(...) {
+          $_ $_(...) {
             ...
             $WEBVIEW.getSettings().setJavaScriptEnabled(true);
             ...

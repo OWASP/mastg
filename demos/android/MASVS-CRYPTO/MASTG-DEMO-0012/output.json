@@ -1,0 +1,30 @@
+[
+  {
+    "rule": "mastg-android-key-generation-with-insufficient-key-length",
+    "path": "MastgTest_reversed.java",
+    "lines": "28-29",
+    "message": "[MASVS-CRYPTO] Make sure that the key size is according to security best practices",
+    "code": [
+      "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");",
+      "generator.initialize(1024, new SecureRandom());"
+    ],
+    "vars": {
+      "$K": "generator",
+      "$G": "KeyPairGenerator"
+    }
+  },
+  {
+    "rule": "mastg-android-key-generation-with-insufficient-key-length",
+    "path": "MastgTest_reversed.java",
+    "lines": "32-33",
+    "message": "[MASVS-CRYPTO] Make sure that the key size is according to security best practices",
+    "code": [
+      "KeyGenerator keyGen1 = KeyGenerator.getInstance(\"AES\");",
+      "keyGen1.init(128);"
+    ],
+    "vars": {
+      "$K": "keyGen1",
+      "$G": "KeyGenerator"
+    }
+  }
+]

@@ -10,3 +10,5 @@ rules:
           - pattern: Debug.isDebuggerConnected(...)
           - pattern: Debug.isDebuggerConnected()
           - pattern: ApplicationInfo.FLAG_DEBUGGABLE
+          # FLAG_DEBUGGABLE (2) as decompiled with literal constants
+          - pattern: ($INFO.flags & 2)

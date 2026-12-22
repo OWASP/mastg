@@ -1,6 +1,6 @@
 ---
 platform: android
-title: References to Asymmetric Key Pairs Used For Multiple Purposes with Semgrep
+title: References to Asymmetric Key Pairs Used For Multiple Purposes with Opengrep
 id: MASTG-DEMO-0071
 code: [java]
 test: MASTG-TEST-0307
@@ -14,7 +14,7 @@ This sample generates an RSA key pair using `KeyGenParameterSpec` with multiple 
 
 ## Steps
 
-Run the @MASTG-TOOL-0110 rule, as defined below, against the sample code.
+Run the @MASTG-TOOL-0x01 rule, as defined below, against the sample code.
 
 {{ ../../../../rules/mastg-android-asymmetric-key-pair-used-for-multiple-purposes.yml }}
 
@@ -24,7 +24,7 @@ Run the @MASTG-TOOL-0110 rule, as defined below, against the sample code.
 
 The rule flags the constructor call to `KeyGenParameterSpec.Builder` in the decompiled Java code. This includes the key alias and a number representing the combined purposes used during key generation.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

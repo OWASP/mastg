@@ -12,7 +12,7 @@ test: MASTG-TEST-0205
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-non-random-use.yml }}
 
@@ -22,7 +22,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule has identified some instances in the code file where an non-random source is used. The specified line numbers can be located in the original code for further investigation and remediation.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

@@ -8,6 +8,6 @@
 
 frida \
     -U \
-    -f org.owasp.mastestapp \
+    -f org.owasp.mastestapp.mastgdemo0002 \
     -l script.js \
     -o output.txt

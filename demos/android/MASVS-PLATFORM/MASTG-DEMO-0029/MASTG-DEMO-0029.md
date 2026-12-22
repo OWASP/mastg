@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of WebViews Allowing Content Access with semgrep
+title: Uses of WebViews Allowing Content Access with Opengrep
 id: MASTG-DEMO-0029
 code: [kotlin]
 test: MASTG-TEST-0250
@@ -10,7 +10,7 @@ test: MASTG-TEST-0250
 
 This sample demonstrates how a WebView in an Android app, when configured to allow content access, can be exploited by an attacker to interact with exposed `content://` URIs. While `content://` URIs are simply interfaces to content providers, a misconfigured or overly permissive content provider may grant access to sensitive resources—such as internal app files. In this example, internal file access is used as a representative impact to illustrate the full attack chain, though actual impacts depend on the specific behavior of the content provider.
 
-In this demo we focus on the static analysis of the code using semgrep and don't run the app nor the attacker server.
+In this demo we focus on the static analysis of the code using Opengrep and don't run the app nor the attacker server.
 
 See @MASTG-DEMO-0030 for all the details about the sample and the attack.
 
@@ -18,7 +18,7 @@ See @MASTG-DEMO-0030 for all the details about the sample and the attack.
 
 ## Steps
 
-Run @MASTG-TOOL-0110 rules against the sample code.
+Run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-webview-allow-local-access.yml }}
 
@@ -26,9 +26,9 @@ Run @MASTG-TOOL-0110 rules against the sample code.
 
 ## Observation
 
-The output shows **4 results** related to WebView configuration calls. However, it is important to note that the method `setAllowContentAccess` is not explicitly called in the code.
+The output shows **3 results** related to WebView configuration calls. However, it is important to note that the method `setAllowContentAccess` is not explicitly called in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

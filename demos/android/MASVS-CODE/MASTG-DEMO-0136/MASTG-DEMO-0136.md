@@ -20,7 +20,7 @@ The intent in this sample is implicit because it relies on `setAction` without e
 
 ## Steps
 
-Let's use @MASTG-TECH-0014 with an @MASTG-TOOL-0110 rule to scan the reverse-engineered code for implicit intents used for internal communication.
+Let's use @MASTG-TECH-0014 with an @MASTG-TOOL-0x01 rule to scan the reverse-engineered code for implicit intents used for internal communication.
 
 {{ ../../../../rules/mastg-android-implicit-intent-internal-communication.yml }}
 
@@ -35,7 +35,7 @@ The output shows one `Intent` dispatch:
 - Extras added before dispatch: `user_id` and `session_token`.
 - Dispatch API: `this.context.startActivity(implicitIntent)`.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

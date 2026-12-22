@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "mastg-android-non-random-use",
+    "path": "MastgTest_reversed.java",
+    "lines": "22",
+    "message": "[MASVS-CRYPTO-1] The application makes use of non-random sources.",
+    "code": [
+      "int random1 = (int) new Date().getTime();"
+    ]
+  },
+  {
+    "rule": "mastg-android-non-random-use",
+    "path": "MastgTest_reversed.java",
+    "lines": "24",
+    "message": "[MASVS-CRYPTO-1] The application makes use of non-random sources.",
+    "code": [
+      "int random2 = c.get(14);"
+    ]
+  }
+]

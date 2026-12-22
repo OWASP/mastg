@@ -1,7 +1,7 @@
 Java.perform(() => {
 
     const Exception = Java.use("java.lang.Exception");
-    const APP_PACKAGE = "org.owasp.mastestapp";
+    const APP_PACKAGE = "org.owasp.mastestapp.mastgdemo0114";
 
     function stackContainsApp() {
         return Exception.$new().getStackTrace().toString().includes(APP_PACKAGE);
@@ -40,7 +40,7 @@ Java.perform(() => {
     }
 
     try {
-        const MastgTest = Java.use("org.owasp.mastestapp.MastgTest");
+        const MastgTest = Java.use("org.owasp.mastestapp.mastgdemo0114.MastgTest");
         const queryBuildValue = MastgTest.queryBuildValue.overload("java.lang.String", "java.lang.String");
         queryBuildValue.implementation = function (name, value) {
             const result = queryBuildValue.call(this, name, value);

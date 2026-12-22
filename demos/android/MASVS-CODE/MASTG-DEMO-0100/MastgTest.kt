@@ -51,7 +51,7 @@ class MastgTest(@Suppress("unused") private val context: Context) {
                 "Vulnerability: Unwanted Object Deserialization is active.\n" +
                 "The app will deserialize any 'BaseUser' subclass from the 'payload_b64' extra, " +
                 "overwriting the current user state.\n\n" +
-                "ADB command to trigger:\nadb shell am start -n org.owasp.mastestapp/.MainActivity --es payload_b64 'rO0ABXNyAChvcmcub3dhc3AubWFzdGVzdGFwcC5NYXN0Z1Rlc3QkQWRtaW5Vc2VyAAAAAAAAAMgCAAFaAAdpc0FkbWlueHIAJ29yZy5vd2FzcC5tYXN0ZXN0YXBwLk1hc3RnVGVzdCRCYXNlVXNlcgAAAAAAAABkAgABTAAIdXNlcm5hbWV0ABJMamF2YS9sYW5nL1N0cmluZzt4cHQAD0V4cGxvaXRlZCBBZG1pbgE='"
+                "ADB command to trigger:\nadb shell am start -n org.owasp.mastestapp.mastgdemo0100/.MainActivity --es payload_b64 'rO0ABXNyADZvcmcub3dhc3AubWFzdGVzdGFwcC5tYXN0Z2RlbW8wMTAwLk1hc3RnVGVzdCRBZG1pblVzZXIAAAAAAAAAyAIAAVoAB2lzQWRtaW54cgA1b3JnLm93YXNwLm1hc3Rlc3RhcHAubWFzdGdkZW1vMDEwMC5NYXN0Z1Rlc3QkQmFzZVVzZXIAAAAAAAAAZAIAAUwACHVzZXJuYW1ldAASTGphdmEvbGFuZy9TdHJpbmc7eHB0AA9FeHBsb2l0ZWQgQWRtaW4B'"
 
         Log.d("MASTG-TEST", resultString)
         return resultString

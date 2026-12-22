@@ -1,0 +1,71 @@
+[
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "36",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"AES\");"
+    ]
+  },
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "55",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"AES/ECB/NoPadding\");"
+    ],
+    "vars": {
+      "$1": "/NoPadding"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "76",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");"
+    ],
+    "vars": {
+      "$1": "/PKCS5Padding"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "95",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"AES/ECB/ISO10126Padding\");"
+    ],
+    "vars": {
+      "$1": "/ISO10126Padding"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "118",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"DES/ECB/PKCS5Padding\");"
+    ],
+    "vars": {
+      "$1": "/PKCS5Padding"
+    }
+  },
+  {
+    "rule": "mastg-android-broken-encryption-modes",
+    "path": "MastgTest_reversed.java",
+    "lines": "141",
+    "message": "[MASVS-CRYPTO-1] Broken encryption modes found in use.",
+    "code": [
+      "Cipher cipher = Cipher.getInstance(\"DESede/ECB/PKCS5Padding\");"
+    ],
+    "vars": {
+      "$1": "/PKCS5Padding"
+    }
+  }
+]

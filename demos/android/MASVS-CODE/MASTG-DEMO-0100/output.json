@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "mastg-android-object-deserialization",
+    "path": "MastgTest_reversed.java",
+    "lines": "162-163",
+    "message": "[MASVS-CODE-4] The application makes use of Object deserialization in the code using the ObjectInputStream.readObject() function call.",
+    "code": [
+      "ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(serializedPayload));",
+      "Object untrustedObject = ois.readObject();"
+    ],
+    "vars": {
+      "$VAR": "ois",
+      "$OBJ": "untrustedObject"
+    }
+  }
+]

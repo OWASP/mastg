@@ -26,7 +26,7 @@ When encryption is performed, it uses a securely generated key stored in the And
 On a rooted device, you can inspect the shared preferences file created in the app sandbox. For example, run the following command:
 
 ```sh
-adb shell su -c 'cat /data/data/org.owasp.mastestapp/shared_prefs/MasSharedPref_Sensitive_Data.xml'
+adb shell su -c 'cat /data/data/org.owasp.mastestapp.mastgdemo0059/shared_prefs/MasSharedPref_Sensitive_Data.xml'
 ```
 
 Which returns:
@@ -126,4 +126,4 @@ However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for t
 
 #### Option 4: Manual reverse engineering
 
-You can confirm this by reverse engineering the app and inspecting the code. Review the `stackTrace` of the `putString` and `putStringSet` entries, then navigate to the corresponding locations in the code. For example, open the `org.owasp.mastestapp.MastgTest.mastgTest` method and try to trace back the input parameters to determine whether they are encrypted.
+You can confirm this by reverse engineering the app and inspecting the code. Review the `stackTrace` of the `putString` and `putStringSet` entries, then navigate to the corresponding locations in the code. For example, open the `org.owasp.mastestapp.mastgdemo0059.MastgTest.mastgTest` method and try to trace back the input parameters to determine whether they are encrypted.

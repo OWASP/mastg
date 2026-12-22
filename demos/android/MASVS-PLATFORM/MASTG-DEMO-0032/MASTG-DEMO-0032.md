@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of WebViews Allowing Local File Access with semgrep
+title: Uses of WebViews Allowing Local File Access with Opengrep
 id: MASTG-DEMO-0032
 code: [kotlin]
 test: MASTG-TEST-0252
@@ -10,7 +10,7 @@ test: MASTG-TEST-0252
 
 This sample demonstrates the use of WebViews allowing local file access in an Android app and how an attacker could exploit these settings to exfiltrate sensitive data from the app's internal storage using `file://` URIs.
 
-In this demo we focus on the static analysis of the code using semgrep and don't run the app nor the attacker server.
+In this demo we focus on the static analysis of the code using Opengrep and don't run the app nor the attacker server.
 
 See @MASTG-DEMO-0031 for all the details about the sample and the attack.
 
@@ -18,7 +18,7 @@ See @MASTG-DEMO-0031 for all the details about the sample and the attack.
 
 ## Steps
 
-Let's run @MASTG-TOOL-0110 rules against the sample code.
+Let's run @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-webview-allow-local-access.yml }}
 
@@ -28,7 +28,7 @@ Let's run @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows all WebView settings found in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

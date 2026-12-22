@@ -1,2 +1,2 @@
 #!/bin/bash
-NO_COLOR=true semgrep -c ../../../../rules/mastg-android-webview-safebrowsing.yml ./AndroidManifest_reversed.xml ./MastgTestWebView_reversed.java --text -o output.txt
+opengrep -c ../../../../rules/mastg-android-webview-safebrowsing.yml ./AndroidManifest_reversed.xml ./MastgTestWebView_reversed.java --json | jq -f ../../../../utils/opengrep/demo-output.jq > output.json

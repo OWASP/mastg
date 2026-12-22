@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of FLAG_SECURE with semgrep
+title: Uses of FLAG_SECURE with Opengrep
 id: MASTG-DEMO-0061
 code: [kotlin]
 test: MASTG-TEST-0291
@@ -14,7 +14,7 @@ The sample uses the `addFlags` method to set the `FLAG_SECURE` window flag on an
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed java code.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed java code.
 
 {{ ../../../../rules/mastg-android-sensitive-data-in-screenshot.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rule against the reversed java code.
 
 The rule has identified one location in the code file where the app has set the `FLAG_SECURE` window flag using the `addFlags` method.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

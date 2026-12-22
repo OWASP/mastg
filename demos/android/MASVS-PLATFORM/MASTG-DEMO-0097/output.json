@@ -1,0 +1,91 @@
+[
+  {
+    "rule": "mastg-android-webview-bridges-javascriptinterface",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "35-54",
+    "message": "[MASVS-PLATFORM-2] Method is exposed to JavaScript via @JavascriptInterface",
+    "code": [
+      "@JavascriptInterface",
+      "public final String getUserProfileJson() throws JSONException {",
+      "    String name = MastgTestWebView.this.prefs.getString(\"name\", \"\");",
+      "    if (name == null) {",
+      "        name = \"\";",
+      "    }",
+      "    String email = MastgTestWebView.this.prefs.getString(\"email\", \"\");",
+      "    if (email == null) {",
+      "        email = \"\";",
+      "    }",
+      "    String string = MastgTestWebView.this.prefs.getString(\"jwt\", \"\");",
+      "    String jwt = string != null ? string : \"\";",
+      "    JSONObject jSONObject = new JSONObject();",
+      "    jSONObject.put(\"name\", name);",
+      "    jSONObject.put(\"email\", email);",
+      "    jSONObject.put(\"jwt\", jwt);",
+      "    String string2 = jSONObject.toString();",
+      "    Intrinsics.checkNotNullExpressionValue(string2, \"toString(...)\");",
+      "    return string2;",
+      "}"
+    ],
+    "vars": {
+      "$TYPE": "String",
+      "$NAME": "getUserProfileJson"
+    }
+  },
+  {
+    "rule": "mastg-android-webview-bridges-javascriptinterface",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "56-67",
+    "message": "[MASVS-PLATFORM-2] Method is exposed to JavaScript via @JavascriptInterface",
+    "code": [
+      "@JavascriptInterface",
+      "public final String submitSupportMessage(String email, String message) throws JSONException {",
+      "    Intrinsics.checkNotNullParameter(email, \"email\");",
+      "    Intrinsics.checkNotNullParameter(message, \"message\");",
+      "    JSONObject jSONObject = new JSONObject();",
+      "    jSONObject.put(\"status\", \"ok\");",
+      "    jSONObject.put(\"email\", email);",
+      "    jSONObject.put(\"message\", message);",
+      "    String string = jSONObject.toString();",
+      "    Intrinsics.checkNotNullExpressionValue(string, \"toString(...)\");",
+      "    return string;",
+      "}"
+    ],
+    "vars": {
+      "$TYPE": "String",
+      "$NAME": "submitSupportMessage"
+    }
+  },
+  {
+    "rule": "mastg-android-webview-bridges-javascriptinterface",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "69-76",
+    "message": "[MASVS-PLATFORM-2] Method is exposed to JavaScript via @JavascriptInterface",
+    "code": [
+      "@JavascriptInterface",
+      "public final void updateSupportPreference(String value) {",
+      "    Intrinsics.checkNotNullParameter(value, \"value\");",
+      "    SharedPreferences.Editor editorEdit = MastgTestWebView.this.prefs.edit();",
+      "    Intrinsics.checkNotNull(editorEdit);",
+      "    editorEdit.putString(\"support_preference\", value);",
+      "    editorEdit.apply();",
+      "}"
+    ],
+    "vars": {
+      "$TYPE": "void",
+      "$NAME": "updateSupportPreference"
+    }
+  },
+  {
+    "rule": "mastg-android-webview-bridges-setup",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "83",
+    "message": "[MASVS-PLATFORM-2] WebView has JavaScript enabled and a native bridge is registered via addJavascriptInterface()",
+    "code": [
+      "webView.addJavascriptInterface(new SupportBridge(), \"MASBridge\");"
+    ],
+    "vars": {
+      "$WEBVIEW": "webView",
+      "$BRIDGE": "new SupportBridge()"
+    }
+  }
+]

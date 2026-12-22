@@ -1,0 +1,54 @@
+[
+  {
+    "rule": "mastg-android-non-caching-input-types",
+    "path": "MastgTest_reversed.java",
+    "lines": "35",
+    "message": "[MASVS-STORAGE] Set input type detected (editText) with 129",
+    "code": [
+      "editText.setInputType(129);"
+    ],
+    "vars": {
+      "$OBJ": "editText",
+      "$ARG": "129"
+    }
+  },
+  {
+    "rule": "mastg-android-non-caching-input-types",
+    "path": "MastgTest_reversed.java",
+    "lines": "38",
+    "message": "[MASVS-STORAGE] Set input type detected (editText2) with 1",
+    "code": [
+      "editText2.setInputType(1);"
+    ],
+    "vars": {
+      "$OBJ": "editText2",
+      "$ARG": "1"
+    }
+  },
+  {
+    "rule": "mastg-android-non-caching-input-types",
+    "path": "MastgTest_reversed.java",
+    "lines": "41",
+    "message": "[MASVS-STORAGE] Set input type detected (input3) with 18",
+    "code": [
+      "input3.setInputType(18);"
+    ],
+    "vars": {
+      "$OBJ": "input3",
+      "$ARG": "18"
+    }
+  },
+  {
+    "rule": "mastg-android-non-caching-input-types",
+    "path": "MastgTest_reversed.java",
+    "lines": "42",
+    "message": "[MASVS-STORAGE] Set input type detected (input3) with 2",
+    "code": [
+      "input3.setInputType(2);"
+    ],
+    "vars": {
+      "$OBJ": "input3",
+      "$ARG": "2"
+    }
+  }
+]

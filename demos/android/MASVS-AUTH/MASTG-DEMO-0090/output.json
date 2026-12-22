@@ -1,0 +1,53 @@
+[
+  {
+    "rule": "mastg-android-biometric-event-bound",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "61",
+    "message": "[MASVS-AUTH-2] BiometricPrompt.authenticate called without a CryptoObject or key not requiring user authentication. Use authenticate(PromptInfo, CryptoObject) with a keystore-backed key configured with setUserAuthenticationRequired(true) for sensitive operations.",
+    "code": [
+      "keyGenerator.init(new KeyGenParameterSpec.Builder(this.KEY_NAME, 3).setBlockModes(\"GCM\").setEncryptionPaddings(\"NoPadding\").setUserAuthenticationRequired(false).setInvalidatedByBiometricEnrollment(false).setUserAuthenticationParameters(86400, 0).setUserAuthenticationValidityDurationSeconds(86400).build());"
+    ]
+  },
+  {
+    "rule": "mastg-android-biometric-event-bound",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "98-125",
+    "message": "[MASVS-AUTH-2] BiometricPrompt.authenticate called without a CryptoObject or key not requiring user authentication. Use authenticate(PromptInfo, CryptoObject) with a keystore-backed key configured with setUserAuthenticationRequired(true) for sensitive operations.",
+    "code": [
+      "biometricPrompt.authenticate(new CancellationSignal(), mastgTest.context.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() { // from class: org.owasp.mastestapp.mastgdemo0090.MastgTest$mastgTest$1$1",
+      "    @Override // android.hardware.biometrics.BiometricPrompt.AuthenticationCallback",
+      "    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {",
+      "        Intrinsics.checkNotNullParameter(result, \"result\");",
+      "        Log.d(\"MASTG-TEST\", \"Test 1: Auth succeeded (no CryptoObject)\");",
+      "        objectRef.element = \"Authenticated without CryptoObject\";",
+      "        $results.add(Status.FAIL, \"Secret Token: \" + mastgTest.secretToken + \"\\n\\n🔓 AUTH - Success!\\n⚠️ No CryptoObject used - secret token returned directly\\n⚠️ Allows DEVICE_CREDENTIAL fallback\\n\");",
+      "        $latch1.countDown();",
+      "    }",
+      "",
+      "    @Override // android.hardware.biometrics.BiometricPrompt.AuthenticationCallback",
+      "    public void onAuthenticationFailed() {",
+      "        Log.d(\"MASTG-TEST\", \"Test 1: Auth failed (biometric not recognized)\");",
+      "        objectRef.element = \"Authentication attempt failed\";",
+      "        $results.add(Status.FAIL, ((Object) objectRef.element) + \"\\n\\n⚠️ AUTH - Failed\\n\");",
+      "        $latch1.countDown();",
+      "    }",
+      "",
+      "    /* JADX WARN: Type inference failed for: r1v8, types: [T, java.lang.String] */",
+      "    @Override // android.hardware.biometrics.BiometricPrompt.AuthenticationCallback",
+      "    public void onAuthenticationError(int errorCode, CharSequence errString) {",
+      "        Intrinsics.checkNotNullParameter(errString, \"errString\");",
+      "        Log.d(\"MASTG-TEST\", \"Test 1: Auth error - \" + ((Object) errString));",
+      "        objectRef.element = \"Authentication error: \" + ((Object) errString) + \" (code: \" + errorCode + \")\";",
+      "        $results.add(Status.ERROR, ((Object) objectRef.element) + \"\\n\\n⚠️ AUTH - Error\\n\");",
+      "        $latch1.countDown();",
+      "    }",
+      "});"
+    ],
+    "vars": {
+      "$INSTANCE": "biometricPrompt",
+      "$CANCEL": "new CancellationSignal()",
+      "$EXECUTOR": "mastgTest.context.getMainExecutor()",
+      "$CALLBACK": "new BiometricPrompt AuthenticationCallback(){@Override public void onAuthenti..."
+    }
+  }
+]

@@ -7,7 +7,7 @@
 
 frida-trace \
     -U \
-    -f org.owasp.mastestapp \
+    -f org.owasp.mastestapp.mastgdemo0006 \
     --runtime=v8 \
     -j 'android.util.Log!*' \
     -j 'java.util.logging.Logger!severe' \

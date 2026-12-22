@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "mastg-android-debuggable-flag",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "22",
+    "message": "[MASVS-RESILIENCE-4] debuggable detected as true.",
+    "code": [
+      "android:debuggable=\"true\""
+    ],
+    "vars": {
+      "$ARG": "true"
+    }
+  }
+]

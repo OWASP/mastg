@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "mastg-android-network-hostname-verification",
+    "path": "MastgTest_reversed.java",
+    "lines": "59-64",
+    "message": "Improper server hostname verification detected",
+    "code": [
+      "connection.setHostnameVerifier(new HostnameVerifier() { // from class: org.owasp.mastestapp.mastgdemo0055.MastgTest$$ExternalSyntheticLambda1",
+      "    @Override // javax.net.ssl.HostnameVerifier",
+      "    public final boolean verify(String str, SSLSession sSLSession) {",
+      "        return MastgTest.fetchUrl$lambda$0(str, sSLSession);",
+      "    }",
+      "});"
+    ]
+  }
+]

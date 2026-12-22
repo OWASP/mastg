@@ -20,14 +20,14 @@ This demo uses the sample from @MASTG-DEMO-0020.
 
 {{ run.sh # ../../../../utils/mastg-android-backup-adb.sh }}
 
-For simplicity, in `run.sh` we restrict the files to the `filesDir` directory in the backup structure (`apps/org.owasp.mastestapp/f`).
+For simplicity, in `run.sh` we restrict the files to the `filesDir` directory in the backup structure (`apps/org.owasp.mastestapp.mastgdemo0035/f`).
 
 ## Observation
 
 The output contains:
 
 - `output.txt`: the list of files from the backup.
-- `apps/org.owasp.mastestapp/f/`: the directory containing a copy of the backup files.
+- `apps/org.owasp.mastestapp.mastgdemo0035/f/`: the directory containing a copy of the backup files.
 
 {{ output.txt }}
 
@@ -35,6 +35,6 @@ The output contains:
 
 The test fails because `secret.txt` is part of the backup and it contains sensitive data.
 
-{{ apps/org.owasp.mastestapp/f/secret.txt }}
+{{ apps/org.owasp.mastestapp.mastgdemo0035/f/secret.txt }}
 
 Note that `backup_excluded_secret.txt` file is not part of the backup, which is expected as it was marked as `exclude` in the `backup_rules.xml` file.

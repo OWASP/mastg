@@ -18,7 +18,7 @@ The second case appends user-controlled input from the URI path directly into a 
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-sql-injection-contentprovider.yml }}
 
@@ -28,7 +28,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule identified two uses of data from `Uri.getPathSegments()` being passed into `SQLiteQueryBuilder.appendWhere(...)`.
 
-{{ output.txt }}
+{{ output.json }}
 
 The first finding uses the `students/#` route, which is constrained by `UriMatcher` to numeric path segments. The second finding uses the `students/filter/*` route, which accepts arbitrary path input and is exploitable as path based SQL injection.
 
@@ -39,8 +39,8 @@ This test case fails because the application constructs SQL `WHERE` clauses usin
 The vulnerable data flow is visible in the reversed code. The provider registers both a numeric route and an arbitrary path segment route:
 
 ```java
-$this$uriMatcher_u24lambda_u240.addURI(AUTHORITY, "students/#", 2);
-$this$uriMatcher_u24lambda_u240.addURI(AUTHORITY, "students/filter/*", 3);
+uriMatcher2.addURI("org.owasp.mastestapp.provider", "students/#", 2);
+uriMatcher2.addURI("org.owasp.mastestapp.provider", "students/filter/*", 3);
 ```
 
 For the path-based case, the provider reads a user-controlled URI segment and appends it directly into the SQL query:

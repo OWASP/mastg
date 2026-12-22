@@ -1,0 +1,28 @@
+[
+  {
+    "rule": "mastg-android-sql-injection-contentprovider",
+    "path": "MastgTest_reversed.java",
+    "lines": "94",
+    "message": "[MASVS-CODE-4] Possible SQL Injection: unvalidated user input from `Uri.getPathSegments()` concatenated into `SQLiteQueryBuilder.appendWhere()`",
+    "code": [
+      "qb.appendWhere(\"id=\" + id);"
+    ],
+    "vars": {
+      "$QB": "qb",
+      "$VAR": "id"
+    }
+  },
+  {
+    "rule": "mastg-android-sql-injection-contentprovider",
+    "path": "MastgTest_reversed.java",
+    "lines": "98",
+    "message": "[MASVS-CODE-4] Possible SQL Injection: unvalidated user input from `Uri.getPathSegments()` concatenated into `SQLiteQueryBuilder.appendWhere()`",
+    "code": [
+      "qb.appendWhere(filter);"
+    ],
+    "vars": {
+      "$QB": "qb",
+      "$VAR": "filter"
+    }
+  }
+]

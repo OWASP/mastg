@@ -1,0 +1,23 @@
+[
+  {
+    "rule": "mastg-android-minsdkversion",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "11",
+    "message": "[MASVS-PLATFORM-3] Ensure that the minSdkVersion is evaluated for notification exposure on older Android versions",
+    "code": [
+      "android:minSdkVersion=\"29\""
+    ],
+    "vars": {
+      "$MIN_SDK_VERSION": "29"
+    }
+  },
+  {
+    "rule": "mastg-android-sensitive-data-in-notifications-manifest",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "14",
+    "message": "[MASVS-PLATFORM-3] Ensure that notifications do not contain sensitive information",
+    "code": [
+      "<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\"/>"
+    ]
+  }
+]

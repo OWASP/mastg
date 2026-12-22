@@ -33,8 +33,8 @@ The output shows that the app references both storage APIs (`Foundation.Data.wri
 
 Cross-referencing `Data.write(to:)` reveals two distinct storage flows, and the disassembly of each shows how the storage and integrity calls relate:
 
-- **Flow A** (`fcn.0x1000050f8`) calls `Data.write(to:)` and `Data(contentsOf:)` with no HMAC call on that data path.
-- **Flow B** (`fcn.0x1000045bc`) calls `HMAC.authenticationCode` before `Data.write(to:)` and `HMAC.isValidAuthenticationCode` after `Data(contentsOf:)`.
+- **Flow A** (`sym.func.1000050f8`) calls `Data.write(to:)` and `Data(contentsOf:)` with no HMAC call on that data path.
+- **Flow B** (`sym.func.1000045bc`) calls `HMAC.authenticationCode` before `Data.write(to:)` and `HMAC.isValidAuthenticationCode` after `Data(contentsOf:)`.
 
 {{ output.asm }}
 

@@ -1,16 +1,13 @@
-package org.owasp.mastestapp;
+package org.owasp.mastestapp.mastgdemo0054;
 
 import android.content.Context;
 import android.util.Log;
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.URL;
 import java.net.URLConnection;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 import javax.net.ssl.HttpsURLConnection;
@@ -23,9 +20,9 @@ import kotlin.io.TextStreamsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 
-/* compiled from: MastgTest.kt */
-@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0006\u001a\u00020\u0007J\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0007H\u0002J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lorg/owasp/mastestapp/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "mastgTest", "", "fetchUrl", "urlString", "trustAllCertificates", "", "connection", "Ljavax/net/ssl/HttpsURLConnection;", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
+/* JADX INFO: compiled from: MastgTest.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0006\u001a\u00020\u0007J\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0007H\u0002J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u000e"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0054/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "mastgTest", "", "fetchUrl", "urlString", "trustAllCertificates", "", "connection", "Ljavax/net/ssl/HttpsURLConnection;", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class MastgTest {
     public static final int $stable = 8;
     private final Context context;
@@ -37,10 +34,10 @@ public final class MastgTest {
 
     public final String mastgTest() throws InterruptedException {
         final StringBuilder content = new StringBuilder("Response:\n\n");
-        Thread thread = new Thread(new Runnable() { // from class: org.owasp.mastestapp.MastgTest$$ExternalSyntheticLambda0
+        Thread thread = new Thread(new Runnable() { // from class: org.owasp.mastestapp.mastgdemo0054.MastgTest$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                MastgTest.mastgTest$lambda$0(content, this);
+                content.append(this.fetchUrl("https://tlsexpired.no"));
             }
         });
         thread.start();
@@ -50,14 +47,7 @@ public final class MastgTest {
         return string;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void mastgTest$lambda$0(StringBuilder content, MastgTest this$0) {
-        Intrinsics.checkNotNullParameter(content, "$content");
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        content.append(this$0.fetchUrl("https://tlsexpired.no"));
-    }
-
-    private final String fetchUrl(String urlString) throws IOException {
+    private final String fetchUrl(String urlString) {
         try {
             URL url = new URL(urlString);
             URLConnection uRLConnectionOpenConnection = url.openConnection();
@@ -71,20 +61,25 @@ public final class MastgTest {
             Reader inputStreamReader = new InputStreamReader(inputStream, Charsets.UTF_8);
             BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
             try {
-                BufferedReader it = bufferedReader;
-                String response = TextStreamsKt.readText(it);
+                String response = TextStreamsKt.readText(bufferedReader);
                 CloseableKt.closeFinally(bufferedReader, null);
                 return "\n[" + urlString + "] Response OK\n" + response + "\n";
-            } finally {
+            } catch (Throwable th) {
+                try {
+                    throw th;
+                } catch (Throwable th2) {
+                    CloseableKt.closeFinally(bufferedReader, th);
+                    throw th2;
+                }
             }
         } catch (Exception e) {
             return "\n[" + urlString + "] Error: " + e.getMessage() + "\n";
         }
     }
 
-    private final void trustAllCertificates(HttpsURLConnection connection) throws NoSuchAlgorithmException, KeyManagementException {
+    private final void trustAllCertificates(HttpsURLConnection connection) {
         try {
-            TrustManager[] trustAllCerts = {new X509TrustManager() { // from class: org.owasp.mastestapp.MastgTest$trustAllCertificates$trustAllCerts$1
+            TrustManager[] trustAllCerts = {new X509TrustManager() { // from class: org.owasp.mastestapp.mastgdemo0054.MastgTest$trustAllCertificates$trustAllCerts$1
                 @Override // javax.net.ssl.X509TrustManager
                 public void checkClientTrusted(X509Certificate[] chain, String authType) {
                 }

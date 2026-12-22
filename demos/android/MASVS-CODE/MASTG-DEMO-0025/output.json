@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-sdk-version",
+    "path": "MastgTest_reversed.java",
+    "lines": "26",
+    "message": "[MASVS-PLATFORM] Make sure to verify that your app runs on a device with an up-to-date OS version to make sure it satisfy your security requirements",
+    "code": [
+      "return Build.VERSION.SDK_INT;"
+    ]
+  }
+]

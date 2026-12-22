@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Deep Link Intent Filter Missing android:autoVerify with semgrep
+title: Deep Link Intent Filter Missing android:autoVerify with Opengrep
 id: MASTG-DEMO-0151
 code: [kotlin]
 test: MASTG-TEST-0393
@@ -21,7 +21,7 @@ The App Link is declared in the manifest without `android:autoVerify="true"`:
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the reversed manifest.
+Let's run our @MASTG-TOOL-0x01 rule against the reversed manifest.
 
 {{ ../../../../rules/mastg-android-deeplink-autoverify-missing.yml }}
 
@@ -31,7 +31,7 @@ Let's run our @MASTG-TOOL-0110 rule against the reversed manifest.
 
 The rule flagged the `http` and `https` `<data>` declarations in the `DeepLinkActivity` `<intent-filter>`, which is missing the `android:autoVerify="true"` attribute.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 
@@ -40,7 +40,7 @@ The test case fails because the app declares an `http`/`https` App Link without 
 Note that the handler validates its input correctly — the issue is not the parameter handling, but that the link itself is unverified. Because the domain is not verified, a malicious app can register the same `https://deeplink.example.com` intent filter and intercept the deep link (and any sensitive data it carries) or present spoofed content. Since the handler is also exported, any app on the device can invoke it directly to trigger the sensitive action. Use @MASTG-TOOL-0004 to confirm the action is reachable:
 
 ```bash
-adb shell am start -n org.owasp.mastestapp/.DeepLinkActivity -a android.intent.action.VIEW -d "https://deeplink.example.com/transfer?amount=100"
+adb shell am start -n org.owasp.mastestapp.mastgdemo0151/.DeepLinkActivity -a android.intent.action.VIEW -d "https://deeplink.example.com/transfer?amount=100"
 ```
 
 After triggering the deep link, tap **Start** in the app to process it. The result (`Transferred 100 units to the linked account`) confirms that the sensitive action is reachable through the unverified App Link.

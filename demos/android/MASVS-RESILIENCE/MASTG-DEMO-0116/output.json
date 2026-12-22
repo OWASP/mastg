@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "mastg-android-native-debugger-checks",
+    "path": "MastgTest_reversed.java",
+    "lines": "108",
+    "message": "[MASVS-RESILIENCE-4] native anti-debugging check indicator detected.",
+    "code": [
+      "r.add(Status.FAIL, \"Native ptrace self-check: debugger likely detected (child could not PTRACE_SEIZE parent: EPERM).\");"
+    ],
+    "vars": {
+      "$1": "SEIZE"
+    }
+  },
+  {
+    "rule": "mastg-android-native-debugger-checks",
+    "path": "MastgTest_reversed.java",
+    "lines": "124",
+    "message": "[MASVS-RESILIENCE-4] native anti-debugging check indicator detected.",
+    "code": [
+      "String statusText = FilesKt.readText$default(new File(\"/proc/self/status\"), null, 1, null);"
+    ]
+  },
+  {
+    "rule": "mastg-android-native-debugger-checks",
+    "path": "MastgTest_reversed.java",
+    "lines": "132",
+    "message": "[MASVS-RESILIENCE-4] native anti-debugging check indicator detected.",
+    "code": [
+      "} while (!StringsKt.startsWith$default((String) next, \"TracerPid:\", false, 2, (Object) null));"
+    ]
+  }
+]

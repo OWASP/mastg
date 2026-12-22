@@ -1,0 +1,37 @@
+[
+  {
+    "rule": "mastg-android-random-apis-insufficient-entropy",
+    "path": "MastgTest_reversed.java",
+    "lines": "22",
+    "message": "[MASVS-CRYPTO-1] The application makes use of random number generators with insufficient entropy.",
+    "code": [
+      "double random1 = new Random().nextDouble();"
+    ],
+    "vars": {
+      "$X": "new Random()",
+      "$Y": "nextDouble"
+    }
+  },
+  {
+    "rule": "mastg-android-random-apis-insufficient-entropy",
+    "path": "MastgTest_reversed.java",
+    "lines": "23",
+    "message": "[MASVS-CRYPTO-1] The application makes use of random number generators with insufficient entropy.",
+    "code": [
+      "double random2 = 1.0d + Math.random();"
+    ]
+  },
+  {
+    "rule": "mastg-android-random-apis-insufficient-entropy",
+    "path": "MastgTest_reversed.java",
+    "lines": "27",
+    "message": "[MASVS-CRYPTO-1] The application makes use of random number generators with insufficient entropy.",
+    "code": [
+      "password.append(\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\".charAt(random.nextInt(\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\".length())));"
+    ],
+    "vars": {
+      "$X": "random",
+      "$Y": "nextInt"
+    }
+  }
+]

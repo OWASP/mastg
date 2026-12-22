@@ -1,0 +1,52 @@
+[
+  {
+    "rule": "mastg-android-accessibility-data-sensitive-set",
+    "path": "MastgTest_reversed.java",
+    "lines": "63",
+    "message": "[MASVS-PLATFORM-3] setAccessibilityDataSensitive is used to configure the accessibility data sensitivity of a view",
+    "code": [
+      "passwordField.setAccessibilityDataSensitive(1);"
+    ],
+    "vars": {
+      "$VIEW": "passwordField",
+      "$VALUE": "1"
+    }
+  },
+  {
+    "rule": "mastg-android-accessibility-data-sensitive-filter-touches",
+    "path": "MastgTest_reversed.java",
+    "lines": "66",
+    "message": "[MASVS-PLATFORM-3] setFilterTouchesWhenObscured is used, which implies accessibility data sensitivity unless the view sets ACCESSIBILITY_DATA_SENSITIVE_NO",
+    "code": [
+      "otpField.setFilterTouchesWhenObscured(true);"
+    ],
+    "vars": {
+      "$VIEW": "otpField"
+    }
+  },
+  {
+    "rule": "mastg-android-accessibility-data-sensitive-set",
+    "path": "MastgTest_reversed.java",
+    "lines": "70",
+    "message": "[MASVS-PLATFORM-3] setAccessibilityDataSensitive is used to configure the accessibility data sensitivity of a view",
+    "code": [
+      "paymentContainer.setAccessibilityDataSensitive(1);"
+    ],
+    "vars": {
+      "$VIEW": "paymentContainer",
+      "$VALUE": "1"
+    }
+  },
+  {
+    "rule": "mastg-android-accessibility-data-sensitive-disabled",
+    "path": "MastgTest_reversed.java",
+    "lines": "81",
+    "message": "[MASVS-PLATFORM-3] setAccessibilityDataSensitive is used to explicitly disable the accessibility data sensitivity of a view",
+    "code": [
+      "confirmButton.setAccessibilityDataSensitive(2);"
+    ],
+    "vars": {
+      "$VIEW": "confirmButton"
+    }
+  }
+]

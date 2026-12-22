@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-network-insecure-trust-anchors",
+    "path": "network_security_config.xml",
+    "lines": "6",
+    "message": "The network security config allows certificates imported on the user's behalf thereby allowing connections to potentially insecure CAs",
+    "code": [
+      "<certificates src=\"user\" />"
+    ]
+  }
+]

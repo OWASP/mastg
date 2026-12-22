@@ -24,7 +24,7 @@ This sample Kotlin code fetches the @MASTG-TOOL-0143 server <https://mitm-softwa
 
 First of all we obtain the AndroidManifest.xml file (`AndroidManifest_reversed.xml`), which contains the `android:networkSecurityConfig` attribute pointing to the app's Network Security Configuration file (`network_security_config.xml`).
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-network-insecure-trust-anchors.yml }}
 
@@ -34,7 +34,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The rule has identified an element in the Network Security Configuration that allows user-added CA certificates.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

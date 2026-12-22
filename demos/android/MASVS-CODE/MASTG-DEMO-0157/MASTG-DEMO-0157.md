@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Uses of WebViewClient URL Loading Handlers with semgrep
+title: Uses of WebViewClient URL Loading Handlers with Opengrep
 id: MASTG-DEMO-0157
 code: [kotlin, java]
 test: MASTG-TEST-0398
@@ -14,7 +14,7 @@ The following sample demonstrates how a `WebViewClient` is configured to interce
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rules against the sample code.
+Let's run our @MASTG-TOOL-0x01 rules against the sample code.
 
 {{ ../../../../rules/mastg-android-webview-url-handlers.yml }}
 
@@ -24,7 +24,7 @@ Let's run our @MASTG-TOOL-0110 rules against the sample code.
 
 The output shows references to WebViewClient URL loading handlers.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

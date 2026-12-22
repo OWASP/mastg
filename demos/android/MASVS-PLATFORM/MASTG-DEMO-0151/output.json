@@ -1,0 +1,30 @@
+[
+  {
+    "rule": "mastg-android-deeplink-autoverify-missing",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "36-38",
+    "message": "[MASVS-PLATFORM] Deep link intent filter missing android:autoVerify=\"true\", enabling malicious apps to hijack links.",
+    "code": [
+      "<data",
+      "    android:scheme=\"http\"",
+      "    android:host=\"deeplink.example.com\"/>"
+    ],
+    "vars": {
+      "$SCHEME": "http"
+    }
+  },
+  {
+    "rule": "mastg-android-deeplink-autoverify-missing",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "39-41",
+    "message": "[MASVS-PLATFORM] Deep link intent filter missing android:autoVerify=\"true\", enabling malicious apps to hijack links.",
+    "code": [
+      "<data",
+      "    android:scheme=\"https\"",
+      "    android:host=\"deeplink.example.com\"/>"
+    ],
+    "vars": {
+      "$SCHEME": "https"
+    }
+  }
+]

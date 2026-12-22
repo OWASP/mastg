@@ -1,4 +1,4 @@
-appId: org.owasp.mastestapp
+appId: org.owasp.mastestapp.mastgdemo0081
 ---
 #- launchApp
 - takeScreenshot: before

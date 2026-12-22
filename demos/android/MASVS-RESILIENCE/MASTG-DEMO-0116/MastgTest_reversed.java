@@ -1,4 +1,4 @@
-package org.owasp.mastestapp;
+package org.owasp.mastestapp.mastgdemo0116;
 
 import android.content.Context;
 import android.os.Build;
@@ -10,12 +10,11 @@ import kotlin.collections.ArraysKt;
 import kotlin.io.FilesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.sequences.Sequence;
 import kotlin.text.StringsKt;
 
-/* compiled from: MastgTest.kt */
-@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\b\u0007\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0006\u001a\u00020\u0007J\t\u0010\b\u001a\u00020\tH\u0082 J\t\u0010\n\u001a\u00020\tH\u0082 J\t\u0010\u000b\u001a\u00020\tH\u0082 J\b\u0010\f\u001a\u00020\tH\u0002J\u0010\u0010\r\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lorg/owasp/mastestapp/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "mastgTest", "", "getTracerPidNative", "", "getTracerPidInlineSyscallNative", "ptraceSelfDetectNative", "getTracerPidFromProcStatus", "errnoName", "errno", "Companion", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
+/* JADX INFO: compiled from: MastgTest.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0006\u001a\u00020\u0007J\t\u0010\b\u001a\u00020\tH\u0082 J\t\u0010\n\u001a\u00020\tH\u0082 J\t\u0010\u000b\u001a\u00020\tH\u0082 J\b\u0010\f\u001a\u00020\tH\u0002J\u0010\u0010\r\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0010"}, d2 = {"Lorg/owasp/mastestapp/mastgdemo0116/MastgTest;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "mastgTest", "", "getTracerPidNative", "", "getTracerPidInlineSyscallNative", "ptraceSelfDetectNative", "getTracerPidFromProcStatus", "errnoName", "errno", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class MastgTest {
     private static String nativeLibraryLoadError;
     private static final boolean nativeLibraryLoaded;
@@ -49,7 +48,6 @@ public final class MastgTest {
         nativeLibraryLoaded = z;
     }
 
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x011f -> B:55:0x013c). Please report as a decompilation issue!!! */
     public final String mastgTest() {
         DemoResults r = new DemoResults("0x41");
         try {
@@ -122,23 +120,17 @@ public final class MastgTest {
     }
 
     private final int getTracerPidFromProcStatus() {
-        Object element$iv;
+        Object next;
         String statusText = FilesKt.readText$default(new File("/proc/self/status"), null, 1, null);
-        Sequence $this$firstOrNull$iv = StringsKt.lineSequence(statusText);
-        Iterator<String> it = $this$firstOrNull$iv.iterator();
-        while (true) {
-            if (it.hasNext()) {
-                element$iv = it.next();
-                String it2 = (String) element$iv;
-                if (StringsKt.startsWith$default(it2, "TracerPid:", false, 2, (Object) null)) {
-                    break;
-                }
-            } else {
-                element$iv = null;
+        Iterator<String> it = StringsKt.lineSequence(statusText).iterator();
+        do {
+            if (!it.hasNext()) {
+                next = null;
                 break;
             }
-        }
-        String tracerPidLine = (String) element$iv;
+            next = it.next();
+        } while (!StringsKt.startsWith$default((String) next, "TracerPid:", false, 2, (Object) null));
+        String tracerPidLine = (String) next;
         if (tracerPidLine == null) {
             throw new IllegalStateException("TracerPid line not found in /proc/self/status");
         }
@@ -150,6 +142,24 @@ public final class MastgTest {
     }
 
     private final String errnoName(int errno) {
-        return errno == OsConstants.EPERM ? "EPERM" : errno == OsConstants.ESRCH ? "ESRCH" : errno == OsConstants.ECHILD ? "ECHILD" : errno == OsConstants.EBUSY ? "EBUSY" : errno == OsConstants.EINVAL ? "EINVAL" : errno == OsConstants.ENOSYS ? "ENOSYS" : errno == OsConstants.EACCES ? "EACCES" : "UNKNOWN_ERRNO";
+        if (errno == OsConstants.EPERM) {
+            return "EPERM";
+        }
+        if (errno == OsConstants.ESRCH) {
+            return "ESRCH";
+        }
+        if (errno == OsConstants.ECHILD) {
+            return "ECHILD";
+        }
+        if (errno == OsConstants.EBUSY) {
+            return "EBUSY";
+        }
+        if (errno == OsConstants.EINVAL) {
+            return "EINVAL";
+        }
+        if (errno == OsConstants.ENOSYS) {
+            return "ENOSYS";
+        }
+        return errno == OsConstants.EACCES ? "EACCES" : "UNKNOWN_ERRNO";
     }
 }

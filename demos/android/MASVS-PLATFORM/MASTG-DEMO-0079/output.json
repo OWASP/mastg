@@ -1,0 +1,23 @@
+[
+  {
+    "rule": "mastg-android-input-field-usage",
+    "path": "ComposableSingletons$MainActivityKt_reversed.java",
+    "lines": "142",
+    "message": "[MASVS-PLATFORM] Detected TextFields and SecureTextField.",
+    "code": [
+      "TextFieldKt.TextField(TextFieldStateKt.m1832rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m1089padding3ABfNKs(Modifier.INSTANCE, Dp.m8397constructorimpl(4)), false, false, null, null, f53lambda$1319428164, null, null, null, null, null, null, false, null, null, null, null, null, null, null, null, null, null, null, $composer, 1572912, 0, 0, 33554364);"
+    ]
+  },
+  {
+    "rule": "mastg-android-input-field-usage",
+    "path": "ComposableSingletons$MainActivityKt_reversed.java",
+    "lines": "143",
+    "message": "[MASVS-PLATFORM] Detected TextFields and SecureTextField.",
+    "code": [
+      "SecureTextFieldKt.m3052SecureTextFieldXvU6IwQ(TextFieldStateKt.m1832rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m1089padding3ABfNKs(Modifier.INSTANCE, Dp.m8397constructorimpl(4)), false, null, null, lambda$779791506, null, null, null, null, null, null, false, null, TextObfuscationMode.INSTANCE.m1852getVisiblevTwcZD0(), (char) 0, null, null, null, null, null, null, null, $composer, 196656, 0, 0, 8372188);"
+    ],
+    "vars": {
+      "$1": "INSTANCE"
+    }
+  }
+]

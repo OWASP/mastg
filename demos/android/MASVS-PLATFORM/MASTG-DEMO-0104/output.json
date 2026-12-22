@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-system-alert-window-permission",
+    "path": "AndroidManifest_reversed.xml",
+    "lines": "14",
+    "message": "[MASVS-PLATFORM-3] SYSTEM_ALERT_WINDOW permission is declared, enabling the app to draw overlays over other apps",
+    "code": [
+      "<uses-permission android:name=\"android.permission.SYSTEM_ALERT_WINDOW\"/>"
+    ]
+  }
+]

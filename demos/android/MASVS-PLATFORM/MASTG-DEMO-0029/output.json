@@ -1,0 +1,35 @@
+[
+  {
+    "rule": "mastg-android-webview-settings",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "27",
+    "message": "[MASVS-PLATFORM-2] Detected WebView settings.",
+    "code": [
+      "WebSettings settings = webView.getSettings();"
+    ]
+  },
+  {
+    "rule": "mastg-android-webview-settings",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "28",
+    "message": "[MASVS-PLATFORM-2] Detected WebView settings.",
+    "code": [
+      "settings.setJavaScriptEnabled(true);"
+    ],
+    "vars": {
+      "$ARG": "true"
+    }
+  },
+  {
+    "rule": "mastg-android-webview-settings",
+    "path": "MastgTestWebView_reversed.java",
+    "lines": "29",
+    "message": "[MASVS-PLATFORM-2] Detected WebView settings.",
+    "code": [
+      "settings.setAllowUniversalAccessFromFileURLs(true);"
+    ],
+    "vars": {
+      "$ARG": "true"
+    }
+  }
+]

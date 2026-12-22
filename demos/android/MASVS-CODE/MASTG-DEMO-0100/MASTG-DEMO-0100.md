@@ -1,6 +1,6 @@
 ---
 platform: android
-title: Object Deserialization Using Serializable with semgrep
+title: Object Deserialization Using Serializable with Opengrep
 id: MASTG-DEMO-0100
 code: [kotlin]
 test: MASTG-TEST-0337
@@ -11,7 +11,7 @@ test: MASTG-TEST-0337
 The sample code demonstrates an insecure deserialization flaw in an Android app. The app reads a Base64 encoded serialized object from the `payload_b64` `Intent` extra, deserializes it with `ObjectInputStream.readObject()`, and uses the result to overwrite the current user state. In this demo, an attacker can exploit the flaw by launching the activity with a crafted serialized `AdminUser` object, for example with:
 
 ```bash
-adb shell am start -n org.owasp.mastestapp/.MainActivity --es payload_b64 'rO0ABXNyAChvcmcub3dhc3AubWFzdGVzdGFwcC5NYXN0Z1Rlc3QkQWRtaW5Vc2VyAAAAAAAAAMgCAAFaAAdpc0FkbWlueHIAJ29yZy5vd2FzcC5tYXN0ZXN0YXBwLk1hc3RnVGVzdCRCYXNlVXNlcgAAAAAAAABkAgABTAAIdXNlcm5hbWV0ABJMamF2YS9sYW5nL1N0cmluZzt4cHQAD0V4cGxvaXRlZCBBZG1pbgE='
+adb shell am start -n org.owasp.mastestapp.mastgdemo0100/.MainActivity --es payload_b64 'rO0ABXNyADZvcmcub3dhc3AubWFzdGVzdGFwcC5tYXN0Z2RlbW8wMTAwLk1hc3RnVGVzdCRBZG1pblVzZXIAAAAAAAAAyAIAAVoAB2lzQWRtaW54cgA1b3JnLm93YXNwLm1hc3Rlc3RhcHAubWFzdGdkZW1vMDEwMC5NYXN0Z1Rlc3QkQmFzZVVzZXIAAAAAAAAAZAIAAUwACHVzZXJuYW1ldAASTGphdmEvbGFuZy9TdHJpbmc7eHB0AA9FeHBsb2l0ZWQgQWRtaW4B'
 ```
 
 The payload was generated using `PayloadGenerator.java`. It instantiates a `MastgTest.AdminUser` object (with `username = "Exploited Admin"` and `isAdmin = true`), serializes it via `ObjectOutputStream` into a byte array, and encodes the result in base64. The final `adb` command string (with the encoded payload) is printed to stdout and can be used directly to launch the attack. You can regenerate the payload using the following commands, which prints the complete payload as shown above.
@@ -19,7 +19,7 @@ The payload was generated using `PayloadGenerator.java`. It instantiates a `Mast
 ```plaintext
 mkdir -p build/payloadgen
 javac -d build/payloadgen PayloadGenerator.java
-java -cp build/payloadgen org.owasp.mastestapp.PayloadGenerator
+java -cp build/payloadgen org.owasp.mastestapp.mastgdemo0100.PayloadGenerator
 ```
 
 {{ PayloadGenerator.java }}
@@ -31,7 +31,7 @@ This payload causes the app to accept attacker controlled serialized data and re
 
 ## Steps
 
-Let's run our @MASTG-TOOL-0110 rule against the sample code.
+Let's run our @MASTG-TOOL-0x01 rule against the sample code.
 
 {{ ../../../../rules/mastg-android-object-deserialization.yml }}
 
@@ -41,7 +41,7 @@ Let's run our @MASTG-TOOL-0110 rule against the sample code.
 
 The output contains the locations of all `ObjectInputStream.readObject()` usages in the code.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

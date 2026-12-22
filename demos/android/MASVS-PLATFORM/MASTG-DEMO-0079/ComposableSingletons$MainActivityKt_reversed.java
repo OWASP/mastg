@@ -1,4 +1,4 @@
-package org.owasp.mastestapp;
+package org.owasp.mastestapp.mastgdemo0079;
 
 import androidx.compose.foundation.layout.Arrangement;
 import androidx.compose.foundation.layout.ColumnKt;
@@ -30,146 +30,161 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: MainActivity.kt */
-@Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
+/* JADX INFO: compiled from: MainActivity.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$MainActivityKt {
     public static final ComposableSingletons$MainActivityKt INSTANCE = new ComposableSingletons$MainActivityKt();
-
-    /* renamed from: lambda-1, reason: not valid java name */
-    public static Function2<Composer, Integer, Unit> f60lambda1 = ComposableLambdaKt.composableLambdaInstance(-1647210896, false, new Function2<Composer, Integer, Unit>() { // from class: org.owasp.mastestapp.ComposableSingletons$MainActivityKt$lambda-1$1
+    private static Function2<Composer, Integer, Unit> lambda$1863042791 = ComposableLambdaKt.composableLambdaInstance(1863042791, false, new Function2() { // from class: org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
-            invoke(composer, num.intValue());
-            return Unit.INSTANCE;
-        }
-
-        public final void invoke(Composer $composer, int $changed) {
-            ComposerKt.sourceInformation($composer, "C26@1018L12:MainActivity.kt#vyvp3i");
-            if (($changed & 11) != 2 || !$composer.getSkipping()) {
-                MainActivityKt.MainScreen($composer, 0);
-            } else {
-                $composer.skipToGroupEnd();
-            }
+        public final Object invoke(Object obj, Object obj2) {
+            return ComposableSingletons$MainActivityKt.lambda_1863042791$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
 
-    /* renamed from: lambda-2, reason: not valid java name */
-    public static Function3<TextFieldLabelScope, Composer, Integer, Unit> f61lambda2 = ComposableLambdaKt.composableLambdaInstance(-1250832379, false, new Function3<TextFieldLabelScope, Composer, Integer, Unit>() { // from class: org.owasp.mastestapp.ComposableSingletons$MainActivityKt$lambda-2$1
+    /* JADX INFO: renamed from: lambda$-1319428164, reason: not valid java name */
+    private static Function3<TextFieldLabelScope, Composer, Integer, Unit> f53lambda$1319428164 = ComposableLambdaKt.composableLambdaInstance(-1319428164, false, new Function3() { // from class: org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(TextFieldLabelScope textFieldLabelScope, Composer composer, Integer num) {
-            invoke(textFieldLabelScope, composer, num.intValue());
-            return Unit.INSTANCE;
-        }
-
-        public final void invoke(TextFieldLabelScope TextField, Composer $composer, int $changed) {
-            Intrinsics.checkNotNullParameter(TextField, "$this$TextField");
-            ComposerKt.sourceInformation($composer, "C38@1270L16:MainActivity.kt#vyvp3i");
-            if (($changed & 81) == 16 && $composer.getSkipping()) {
-                $composer.skipToGroupEnd();
-            } else {
-                TextKt.m3574TextNvy7gAk("Username", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, $composer, 6, 0, 262142);
-            }
+        public final Object invoke(Object obj, Object obj2, Object obj3) {
+            return ComposableSingletons$MainActivityKt.lambda__1319428164$lambda$0((TextFieldLabelScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda-3, reason: not valid java name */
-    public static Function3<TextFieldLabelScope, Composer, Integer, Unit> f62lambda3 = ComposableLambdaKt.composableLambdaInstance(-278467749, false, new Function3<TextFieldLabelScope, Composer, Integer, Unit>() { // from class: org.owasp.mastestapp.ComposableSingletons$MainActivityKt$lambda-3$1
+    private static Function3<TextFieldLabelScope, Composer, Integer, Unit> lambda$779791506 = ComposableLambdaKt.composableLambdaInstance(779791506, false, new Function3() { // from class: org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(TextFieldLabelScope textFieldLabelScope, Composer composer, Integer num) {
-            invoke(textFieldLabelScope, composer, num.intValue());
-            return Unit.INSTANCE;
-        }
-
-        public final void invoke(TextFieldLabelScope SecureTextField, Composer $composer, int $changed) {
-            Intrinsics.checkNotNullParameter(SecureTextField, "$this$SecureTextField");
-            ComposerKt.sourceInformation($composer, "C45@1577L30:MainActivity.kt#vyvp3i");
-            if (($changed & 81) == 16 && $composer.getSkipping()) {
-                $composer.skipToGroupEnd();
-            } else {
-                TextKt.m3574TextNvy7gAk("Visible Password Field", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, $composer, 6, 0, 262142);
-            }
+        public final Object invoke(Object obj, Object obj2, Object obj3) {
+            return ComposableSingletons$MainActivityKt.lambda_779791506$lambda$0((TextFieldLabelScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: lambda-4, reason: not valid java name */
-    public static Function2<Composer, Integer, Unit> f63lambda4 = ComposableLambdaKt.composableLambdaInstance(2027959928, false, new Function2<Composer, Integer, Unit>() { // from class: org.owasp.mastestapp.ComposableSingletons$MainActivityKt$lambda-4$1
+    /* JADX INFO: renamed from: lambda$-1506819857, reason: not valid java name */
+    private static Function2<Composer, Integer, Unit> f54lambda$1506819857 = ComposableLambdaKt.composableLambdaInstance(-1506819857, false, new Function2() { // from class: org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
-            invoke(composer, num.intValue());
-            return Unit.INSTANCE;
+        public final Object invoke(Object obj, Object obj2) {
+            return ComposableSingletons$MainActivityKt.lambda__1506819857$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
+    });
 
-        public final void invoke(Composer $composer, int $changed) {
-            ComposerKt.sourceInformation($composer, "C35@1115L519:MainActivity.kt#vyvp3i");
-            if (($changed & 11) != 2 || !$composer.getSkipping()) {
-                Modifier modifier$iv = PaddingKt.m832paddingVpY3zN4$default(Modifier.Companion, 0.0f, Dp.m8394constructorimpl(16), 1, null);
-                ComposerKt.sourceInformationMarkerStart($composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
-                Arrangement.Vertical verticalArrangement$iv = Arrangement.INSTANCE.getTop();
-                Alignment.Horizontal horizontalAlignment$iv = Alignment.Companion.getStart();
-                MeasurePolicy measurePolicy$iv = ColumnKt.columnMeasurePolicy(verticalArrangement$iv, horizontalAlignment$iv, $composer, ((6 >> 3) & 14) | ((6 >> 3) & 112));
-                int $changed$iv$iv = (6 << 3) & 112;
-                ComposerKt.sourceInformationMarkerStart($composer, -1159599143, "CC(Layout)P(!1,2)80@3267L27,83@3433L360:Layout.kt#80mrfh");
-                int compositeKeyHash$iv$iv = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode($composer, 0));
-                CompositionLocalMap localMap$iv$iv = $composer.getCurrentCompositionLocalMap();
-                Modifier materialized$iv$iv = ComposedModifierKt.materializeModifier($composer, modifier$iv);
-                Function0 factory$iv$iv$iv = ComposeUiNode.Companion.getConstructor();
-                int $changed$iv$iv$iv = (($changed$iv$iv << 6) & 896) | 6;
-                ComposerKt.sourceInformationMarkerStart($composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
-                if (!($composer.getApplier() instanceof Applier)) {
-                    ComposablesKt.invalidApplier();
-                }
-                $composer.startReusableNode();
-                if ($composer.getInserting()) {
-                    $composer.createNode(factory$iv$iv$iv);
-                } else {
-                    $composer.useNode();
-                }
-                Composer $this$Layout_u24lambda_u240$iv$iv = Updater.m4969constructorimpl($composer);
-                Updater.m4976setimpl($this$Layout_u24lambda_u240$iv$iv, measurePolicy$iv, ComposeUiNode.Companion.getSetMeasurePolicy());
-                Updater.m4976setimpl($this$Layout_u24lambda_u240$iv$iv, localMap$iv$iv, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                Function2 block$iv$iv$iv = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                if ($this$Layout_u24lambda_u240$iv$iv.getInserting() || !Intrinsics.areEqual($this$Layout_u24lambda_u240$iv$iv.rememberedValue(), Integer.valueOf(compositeKeyHash$iv$iv))) {
-                    $this$Layout_u24lambda_u240$iv$iv.updateRememberedValue(Integer.valueOf(compositeKeyHash$iv$iv));
-                    $this$Layout_u24lambda_u240$iv$iv.apply(Integer.valueOf(compositeKeyHash$iv$iv), block$iv$iv$iv);
-                }
-                Updater.m4976setimpl($this$Layout_u24lambda_u240$iv$iv, materialized$iv$iv, ComposeUiNode.Companion.getSetModifier());
-                int i = ($changed$iv$iv$iv >> 6) & 14;
-                ComposerKt.sourceInformationMarkerStart($composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
-                ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-                int i2 = ((6 >> 6) & 112) | 6;
-                ComposerKt.sourceInformationMarkerStart($composer, 1992602868, "C37@1218L24,36@1183L170,42@1407L24,41@1366L258:MainActivity.kt#vyvp3i");
-                TextFieldKt.TextField(TextFieldStateKt.m1440rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m830padding3ABfNKs(Modifier.Companion, Dp.m8394constructorimpl(4)), false, false, null, null, ComposableSingletons$MainActivityKt.INSTANCE.m10512getLambda2$app_debug(), null, null, null, null, null, null, false, null, null, null, null, null, null, null, null, null, null, null, $composer, 1572912, 0, 0, 33554364);
-                SecureTextFieldKt.m3241SecureTextFieldXvU6IwQ(TextFieldStateKt.m1440rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m830padding3ABfNKs(Modifier.Companion, Dp.m8394constructorimpl(4)), false, null, null, ComposableSingletons$MainActivityKt.INSTANCE.m10513getLambda3$app_debug(), null, null, null, null, null, null, false, null, TextObfuscationMode.Companion.m1459getVisiblevTwcZD0(), (char) 0, null, null, null, null, null, null, null, $composer, 196656, 0, 0, 8372188);
-                ComposerKt.sourceInformationMarkerEnd($composer);
-                ComposerKt.sourceInformationMarkerEnd($composer);
-                $composer.endNode();
-                ComposerKt.sourceInformationMarkerEnd($composer);
-                ComposerKt.sourceInformationMarkerEnd($composer);
-                ComposerKt.sourceInformationMarkerEnd($composer);
-                return;
+    /* JADX INFO: renamed from: getLambda$-1319428164$app, reason: not valid java name */
+    public final Function3<TextFieldLabelScope, Composer, Integer, Unit> m10577getLambda$1319428164$app() {
+        return f53lambda$1319428164;
+    }
+
+    /* JADX INFO: renamed from: getLambda$-1506819857$app, reason: not valid java name */
+    public final Function2<Composer, Integer, Unit> m10578getLambda$1506819857$app() {
+        return f54lambda$1506819857;
+    }
+
+    public final Function2<Composer, Integer, Unit> getLambda$1863042791$app() {
+        return lambda$1863042791;
+    }
+
+    public final Function3<TextFieldLabelScope, Composer, Integer, Unit> getLambda$779791506$app() {
+        return lambda$779791506;
+    }
+
+    static final Unit lambda_1863042791$lambda$0(Composer $composer, int $changed) {
+        ComposerKt.sourceInformation($composer, "C26@1032L12:MainActivity.kt#t06a1x");
+        if (!$composer.shouldExecute(($changed & 3) != 2, $changed & 1)) {
+            $composer.skipToGroupEnd();
+        } else {
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventStart(1863042791, $changed, -1, "org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt.lambda$1863042791.<anonymous> (MainActivity.kt:26)");
             }
+            MainActivityKt.MainScreen($composer, 0);
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventEnd();
+            }
+        }
+        return Unit.INSTANCE;
+    }
+
+    static final Unit lambda__1506819857$lambda$0(Composer $composer, int $changed) {
+        Function0<ComposeUiNode> function0;
+        ComposerKt.sourceInformation($composer, "C35@1129L519:MainActivity.kt#t06a1x");
+        if (!$composer.shouldExecute(($changed & 3) != 2, $changed & 1)) {
+            $composer.skipToGroupEnd();
+        } else {
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventStart(-1506819857, $changed, -1, "org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt.lambda$-1506819857.<anonymous> (MainActivity.kt:35)");
+            }
+            Modifier modifierM1091paddingVpY3zN4$default = PaddingKt.m1091paddingVpY3zN4$default(Modifier.INSTANCE, 0.0f, Dp.m8397constructorimpl(16), 1, null);
+            ComposerKt.sourceInformationMarkerStart($composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
+            MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.INSTANCE.getStart(), $composer, ((6 >> 3) & 14) | ((6 >> 3) & 112));
+            ComposerKt.sourceInformationMarkerStart($composer, -1159599143, "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh");
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode($composer, 0));
+            CompositionLocalMap currentCompositionLocalMap = $composer.getCurrentCompositionLocalMap();
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier($composer, modifierM1091paddingVpY3zN4$default);
+            Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
+            int i = ((((6 << 3) & 112) << 6) & 896) | 6;
+            ComposerKt.sourceInformationMarkerStart($composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)410@16216L9:Composables.kt#9igjgp");
+            if (!($composer.getApplier() instanceof Applier)) {
+                ComposablesKt.invalidApplier();
+            }
+            $composer.startReusableNode();
+            if ($composer.getInserting()) {
+                function0 = constructor;
+                $composer.createNode(function0);
+            } else {
+                function0 = constructor;
+                $composer.useNode();
+            }
+            Composer composerM4601constructorimpl = Updater.m4601constructorimpl($composer);
+            Updater.m4609setimpl(composerM4601constructorimpl, measurePolicyColumnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4609setimpl(composerM4601constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4609setimpl(composerM4601constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4607reconcileimpl(composerM4601constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4609setimpl(composerM4601constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            int i2 = (i >> 6) & 14;
+            ComposerKt.sourceInformationMarkerStart($composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
+            ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
+            int i3 = ((6 >> 6) & 112) | 6;
+            ComposerKt.sourceInformationMarkerStart($composer, 655757649, "C37@1232L24,36@1197L170,42@1421L24,41@1380L258:MainActivity.kt#t06a1x");
+            TextFieldKt.TextField(TextFieldStateKt.m1832rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m1089padding3ABfNKs(Modifier.INSTANCE, Dp.m8397constructorimpl(4)), false, false, null, null, f53lambda$1319428164, null, null, null, null, null, null, false, null, null, null, null, null, null, null, null, null, null, null, $composer, 1572912, 0, 0, 33554364);
+            SecureTextFieldKt.m3052SecureTextFieldXvU6IwQ(TextFieldStateKt.m1832rememberTextFieldStateLepunE(null, 0L, $composer, 0, 3), PaddingKt.m1089padding3ABfNKs(Modifier.INSTANCE, Dp.m8397constructorimpl(4)), false, null, null, lambda$779791506, null, null, null, null, null, null, false, null, TextObfuscationMode.INSTANCE.m1852getVisiblevTwcZD0(), (char) 0, null, null, null, null, null, null, null, $composer, 196656, 0, 0, 8372188);
+            ComposerKt.sourceInformationMarkerEnd($composer);
+            ComposerKt.sourceInformationMarkerEnd($composer);
+            $composer.endNode();
+            ComposerKt.sourceInformationMarkerEnd($composer);
+            ComposerKt.sourceInformationMarkerEnd($composer);
+            ComposerKt.sourceInformationMarkerEnd($composer);
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventEnd();
+            }
+        }
+        return Unit.INSTANCE;
+    }
+
+    static final Unit lambda__1319428164$lambda$0(TextFieldLabelScope TextField, Composer $composer, int $changed) {
+        Intrinsics.checkNotNullParameter(TextField, "$this$TextField");
+        ComposerKt.sourceInformation($composer, "C38@1284L16:MainActivity.kt#t06a1x");
+        if ($composer.shouldExecute(($changed & 17) != 16, $changed & 1)) {
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventStart(-1319428164, $changed, -1, "org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt.lambda$-1319428164.<anonymous> (MainActivity.kt:38)");
+            }
+            TextKt.m3325TextNvy7gAk("Username", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, $composer, 6, 0, 262142);
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventEnd();
+            }
+        } else {
             $composer.skipToGroupEnd();
         }
-    });
-
-    /* renamed from: getLambda-1$app_debug, reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m10511getLambda1$app_debug() {
-        return f60lambda1;
+        return Unit.INSTANCE;
     }
 
-    /* renamed from: getLambda-2$app_debug, reason: not valid java name */
-    public final Function3<TextFieldLabelScope, Composer, Integer, Unit> m10512getLambda2$app_debug() {
-        return f61lambda2;
-    }
-
-    /* renamed from: getLambda-3$app_debug, reason: not valid java name */
-    public final Function3<TextFieldLabelScope, Composer, Integer, Unit> m10513getLambda3$app_debug() {
-        return f62lambda3;
-    }
-
-    /* renamed from: getLambda-4$app_debug, reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m10514getLambda4$app_debug() {
-        return f63lambda4;
+    static final Unit lambda_779791506$lambda$0(TextFieldLabelScope SecureTextField, Composer $composer, int $changed) {
+        Intrinsics.checkNotNullParameter(SecureTextField, "$this$SecureTextField");
+        ComposerKt.sourceInformation($composer, "C45@1591L30:MainActivity.kt#t06a1x");
+        if ($composer.shouldExecute(($changed & 17) != 16, $changed & 1)) {
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventStart(779791506, $changed, -1, "org.owasp.mastestapp.mastgdemo0079.ComposableSingletons$MainActivityKt.lambda$779791506.<anonymous> (MainActivity.kt:45)");
+            }
+            TextKt.m3325TextNvy7gAk("Visible Password Field", null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, $composer, 6, 0, 262142);
+            if (ComposerKt.isTraceInProgress()) {
+                ComposerKt.traceEventEnd();
+            }
+        } else {
+            $composer.skipToGroupEnd();
+        }
+        return Unit.INSTANCE;
     }
 }

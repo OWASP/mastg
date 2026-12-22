@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-strictmode",
+    "path": "MastgTest_reversed.java",
+    "lines": "29",
+    "message": "[MASVS-RESILIENCE] Detected usage of StrictMode",
+    "code": [
+      "StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder().detectLeakedClosableObjects().penaltyLog().build());"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "rule": "mastg-android-biometric-no-confirmation-required",
+    "path": "../MASTG-DEMO-0090/MastgTest_reversed.java",
+    "lines": "91",
+    "message": "[MASVS-AUTH-3] BiometricPrompt allows authentication without explicit user confirmation. For sensitive operations, consider using setConfirmationRequired(true).",
+    "code": [
+      "final BiometricPrompt prompt1 = new BiometricPrompt.Builder(this.context).setTitle(\"Test 1: No CryptoObject\").setSubtitle(\"Insecure: No cryptographic binding\").setDescription(\"Secret returned directly without CryptoObject protection\").setAllowedAuthenticators(32783).setConfirmationRequired(false).build();"
+    ]
+  }
+]
