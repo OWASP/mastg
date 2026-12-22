@@ -39,7 +39,7 @@ The test case fails because:
 - `CAMERA` (line 14 of the reversed manifest) is never revoked, although the app only uses it once in `scanPairingCode` (line 72). There's no code finding for it because the call is missing.
 - The app opens the auto-reset setting (line 85) without a feature that runs in the background.
 
-You can confirm this on a device using @MASTG-TOOL-0004. Tap **Start**, stop the app (for example, `adb shell am force-stop org.owasp.mastestapp`), and check the grants. Location is revoked, but `CAMERA` is still granted. The system marks self-revoked permissions as `ONE_TIME`:
+You can confirm this on a device using @MASTG-TOOL-0004. Tap **Start**, grant the permissions, and tap **Start** again. Then stop the app (for example, `adb shell am force-stop org.owasp.mastestapp`) and check the grants. Location is revoked, but `CAMERA` is still granted. The system marks self-revoked permissions as `ONE_TIME`:
 
 ```shell
 adb shell dumpsys package org.owasp.mastestapp | grep -E "(CAMERA|_LOCATION): granted"
