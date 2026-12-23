@@ -30,7 +30,6 @@ Layer several techniques to maximize detection coverage:
 - **GOT/PLT verification**: Verify that Global Offset Table entries point to addresses within their expected libraries.
 - **Function prologue inspection**: Compare the first bytes of security-critical functions against their expected values to detect trampoline patterns (e.g., `LDR X16, .+8; BR X16` on ARM64).
 - **ART method verification**: Use JNI's `FromReflectedMethod` to confirm that Java method entry points fall within legitimate regions (OAT file, interpreter, or JIT code cache).
-- **Network-based checks**: Probe for D-Bus responses on open ports to reveal frida-server even when renamed.
 
 ## Deterrent Controls
 
