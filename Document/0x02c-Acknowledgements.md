@@ -120,3 +120,18 @@ A special highlight was Guardsquare's significant contributions during the **OWA
 - Peer reviews and actionable feedback to maintain MASTG quality.
 
 A special highlight was vulnit's significant contributions during the **OWASP MASTG v2 port**, where their team tirelessly worked on porting tests and demos, ensuring a smooth transition to the new version right on time for the official announcement at the MAScon Vienna 2026 conference.
+
+### Redguard
+
+<img src="Images/Other/redguard-logo.png" style="width: 50%; border-radius: 5px; background: #fff; padding: 12px 16px; box-sizing: border-box;" />
+
+**We'd like to thank [Redguard](https://www.redguard.ch) for its outstanding contributions to the OWASP MAS project, culminating in achieving MAS Advocate status in 2026.** [Read more about their achievement here.](https://mas.owasp.org/news/2026/12/21/new-advocate-redguard/)
+
+**High-impact Contributions:**
+
+- Active participation in the MAS Task Force since 2025, including monthly calls and proactive follow-ups.
+- Pull requests and in-depth reviews across the MASTG, including knowledge articles, tests, demos, and best practices.
+- Review of 17 weaknesses ahead of the MASWE v1.0.0 release.
+- Development of @MASTG-TOOL-0145 (frooky), now the standard for dynamic MASTG demos, and the frida-test unit testing framework for Frida scripts.
+
+A special highlight is Redguard's work on **frooky**, which started as a Frida base script for the MASTG demos and grew into its own project, bringing structured input and output to dynamic analysis with Frida. Redguard presented it at MAScon Vienna 2026 and MAScon Berlin 2026.
