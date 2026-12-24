@@ -1,26 +1,38 @@
 [
   {
-    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "javaClass": "android.security.keystore.KeyProtection.Builder",
     "method": "setBlockModes",
-    "argsIn": [{ "value": ["ECB"] }],
-    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@45392bf" }
+    "argsIn": [{ "type": "java.lang.String[]", "value": ["ECB"] }],
+    "returnValue": {
+      "type": "android.security.keystore.KeyProtection.Builder",
+      "value": { "mBlockModes": ["ECB"], "mRandomizedEncryptionRequired": true }
+    }
   },
   {
-    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "javaClass": "android.security.keystore.KeyProtection.Builder",
     "method": "setBlockModes",
-    "argsIn": [{ "value": ["ECB"] }],
-    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@d222cea" }
+    "argsIn": [{ "type": "java.lang.String[]", "value": ["ECB"] }],
+    "returnValue": {
+      "type": "android.security.keystore.KeyProtection.Builder",
+      "value": { "mBlockModes": ["ECB"], "mRandomizedEncryptionRequired": true }
+    }
   },
   {
-    "javaClass": "android.security.keystore.KeyProtection$Builder",
+    "javaClass": "android.security.keystore.KeyProtection.Builder",
     "method": "setRandomizedEncryptionRequired",
-    "argsIn": [{ "value": false }],
-    "returnValue": { "value": "android.security.keystore.KeyProtection$Builder@d222cea" }
+    "argsIn": [{ "type": "boolean", "value": false }],
+    "returnValue": {
+      "type": "android.security.keystore.KeyProtection.Builder",
+      "value": { "mBlockModes": ["ECB"], "mRandomizedEncryptionRequired": false }
+    }
   },
   {
-    "javaClass": "android.security.keystore.KeyGenParameterSpec$Builder",
+    "javaClass": "android.security.keystore.KeyGenParameterSpec.Builder",
     "method": "setBlockModes",
-    "argsIn": [{ "value": ["ECB"] }],
-    "returnValue": { "value": "android.security.keystore.KeyGenParameterSpec$Builder@76bc151" }
+    "argsIn": [{ "type": "java.lang.String[]", "value": ["ECB"] }],
+    "returnValue": {
+      "type": "android.security.keystore.KeyGenParameterSpec.Builder",
+      "value": { "mBlockModes": ["ECB"], "mRandomizedEncryptionRequired": true }
+    }
   }
 ]

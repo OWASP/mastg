@@ -1,27 +1,26 @@
 metadata:
-  name: "MASTG-DEMO-0060: EncryptedSharedPreferences Sensitive Data Storage"
+  id: MASTG-DEMO-0060
+  name: EncryptedSharedPreferences Sensitive Data Storage
   platform: Android
 
-decoderSettings:
-  maxItems: 500 # Long enough to show the secrets and their encrypted counterparts in full
+types:
+  # Each put method returns the editor. Show only its class instead of all values written so far.
+  android.content.SharedPreferences.Editor: { decoder: hashCode }
 
 hookCollections:
   # What the app passes to EncryptedSharedPreferences (plaintext)
   - javaClass: androidx.security.crypto.EncryptedSharedPreferences.Editor
     hooks:
-      # Matches putString and putStringSet
-      - method: putString*
-        overloads:
-          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
-          - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
+      - method: putString
+        params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+      - method: putStringSet
+        params: [[ java.lang.String, key ], [ java.util.Set, values ]]
 
   # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
   - javaClass: android.app.SharedPreferencesImpl.EditorImpl
-    hookSettings:
-      callerFilter:
-        - androidx.security.crypto.EncryptedSharedPreferences.Editor
+    settings:
+      callerFilter: { startsWith: androidx.security.crypto.EncryptedSharedPreferences.Editor. }
     hooks:
       # Encrypted string sets are written with putString too
       - method: putString
-        overloads:
-          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+        params: [[ java.lang.String, key ], [ java.lang.String, value ]]

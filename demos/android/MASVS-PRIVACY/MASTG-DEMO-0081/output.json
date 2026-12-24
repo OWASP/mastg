@@ -3,11 +3,12 @@
     "javaClass": "com.google.firebase.analytics.FirebaseAnalytics",
     "method": "logEvent",
     "argsIn": [
-      { "value": "user_blood_type" },
+      { "type": "java.lang.String", "value": "user_blood_type" },
       {
+        "type": "android.os.Bundle",
         "value": {
           "blood_type": { "type": "java.lang.String", "value": "A+" },
-          "user_id": { "type": "java.lang.String", "value": "41338195" }
+          "user_id": { "type": "java.lang.String", "value": "93388129" }
         }
       }
     ]

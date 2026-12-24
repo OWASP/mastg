@@ -1,5 +1,6 @@
 metadata:
-  name: "MASTG-DEMO-0081: Sensitive User Data Sent to Firebase Analytics"
+  id: MASTG-DEMO-0081
+  name: Sensitive User Data Sent to Firebase Analytics
   platform: Android
 
 hookCollections:

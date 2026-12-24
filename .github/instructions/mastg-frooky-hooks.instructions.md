@@ -8,7 +8,7 @@ This guide defines how to write and use Frooky hook files in MASTG demos. Frooky
 ### Version Requirements
 
 - Python 3.12 or later
-- A Frooky version newer than 0.9.0, installed as described in @MASTG-TOOL-0145
+- Frooky 0.13.0b2 or later, installed as described in @MASTG-TOOL-0145
 - Frida server 17 or later running on the target device
 
 ### Location and naming
@@ -31,7 +31,7 @@ frooky -U -f org.owasp.mastestapp --minimal --format json hooks.yaml
 ```
 
 - `--minimal` writes only the essential fields of each event: the hooked method, its arguments, return value, exception, and stack trace.
-- `--format json` writes one readable JSON array instead of one event per line.
+- `--format json` writes one readable JSON array to `output.json` instead of one event per line to `output.ndjson`.
 
 ### Hook file format
 
@@ -41,7 +41,8 @@ The short form lists only the method names and hooks all their overloads:
 
 ```yaml
 metadata:
-  name: "MASTG-DEMO-0081: Sensitive User Data Sent to Firebase Analytics"
+  id: MASTG-DEMO-0081
+  name: Sensitive User Data Sent to Firebase Analytics
   platform: Android
 
 hookCollections:
@@ -50,66 +51,69 @@ hookCollections:
       - logEvent
 ```
 
-The expanded form selects specific overloads, names their parameters, and adds settings:
+The expanded form selects a specific overload, names its parameters, and adds settings:
 
 ```yaml
 metadata:
-  name: "MASTG-DEMO-0088: Runtime Detection of Root Detection Mechanisms"
+  id: MASTG-DEMO-0088
+  name: Runtime Detection of Root Detection Mechanisms
   platform: Android
 
-hookSettings:
+settings:
   javaStackTrace: true # Shows which root check made the call
-  maxStackFrames: 3
-  callerFilter:
-    - org.owasp.mastestapp.MastgTest
+  maxStackFrames: 2
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest. }
 
 hookCollections:
   - javaClass: java.io.File
     hooks:
       - method: $init
-        overloads:
-          - params:
-              - [ java.lang.String, pathname ]
+        params: [[ java.lang.String, pathname ]]
 ```
 
 Key fields:
 
-- `metadata`: Describes the hook file. Set `name` to the demo ID and title, and `platform` to `Android` or `iOS`.
+- `metadata`: Describes the hook file. Set `id` to the demo ID, `name` to the demo title, and `platform` to `Android` or `iOS`.
 - `hookCollections`: List of classes to hook.
-    - `javaClass`: Fully qualified class name. Write nested classes as in Java (for example, `android.security.keystore.KeyGenParameterSpec.Builder`). `*` matches within a package segment. Names with a `*` need `$` before nested classes (for example, `android.security.keystore.Key*$Builder`).
+    - `javaClass`: Fully qualified class name. Write nested classes as in Java (for example, `android.security.keystore.KeyGenParameterSpec.Builder`). `*` matches within a package segment (for example, `android.security.keystore.Key*.Builder`).
     - `hooks`: List of methods to intercept, each either a method name or an entry with `method`. Use `$init` for constructors. `*` matches any characters (for example, `putString*`).
-        - `overloads`: Optional list of overloads to hook. Each has a `params` list whose types must match the signature exactly. Write a parameter as `type`, `[type, name]`, or `[type, name, {settings}]`. Write types as in Java, with full class names and without type arguments (for example, `java.util.Set`), and quote array types (for example, `"byte[]"`).
-- `hookSettings`: Optional settings for capturing calls. Set them for the whole file, a hook collection, or a single hook.
-    - `javaStackTrace`: Captures the Java stack trace. Off by default.
+        - `params`: Optional list of parameters. It selects the overload whose parameter types match exactly. For several overloads, write one entry with the same `method` for each. Write a parameter as `type`, `[type, name]`, or `[type, name, {settings}]`. Write types as in Java, with full class names and without type arguments (for example, `java.util.Set`), and quote array types (for example, `"byte[]"`).
+        - `returns`: Optional settings for the return value (for example, `returns: { decoder: hex }`).
+- `settings`: Optional settings. Set them for the whole file, a hook collection, or a single hook. The closest level wins.
+    - `javaStackTrace`: Captures the Java stack trace, starting with the caller of the hooked method. Off by default.
     - `maxStackFrames`: Maximum number of stack frames to capture. The default is 5.
-    - `callerFilter`: List of callers to capture. For Java hooks, only calls with a `<class>.<method>` on the Java stack that contains one of the entries are captured. Entries are regular expressions, but a plain name is usually enough (for example, `org.owasp.mastestapp.MastgTest`). Write nested classes as in `javaClass` (for example, `androidx.security.crypto.EncryptedSharedPreferences.Editor`), and don't escape the dots before them.
-- `decoderSettings`: Optional settings for decoding values. Set them at the same levels as `hookSettings`, or for a single parameter.
-    - `maxItems`: Maximum number of items to decode. The default is 100. Increase it if values are cut off in the output.
-    - `decoder`: Decoder to use, for example `string`, `hex`, `base64`, or `constants`, which shows constant names instead of numbers.
+    - `callerFilter`: Captures only calls with a matching `<class>.<method>` on the Java stack. It takes one condition: `equals`, `startsWith`, `contains`, `matches` (a regular expression), or `not`. End a class or package with a dot (for example, `{ startsWith: org.owasp.mastestapp.MastgTest. }`), because `startsWith` otherwise also matches longer names.
+    - `maxLength`: Maximum number of characters of a text or bytes of a buffer. The default is 1000.
+    - `maxItems`: Maximum number of elements of a list or map. The default is 100.
+- Settings of a single parameter or return value:
+    - `decoder`: How to show the value. Most values don't need one. Useful decoders are `string`, `hex`, `base64`, `{ constant: { fields: "*_MODE" } }`, which shows the name of a constant of the hooked class instead of its number, `bitmask`, which does the same for combined flags, and `{ fields: [name] }`, which shows only the named fields of an object.
+    - `argFilter` (parameters) and `returnFilter` (return values): Capture only calls with a matching value (for example, `{ argFilter: { startsWith: /data/ } }`).
+- `types`: Optional decoders for all values of a class, its subclasses, and the classes that implement it (for example, `android.content.SharedPreferences.Editor: { decoder: hashCode }`, which shows only the class of the object). Use it for objects that add noise to the output.
 
 Native functions are hooked with `module` and `symbol` instead of `javaClass` and `method`. See the Frooky documentation linked in @MASTG-TOOL-0145 for native hooks and all other options.
 
 ### Output format
 
-Frooky writes the captured events to `output.json` by default. With the options above, the file contains one JSON array with all events:
+With the options above, Frooky writes one JSON array with all events to `output.json`:
 
 ```json
 [
   {
     "javaClass": "org.owasp.mastestapp.MastgTest",
     "method": "receiveString",
-    "argsIn": [{ "name": "receivedString", "value": "Hello" }],
-    "returnValue": { "value": "Hello" }
+    "argsIn": [{ "type": "java.lang.String", "name": "receivedString", "value": "Hello" }],
+    "returnValue": { "type": "java.lang.String", "value": "Hello" }
   }
 ]
 ```
 
-Scripts that process the output (for example, `evaluate.sh`) must read it as an array, such as `jq '.[].method' output.json`. Without `--format json`, Frooky writes JSON Lines (NDJSON) instead.
+Scripts that process the output (for example, `evaluate.sh`) must read it as an array, such as `jq '.[].method' output.json`. Without `--format json`, Frooky writes JSON Lines (NDJSON) to `output.ndjson`. Without `--minimal`, the file also contains records about the session, so select the events with `select(.type == "call")`.
 
 ### Best practices
 
 - Keep hook files focused on the specific APIs relevant to the demo.
-- Start with the short form. Use `overloads` only to select specific overloads, name parameters, or set parameter-specific settings.
+- Start with the short form. Use `params` only to select a specific overload, name parameters, or set parameter-specific settings.
+- Validate the hook file with `frooky --validate hooks.yaml`. This doesn't need a device or app.
 - Name the parameters when this makes the output easier to understand.
 - Enable `javaStackTrace` only when the demo needs to show where in the app a method is called, and keep `maxStackFrames` low.
 - Use `callerFilter` to exclude calls that don't originate from the code relevant to the demo.
@@ -122,4 +126,4 @@ Scripts that process the output (for example, `evaluate.sh`) must read it as an 
 - Use `-n` for attach mode when the app is already running.
 - Use `-e` to print the captured events to the terminal, and `-vv` to show debug logs.
 - Check that the class names, method names, and parameter types in `hooks.yaml` match the target app's actual implementation. Frooky reports hooks that it can't find.
-- If frooky rejects the hook file or an option such as `--minimal`, check that `frooky --version` reports a version newer than 0.9.0.
+- If frooky rejects the hook file or an option such as `--minimal`, check that `frooky --version` reports 0.13.0b2 or later, and run `frooky --validate hooks.yaml` to see which key is invalid.

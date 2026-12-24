@@ -1,25 +1,25 @@
 
-   ___    ____                                Frooky v0.9.1.dev1+g0a7135b68
+   ___    ____                                Frooky v0.13.0b2
   / __\  / _  |    _     _    _  _   _   _    
- / _\   | (_) |  / _ \ / _ \ | / /  | | | |   Frida host:   v17.32.1
-/ /     / / | | | (_) | (_) ||  <   | |_| |   Frida device: v17.32.1
-\/     /_/  |_|  \___/ \___/ |_|\_\  \__, |   Frida agent:  v17.32.1
+ / _\   | (_) |  / _ \ / _ \ | / /  | | | |   Frida host:   v17.32.3
+/ /     / / | | | (_) | (_) ||  <   | |_| |   Frida device: v17.32.3
+\/     /_/  |_|  \___/ \___/ |_|\_\  \__, |   Frida agent:  v17.32.3
                                      |___/    
                                               Device:  Android Emulator 5554 (emulator-5554)
   .------.      .-------.      .------.       Target:  org.owasp.mastestapp (spawned)
   | YAML |----->| FRIDA |----->| JSON |       Output:  output.json
   '------'      '-------'      '------'       Runtime: QuickJS
                                               
-                                              Keys:    ^C stop
+                                              Keys:    R reload  S stats  E events  ^C stop
 
-13:12:19  INFO   Agent init: Android (linux/x64), pid 20364, Frida 17.32.1
-13:12:19  INFO   Parsed hooks.yaml: 1 Java hook, 1 to resolve
-13:12:19  INFO   Resolving 1 Java hook in 1 class (hooks.yaml)
-13:12:19  INFO   Hooked javax.crypto.Cipher.doFinal([B) (hooks.yaml)
-13:12:19  INFO   Loaded hooks.yaml: 1 new; hooked 1 method
-13:12:20  INFO   targetReady: the app's code is loaded and about to run, installing the hooks that waited for it
-13:12:20  INFO   Hooks ready: 1 hooked
-13:12:20  INFO   The app tries to end itself: kill(20364, SIGKILL)
+12:25:45  INFO   Agent init: Android (linux/x64), pid 7838, Frida 17.32.3
+12:25:45  INFO   Parsed hooks.yaml: 1 Java hook, 1 to resolve
+12:25:45  INFO   Resolving 1 Java hook in 1 class (hooks.yaml)
+12:25:45  INFO   Hooked javax.crypto.Cipher.doFinal(byte[]) (hooks.yaml)
+12:25:45  INFO   Loaded hooks.yaml: 1 new; hooked 1 method
+12:25:45  INFO   targetReady: the app's code is loaded and about to run, installing the hooks that waited for it
+12:25:45  INFO   Hooks ready: 1 hooked
+12:25:46  INFO   The app tries to end itself: kill(7838, SIGKILL)
                  Java stack trace:
                    android.os.Process.sendSignal (Process.java:-2)
                    android.os.Process.killProcess (Process.java:1377)
@@ -31,8 +31,8 @@
                    androidx.compose.runtime.internal.ComposableLambdaImpl.invoke (ComposableLambda.kt:52)
                    androidx.compose.ui.platform.ComposeView.Content (ComposeView.android.kt:615)
                    androidx.compose.ui.platform.AbstractComposeView.ensureCompositionCreated$lambda$0$0 (ComposeView.android.kt:335)
-13:12:20  INFO   Session detached: process-terminated (pid 20364), 1.1 s after spawn, 0.6 s after hooks ready
-13:12:20  INFO   No crash reported by Frida or the agent
+12:25:46  INFO   Session detached: process-terminated (pid 7838), 1.2 s after spawn, 0.6 s after hooks ready
+12:25:46  INFO   No crash reported by Frida or the agent
  # Hooks   1  │  Last Event Waiting for events...                            # Events       0  │  Event Rate     0/s  │  Running 00:01 
   Stopped: Process terminated
   If the app crashed, for the crash report run: adb logcat -d -b crash
@@ -40,4 +40,3 @@
   Hooks: 1 hooked
   Events captured: 0
   Output written to: output.json
-

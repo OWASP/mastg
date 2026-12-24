@@ -39,7 +39,7 @@ This sample encrypts and decrypts a sensitive API key using AES/GCM via the Andr
 The relevant lines of `output.txt` are:
 
 - `Hooks ready: 1 hooked`: `Cipher.doFinal(byte[])` was hooked before the app terminated.
-- `The app tries to end itself: kill(20364, SIGKILL)`: the app sent the kill signal to its own process. The stack trace shows that the call to `Process.killProcess()` comes from the constructor of `MastgTest` (`MastgTest.kt:22`).
+- `The app tries to end itself: kill(7838, SIGKILL)`: the app sent the kill signal to its own process. The stack trace shows that the call to `Process.killProcess()` comes from the constructor of `MastgTest` (`MastgTest.kt:22`).
 - `No crash reported by Frida or the agent`: the app wasn't terminated by a crash.
 - `Events captured: 0`: the hooked method was never called.
 

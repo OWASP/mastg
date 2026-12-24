@@ -2,10 +2,11 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/system/app/Superuser.apk" }],
+    "argsIn": [
+      { "type": "java.lang.String", "name": "pathname", "value": "/system/app/Superuser.apk" }
+    ],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -14,10 +15,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/sbin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/sbin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -26,10 +26,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/system/bin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/system/bin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -38,10 +37,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/system/xbin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/system/xbin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -50,10 +48,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/data/local/xbin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/data/local/xbin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -62,10 +59,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/data/local/bin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/data/local/bin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -74,10 +70,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/system/sd/xbin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/system/sd/xbin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -86,10 +81,11 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/system/bin/failsafe/su" }],
+    "argsIn": [
+      { "type": "java.lang.String", "name": "pathname", "value": "/system/bin/failsafe/su" }
+    ],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -98,10 +94,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/data/local/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/data/local/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -110,10 +105,9 @@
   {
     "javaClass": "java.io.File",
     "method": "$init",
-    "argsIn": [{ "name": "pathname", "value": "/su/bin/su" }],
+    "argsIn": [{ "type": "java.lang.String", "name": "pathname", "value": "/su/bin/su" }],
     "stackTrace": {
       "javaStackTrace": [
-        "java.io.File.<init> (File.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForSuBinary (MastgTest.kt:61)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:19)"
       ]
@@ -122,13 +116,13 @@
   {
     "javaClass": "java.lang.Runtime",
     "method": "exec",
-    "argsIn": [{ "name": "cmdarray", "value": ["which", "su"] }],
+    "argsIn": [{ "type": "java.lang.String[]", "name": "cmdarray", "value": ["which", "su"] }],
     "returnValue": {
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=16680, hasExited=false]" }
+      "type": "java.lang.Process",
+      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7505, hasExited=false]" }
     },
     "stackTrace": {
       "javaStackTrace": [
-        "java.lang.Runtime.exec (Runtime.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForWhichSu (MastgTest.kt:81)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:22)"
       ]
@@ -138,13 +132,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.noshufou.android.su" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.noshufou.android.su" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.noshufou.android.su",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -154,13 +147,16 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.noshufou.android.su.elite" },
-      { "name": "flags", "value": 0 }
+      {
+        "type": "java.lang.String",
+        "name": "packageName",
+        "value": "com.noshufou.android.su.elite"
+      },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.noshufou.android.su.elite",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -170,13 +166,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "eu.chainfire.supersu" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "eu.chainfire.supersu" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: eu.chainfire.supersu",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -186,13 +181,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.koushikdutta.superuser" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.koushikdutta.superuser" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.koushikdutta.superuser",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -202,13 +196,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.thirdparty.superuser" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.thirdparty.superuser" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.thirdparty.superuser",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -218,13 +211,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.yellowes.su" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.yellowes.su" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.yellowes.su",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -234,13 +226,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.topjohnwu.magisk" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.topjohnwu.magisk" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.topjohnwu.magisk",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -250,13 +241,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.kingroot.kinguser" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.kingroot.kinguser" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.kingroot.kinguser",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -266,13 +256,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.kingo.root" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.kingo.root" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.kingo.root",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -282,13 +271,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.smedialink.oneclickroot" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.smedialink.oneclickroot" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.smedialink.oneclickroot",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -298,13 +286,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.zhiqupk.root.global" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.zhiqupk.root.global" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.zhiqupk.root.global",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -314,13 +301,12 @@
     "javaClass": "android.app.ApplicationPackageManager",
     "method": "getPackageInfo",
     "argsIn": [
-      { "name": "packageName", "value": "com.alephzain.framaroot" },
-      { "name": "flags", "value": 0 }
+      { "type": "java.lang.String", "name": "packageName", "value": "com.alephzain.framaroot" },
+      { "type": "int", "name": "flags", "value": 0 }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.alephzain.framaroot",
     "stackTrace": {
       "javaStackTrace": [
-        "android.app.ApplicationPackageManager.getPackageInfo (ApplicationPackageManager.java:-2)",
         "org.owasp.mastestapp.MastgTest.checkForRootPackages (MastgTest.kt:133)",
         "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:25)"
       ]
@@ -329,13 +315,15 @@
   {
     "javaClass": "java.lang.Runtime",
     "method": "exec",
-    "argsIn": [{ "name": "cmdarray", "value": ["getprop", "ro.debuggable"] }],
+    "argsIn": [
+      { "type": "java.lang.String[]", "name": "cmdarray", "value": ["getprop", "ro.debuggable"] }
+    ],
     "returnValue": {
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=16682, hasExited=false]" }
+      "type": "java.lang.Process",
+      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7507, hasExited=false]" }
     },
     "stackTrace": {
       "javaStackTrace": [
-        "java.lang.Runtime.exec (Runtime.java:-2)",
         "org.owasp.mastestapp.MastgTest.getSystemProperty (MastgTest.kt:194)",
         "org.owasp.mastestapp.MastgTest.checkForDangerousProps (MastgTest.kt:178)"
       ]
@@ -344,13 +332,15 @@
   {
     "javaClass": "java.lang.Runtime",
     "method": "exec",
-    "argsIn": [{ "name": "cmdarray", "value": ["getprop", "ro.secure"] }],
+    "argsIn": [
+      { "type": "java.lang.String[]", "name": "cmdarray", "value": ["getprop", "ro.secure"] }
+    ],
     "returnValue": {
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=16683, hasExited=false]" }
+      "type": "java.lang.Process",
+      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7508, hasExited=false]" }
     },
     "stackTrace": {
       "javaStackTrace": [
-        "java.lang.Runtime.exec (Runtime.java:-2)",
         "org.owasp.mastestapp.MastgTest.getSystemProperty (MastgTest.kt:194)",
         "org.owasp.mastestapp.MastgTest.checkForDangerousProps (MastgTest.kt:178)"
       ]

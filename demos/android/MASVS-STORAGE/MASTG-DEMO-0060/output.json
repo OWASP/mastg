@@ -1,89 +1,119 @@
 [
   {
-    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "javaClass": "android.app.SharedPreferencesImpl.EditorImpl",
     "method": "putString",
     "argsIn": [
-      { "name": "key", "value": "AWIKS2skbZfA82whzVLSecBkf+D6Qo7lpk/LQarXEwNTFNXQ" },
       {
+        "type": "java.lang.String",
+        "name": "key",
+        "value": "ATNcdOeioLbhW25mFKdB9MO+76wfYwAQ5DfAHkfk9MWiNkaE"
+      },
+      {
+        "type": "java.lang.String",
         "name": "value",
-        "value": "AT/2RdEcN7uwXpWrV+OKuNqAC8HIImHTGSglnF8QKv41zZWX/yEvyXcPKcXXqrdv+tr4zLUXtUBI5XOuKQ=="
+        "value": "AQc70cJMcWEcA+2c0AoUghTlQCA1/m3uq23wElr2Lm88Lfi1cAenW25cGIkjYwSxd2T3K+JDKlzCMKD1hQ=="
       }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "android.app.SharedPreferencesImpl.EditorImpl",
-        "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
+        "value": "android.app.SharedPreferencesImpl.EditorImpl",
+        "hashCode": "5447f25"
       }
     }
   },
   {
-    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
+    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
     "method": "putString",
     "argsIn": [
-      { "name": "key", "value": "EncryptedAWSKey" },
-      { "name": "value", "value": "AKIAABCDEFGHIJKLMNOP" }
+      { "type": "java.lang.String", "name": "key", "value": "EncryptedAWSKey" },
+      { "type": "java.lang.String", "name": "value", "value": "AKIAABCDEFGHIJKLMNOP" }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
-        "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
+        "value": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
+        "hashCode": "88598fa"
       }
     }
   },
   {
-    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "javaClass": "android.app.SharedPreferencesImpl.EditorImpl",
     "method": "putString",
     "argsIn": [
-      { "name": "key", "value": "AWIKS2s8v4GexWPPh9ct1rSyTTjcZxESXex6bytgWRY=" },
       {
+        "type": "java.lang.String",
+        "name": "key",
+        "value": "ATNcdOenTuPXfl++w1mkgz/0WmUcKjOlRYA6EGqp3gw="
+      },
+      {
+        "type": "java.lang.String",
         "name": "value",
-        "value": "AT/2RdGoY9LY1Zsg5CcA+l2yYKRGReuKSpJiRjCFBFDKb5ykayYkuUhwZxjTbYaZIYHtCX4qYV7jQElIITmE/HAYPzsp4OamDq2O1HNVuQRY"
+        "value": "AQc70cJFZjPO4sTjuwEHG4jLP5g0fvD9vO8lhsKnIDX2cyQvpNQrY05KirJRWPRmzK/ESzdqSzSBBhbvLBuHLAxtzlxaOfY8lTOF6DBPKK2s"
       }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "android.app.SharedPreferencesImpl.EditorImpl",
-        "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
+        "value": "android.app.SharedPreferencesImpl.EditorImpl",
+        "hashCode": "5447f25"
       }
     }
   },
   {
-    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
+    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
     "method": "putString",
     "argsIn": [
-      { "name": "key", "value": "GitHubToken" },
-      { "name": "value", "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD" }
+      { "type": "java.lang.String", "name": "key", "value": "GitHubToken" },
+      {
+        "type": "java.lang.String",
+        "name": "value",
+        "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD"
+      }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
-        "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
+        "value": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
+        "hashCode": "88598fa"
       }
     }
   },
   {
-    "javaClass": "android.app.SharedPreferencesImpl$EditorImpl",
+    "javaClass": "android.app.SharedPreferencesImpl.EditorImpl",
     "method": "putString",
     "argsIn": [
-      { "name": "key", "value": "AWIKS2tXlSpvcGn3QXMD69eccgTU8BT4b30WiLg00C7NuA==" },
       {
+        "type": "java.lang.String",
+        "name": "key",
+        "value": "ATNcdOdJBoNBVtXUBWPvcLpyVsn5FFg98u0JLPwA4Lz8EQ=="
+      },
+      {
+        "type": "java.lang.String",
         "name": "value",
-        "value": "AT/2RdF1rEACYghPJNdkNOTiIgPUJfD82rBIuKOAWjs0BouXaq3e1N+7uOKTYrDBF4A4ytBEY+03xSSUyYKOxSmnKT0ZpUlbIFaulAVQ2PqrFuYKd+LmE58JZVzOyknsfWauOB3+LdoV2dNWPGj+H7NU1GQwMR9Z0JQxVxaIFgerWhp/6OKFTA3X1wLh7TTV1uE+Gy+FaHa/dcclLn+gm5O4+usjSvz7LiGkCFfVq2FBoR9HIZFNeatrtHECuw/kA5B4FEf9oCQ89I4aktUQivqH0o8/qS1BM7jHPzNJaEW5Bb1xRwZ/B7TJ4MeXpfca0Issl11B7e9cCVPqp5evH6aR1R8W4t4J543T59RDgF9boqA="
+        "value": "AQc70cIY2up9VkmKEmri4Fexz+fz7YV27kOgrQLrWRfDI5bAR2jHNxPsNIqw5KVddlSC9UBjjEA3CRro1FYqxlJH9qQnSrORIKcit5bhhEUNwwPr+hHG9rcgKuMicQCM4vYvCIdBqqRcsVV8JpSQI21rLlwRAUN6DznVJrf+6xuEzX3lRvTq3wciMJlrnVK3QTWDBc43/i7d4WGOcDsITFIe6LftcN0sNcJivC9xYHENkQNfLqBfNbNNEisNFZBsVqKdieIHGLc1amzXN6U86OZahwuaWL3x9O76saZolt8zThS480Uxa0BEctuuVVh+D5R0VAw7AaB35SPx++yxZuAsYaszOmb3Cd7nWfjR5KcpxaQ="
       }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "android.app.SharedPreferencesImpl.EditorImpl",
-        "value": "android.app.SharedPreferencesImpl$EditorImpl@53f0c52"
+        "value": "android.app.SharedPreferencesImpl.EditorImpl",
+        "hashCode": "5447f25"
       }
     }
   },
   {
-    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences$Editor",
+    "javaClass": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
     "method": "putStringSet",
     "argsIn": [
-      { "name": "key", "value": "preSharedKeys" },
+      { "type": "java.lang.String", "name": "key", "value": "preSharedKeys" },
       {
+        "type": "java.util.Set",
         "name": "values",
         "value": {
           "type": "java.util.HashSet",
@@ -101,9 +131,11 @@
       }
     ],
     "returnValue": {
+      "type": "android.content.SharedPreferences.Editor",
       "value": {
         "type": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
-        "value": "androidx.security.crypto.EncryptedSharedPreferences$Editor@b056b23"
+        "value": "androidx.security.crypto.EncryptedSharedPreferences.Editor",
+        "hashCode": "88598fa"
       }
     }
   }

@@ -1,36 +1,33 @@
 metadata:
-  name: "MASTG-DEMO-0059: SharedPreferences Sensitive Data Storage"
+  id: MASTG-DEMO-0059
+  name: SharedPreferences Sensitive Data Storage
   platform: Android
 
-decoderSettings:
-  maxItems: 200 # Long enough to show the stored secrets in full
+types:
+  # Each put method returns the editor. Show only its class instead of all values written so far.
+  android.content.SharedPreferences.Editor: { decoder: hashCode }
 
 hookCollections:
   - javaClass: android.app.SharedPreferencesImpl.EditorImpl
-    hookSettings:
+    settings:
       javaStackTrace: true # Shows where in the app the values are written
-      maxStackFrames: 2
+      maxStackFrames: 1
     hooks:
-      # Matches putString and putStringSet
-      - method: putString*
-        overloads:
-          - params: [[ java.lang.String, key ], [ java.lang.String, value ]]
-          - params: [[ java.lang.String, key ], [ java.util.Set, values ]]
+      - method: putString
+        params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+      - method: putStringSet
+        params: [[ java.lang.String, key ], [ java.util.Set, values ]]
 
   - javaClass: javax.crypto.Cipher
     hooks:
       - method: getInstance
-        overloads:
-          - params: [[ java.lang.String, transformation ]]
+        params: [[ java.lang.String, transformation ]]
       - method: init
-        overloads:
-          - params: [[ int, opmode, { decoder: constants } ], [ java.security.Key, key ]]
+        params: [[ int, opmode, { decoder: { constant: { fields: "*_MODE" } } } ], [ java.security.Key, key ]]
       - method: doFinal
-        overloads:
-          - params: [[ "byte[]", input ]]
+        params: [[ "byte[]", input ]]
 
   - javaClass: android.util.Base64
     hooks:
       - method: encodeToString
-        overloads:
-          - params: [[ "byte[]", input ], [ int, flags, { decoder: constants } ]]
+        params: [[ "byte[]", input ], [ int, flags, { decoder: bitmask } ]]
