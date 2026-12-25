@@ -3,10 +3,6 @@ metadata:
   name: Runtime Use of LAContext.evaluatePolicy
   platform: iOS
 
-settings:
-  nativeStackTrace: true
-  maxStackFrames: 5
-
 hookCollections:
   # Docs: https://developer.apple.com/documentation/localauthentication/lacontext/evaluatepolicy(_:localizedreason:reply:)?language=objc
   - objcClass: LAContext
@@ -16,3 +12,11 @@ hookCollections:
           - [LAPolicy, policy]
           - [NSString *, localizedReason]
           - [id, reply]
+
+  # Also hook Keychain access-control APIs to verify whether biometric Keychain protection is used
+  # Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)?language=objc
+  - module: Security
+    hooks:
+      - SecAccessControlCreateWithFlags
+      - SecItemAdd
+      - SecItemCopyMatching

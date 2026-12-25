@@ -27,8 +27,7 @@
         "libcore.io.IoBridge.open (IoBridge.java:560)",
         "java.io.FileOutputStream.<init> (FileOutputStream.java:259)",
         "java.io.FileOutputStream.<init> (FileOutputStream.java:208)",
-        "org.owasp.mastestapp.MastgTest.mastgTestApi (MastgTest.kt:26)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:16)"
+        "org.owasp.mastestapp.MastgTest.mastgTestApi (MastgTest.kt:26)"
       ]
     }
   },
@@ -48,7 +47,7 @@
         "type": "android.content.ContentValues",
         "name": "values",
         "value": {
-          "_display_name": { "type": "java.lang.String", "value": "secretFile2.txt" },
+          "_display_name": { "type": "java.lang.String", "value": "secretFile90.txt" },
           "mime_type": { "type": "java.lang.String", "value": "text/plain" },
           "relative_path": { "type": "java.lang.String", "value": "Download" }
         }
@@ -58,18 +57,11 @@
       "type": "android.net.Uri",
       "value": {
         "type": "android.net.Uri.HierarchicalUri",
-        "value": "content://media/external/downloads/22"
+        "value": "content://media/external/downloads/23"
       }
     },
     "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.mastgTestMediaStore (MastgTest.kt:44)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:17)",
-        "org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0$0 (MainActivity.kt:101)",
-        "org.owasp.mastestapp.MainActivityKt.$r8$lambda$9a4U_o6EWcT-F7a3Q1EuH4E0yQU (:0)",
-        "org.owasp.mastestapp.MainActivityKt$$ExternalSyntheticLambda4.run (D8$$SyntheticClass:0)",
-        "java.lang.Thread.run (Thread.java:1119)"
-      ]
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTestMediaStore (MastgTest.kt:44)"]
     }
   }
 ]

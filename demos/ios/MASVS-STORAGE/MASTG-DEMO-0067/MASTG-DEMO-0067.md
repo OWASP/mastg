@@ -26,7 +26,7 @@ The code snippet below shows sample code that writes files to storage at differe
 
 {{ output.json }}
 
-The output contains all calls to `open` / `openat` inside the app's data container outside `tmp/` and `Library/Caches/`, including the paths of the files being accessed, `openFlags`, and backtraces. In this case the app is writing a file named `secret.json` to multiple locations.
+The output contains all calls to `open` / `openat` inside the app's data container outside `tmp/` and `Library/Caches/`, including the paths of the files being accessed and `openFlags`. In this case the app is writing a file named `secret.json` to multiple locations.
 
 ## Evaluation
 

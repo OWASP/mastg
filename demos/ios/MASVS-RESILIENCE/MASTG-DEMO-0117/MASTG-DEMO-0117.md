@@ -35,7 +35,7 @@ This sample encrypts and decrypts a sensitive API key using CommonCrypto's `CCCr
 
 ## Observation
 
-The output contains two `CCCrypt` calls found at runtime. The encryption call reveals the sensitive API key as plaintext input, and the decryption call reveals the same API key as plaintext output. Backtraces are also provided to help identify the locations in the code.
+The output contains two `CCCrypt` calls found at runtime. The encryption call reveals the sensitive API key as plaintext input, and the decryption call reveals the same API key as plaintext output.
 
 {{ output.json }}
 

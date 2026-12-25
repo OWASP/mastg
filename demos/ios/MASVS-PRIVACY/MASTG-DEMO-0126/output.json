@@ -4,11 +4,10 @@
     "method": "requestWhenInUseAuthorization",
     "stackTrace": {
       "nativeStackTrace": [
-        "LocationCapture.init() (MASTestApp.debug.dylib:0x100b3517c)",
-        "@objc LocationCapture.init() (MASTestApp.debug.dylib:0x100b351c4)",
-        "LocationCapture.__allocating_init() (MASTestApp.debug.dylib:0x100b31980)",
-        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x100b316ec)",
-        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x100b3812c)"
+        "LocationCapture.init() (MASTestApp.debug.dylib:0x104c5117c)",
+        "@objc LocationCapture.init() (MASTestApp.debug.dylib:0x104c511c4)",
+        "LocationCapture.__allocating_init() (MASTestApp.debug.dylib:0x104c4d980)",
+        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x104c4d6ec)"
       ]
     }
   },
@@ -17,11 +16,10 @@
     "method": "startUpdatingLocation",
     "stackTrace": {
       "nativeStackTrace": [
-        "LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x100b35254)",
-        "@objc LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x100b353b4)",
+        "LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x104c51254)",
+        "@objc LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x104c513b4)",
         "-[CLLocationManager onClientEventAuthStatus:] (CoreLocation:0x1e23b8a8c)",
-        "0x31f3 (0x1e239a1f3) (CoreLocation:0x1e239a1f4)",
-        "-[CLSilo prepareAndRunBlock:] (LocationSupport:0x221543240)"
+        "0x31f3 (0x1e239a1f3) (CoreLocation:0x1e239a1f4)"
       ]
     }
   },
@@ -30,11 +28,10 @@
     "method": "stopUpdatingLocation",
     "stackTrace": {
       "nativeStackTrace": [
-        "LocationCapture.stop() (MASTestApp.debug.dylib:0x100b31e44)",
-        "closure #1 in closure #1 in static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x100b31af0)",
-        "thunk for @escaping @callee_guaranteed () -> () (MASTestApp.debug.dylib:0x100b341b8)",
-        "-[UIPresentationController transitionDidFinish:] (UIKitCore:0x1c3ecbd1c)",
-        "__77-[UIPresentationController runTransitionForCurrentStateAnimated:handoffData:]_block_invoke.125 (UIKitCore:0x1c3ecf970)"
+        "LocationCapture.stop() (MASTestApp.debug.dylib:0x104c4de44)",
+        "closure #1 in closure #1 in static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x104c4daf0)",
+        "thunk for @escaping @callee_guaranteed () -> () (MASTestApp.debug.dylib:0x104c501b8)",
+        "-[UIPresentationController transitionDidFinish:] (UIKitCore:0x1c3ecbd1c)"
       ]
     }
   }

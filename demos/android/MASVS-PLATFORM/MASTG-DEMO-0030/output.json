@@ -5,9 +5,7 @@
     "argsIn": [{ "type": "boolean", "value": true }],
     "stackTrace": {
       "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:29)",
-        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)",
-        "org.owasp.mastestapp.MainActivityWebViewKt.$r8$lambda$KujR4D0QZSZgP2elEecsalJDFWc (:0)"
+        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:29)"
       ]
     }
   },
@@ -17,9 +15,7 @@
     "argsIn": [{ "type": "boolean", "value": true }],
     "stackTrace": {
       "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:43)",
-        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)",
-        "org.owasp.mastestapp.MainActivityWebViewKt.$r8$lambda$KujR4D0QZSZgP2elEecsalJDFWc (:0)"
+        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:43)"
       ]
     }
   },
@@ -35,13 +31,7 @@
       { "type": "java.lang.String", "value": "text/html" },
       { "type": "java.lang.String", "value": "UTF-8" },
       { "type": "java.lang.String", "value": null }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:115)",
-        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)"
-      ]
-    }
+    ]
   },
   {
     "javaClass": "android.webkit.WebViewClient",
@@ -55,12 +45,10 @@
             "type": "com.android.webview.chromium.ContentSettingsAdapter",
             "value": {
               "getJavaScriptEnabled": true,
-              "getAllowFileAccess": false,
-              "getAllowFileAccessFromFileURLs": false,
-              "getAllowUniversalAccessFromFileURLs": true,
               "getAllowContentAccess": true,
-              "getMixedContentMode": 1,
-              "getSafeBrowsingEnabled": true
+              "getAllowUniversalAccessFromFileURLs": true,
+              "getAllowFileAccess": false,
+              "getAllowFileAccessFromFileURLs": false
             }
           }
         }

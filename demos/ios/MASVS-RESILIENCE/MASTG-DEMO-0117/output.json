@@ -12,7 +12,7 @@
         "value": "0x3031323334353637383961626364656630313233343536373839616263646566"
       },
       { "type": "size_t", "name": "keyLength", "value": 32 },
-      { "type": "const void *", "name": "iv", "value": "0x103694700" },
+      { "type": "const void *", "name": "iv", "value": "0x102294720" },
       {
         "type": "const void *",
         "name": "dataIn",
@@ -25,20 +25,11 @@
       {
         "type": "void *",
         "name": "dataOut",
-        "value": "0xe0ab968a6bd66bb1399369fd358bd311c2ddb6267f84fcce467d46c04e5a0d45f8a2b920724e438e838c6807915a8afc"
+        "value": "0xe1a037a383a351380f3208a4318821d112bed49638f1e4ba2713e15d93392c1817387d3f1050a46dee3338416e8e8294"
       },
       { "type": "size_t *", "name": "dataOutMoved", "value": 48 }
     ],
-    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261c1e4)",
-        "partial apply for closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d96c)",
-        "Data.withUnsafeBytes<A, B>(_:) (MASTestApp.debug.dylib:0x10261c828)",
-        "closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261bff0)",
-        "partial apply for closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d8e8)"
-      ]
-    }
+    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" }
   },
   {
     "module": "libcommonCrypto.dylib",
@@ -53,11 +44,11 @@
         "value": "0x3031323334353637383961626364656630313233343536373839616263646566"
       },
       { "type": "size_t", "name": "keyLength", "value": 32 },
-      { "type": "const void *", "name": "iv", "value": "0x103694700" },
+      { "type": "const void *", "name": "iv", "value": "0x102294720" },
       {
         "type": "const void *",
         "name": "dataIn",
-        "value": "0xe0ab968a6bd66bb1399369fd358bd311c2ddb6267f84fcce467d46c04e5a0d45f8a2b920724e438e838c6807915a8afc"
+        "value": "0xe1a037a383a351380f3208a4318821d112bed49638f1e4ba2713e15d93392c1817387d3f1050a46dee3338416e8e8294"
       },
       { "type": "size_t", "name": "dataInLength", "value": 48 },
       { "type": "size_t", "name": "dataOutAvailable", "value": 64 }
@@ -66,15 +57,6 @@
       { "type": "void *", "name": "dataOut", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" },
       { "type": "size_t *", "name": "dataOutMoved", "value": 38 }
     ],
-    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261c1e4)",
-        "partial apply for closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d96c)",
-        "Data.withUnsafeBytes<A, B>(_:) (MASTestApp.debug.dylib:0x10261c828)",
-        "closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261bff0)",
-        "partial apply for closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d8e8)"
-      ]
-    }
+    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" }
   }
 ]

@@ -4,12 +4,10 @@ metadata:
   platform: Android
 
 settings:
-  javaStackTrace: true
-  maxStackFrames: 2
   callerFilter: { startsWith: org.owasp.mastestapp. }
 
 types:
-  # AndroidKeyStoreRSAPrivateKey overrides toString()/hashCode() using the underlying KeyStore key ID
+  # AndroidKeyStoreRSAPrivateKey overrides toString() using the underlying KeyStore key ID
   java.security.PrivateKey: { decoder: string }
 
 hookCollections:

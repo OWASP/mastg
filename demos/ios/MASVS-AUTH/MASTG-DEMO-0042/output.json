@@ -16,17 +16,8 @@
       {
         "type": "id",
         "name": "reply",
-        "value": { "type": "NSBlock", "value": "NSBlock@12085021" }
+        "value": { "type": "NSBlock", "value": "NSBlock@11c60451" }
       }
-    ],
-    "stackTrace": {
-      "nativeStackTrace": [
-        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x100af14d0)",
-        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x100af5230)",
-        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)",
-        "specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)",
-        "ButtonAction.callAsFunction() (SwiftUI:0x1ca3e1868)"
-      ]
-    }
+    ]
   }
 ]

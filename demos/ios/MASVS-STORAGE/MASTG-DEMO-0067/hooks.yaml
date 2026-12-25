@@ -3,10 +3,6 @@ metadata:
   name: Runtime Tracking of Files Eligible for Backup
   platform: iOS
 
-settings:
-  nativeStackTrace: true
-  maxStackFrames: 8
-
 hookCollections:
   - module: libsystem_kernel.dylib
     hooks:

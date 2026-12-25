@@ -15,15 +15,6 @@
     "returnValue": {
       "type": "SecAccessControlRef",
       "value": "<SecAccessControlRef: ak;od(cpo(DeviceOwnerAuthentication));odel(true);oe(true)>"
-    },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "0x152f (0x152f) (:0x104531530)",
-        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x104534630)",
-        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)",
-        "specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)",
-        "ButtonAction.callAsFunction() (SwiftUI:0x1ca3e1868)"
-      ]
     }
   },
   {
@@ -34,26 +25,17 @@
         "type": "CFDictionaryRef",
         "name": "attributes",
         "value": {
-          "acct": { "type": "NSString", "value": "com.mastg.sectoken" },
-          "v_Data": { "type": "NSData", "value": "8767086b9f6f976g-a8df76" },
+          "class": { "type": "NSString", "value": "genp" },
           "accc": {
             "type": "NSObject",
             "value": "<SecAccessControlRef: ak;od(cpo(DeviceOwnerAuthentication));odel(true);oe(true)>"
           },
-          "class": { "type": "NSString", "value": "genp" }
+          "v_Data": { "type": "NSData", "value": "8767086b9f6f976g-a8df76" },
+          "acct": { "type": "NSString", "value": "com.mastg.sectoken" }
         }
       }
     ],
     "argsOut": [{ "type": "CFTypeRef *", "name": "result", "value": null }],
-    "returnValue": { "type": "OSStatus", "value": "errSecSuccess" },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "0x1853 (0x1853) (:0x104531854)",
-        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x104534630)",
-        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)",
-        "specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)",
-        "ButtonAction.callAsFunction() (SwiftUI:0x1ca3e1868)"
-      ]
-    }
+    "returnValue": { "type": "OSStatus", "value": "errSecSuccess" }
   }
 ]

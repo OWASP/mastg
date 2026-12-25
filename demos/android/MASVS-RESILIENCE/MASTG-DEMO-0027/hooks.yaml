@@ -4,8 +4,8 @@ metadata:
   platform: Android
 
 settings:
-  javaStackTrace: true
-  maxStackFrames: 2
+  javaStackTrace: true # Shows where in the app each device-security check is called
+  maxStackFrames: 1
   callerFilter: { startsWith: org.owasp.mastestapp. }
 
 hookCollections:

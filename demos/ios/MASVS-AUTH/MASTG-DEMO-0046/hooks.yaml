@@ -1,0 +1,11 @@
+metadata:
+  id: MASTG-DEMO-0046
+  name: Lack of kSecAccessControlBiometryCurrentSet Use at Runtime
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)?language=objc
+  - module: Security
+    hooks:
+      - SecAccessControlCreateWithFlags
+      - SecItemAdd

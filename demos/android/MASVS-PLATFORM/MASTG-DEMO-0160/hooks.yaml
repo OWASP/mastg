@@ -4,8 +4,8 @@ metadata:
   platform: Android
 
 settings:
-  javaStackTrace: true
-  maxStackFrames: 2
+  javaStackTrace: true # Identifies which view in MastgTest.kt called each setter
+  maxStackFrames: 1
   callerFilter: { startsWith: org.owasp.mastestapp. }
 
 hookCollections:

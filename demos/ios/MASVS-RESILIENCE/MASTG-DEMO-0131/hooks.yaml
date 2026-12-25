@@ -5,8 +5,8 @@ metadata:
 
 settings:
   callerFilter: { startsWith: MASTestApp }
-  nativeStackTrace: true
-  maxStackFrames: 5
+  nativeStackTrace: true # Shows which VirtualDeviceDetector check made each call
+  maxStackFrames: 1
 
 hookCollections:
   # Docs: https://developer.apple.com/documentation/metal/mtlcreatesystemdefaultdevice()?language=objc
@@ -29,4 +29,4 @@ hookCollections:
       - symbol: stat
         params:
           - [const char *, path, { argFilter: { equals: /usr/libexec/corelliumd } }]
-          - [struct stat *, buf, { direction: out }]
+        returns: [int, { errno: true }]

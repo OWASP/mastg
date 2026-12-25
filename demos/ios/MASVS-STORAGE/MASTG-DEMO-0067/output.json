@@ -6,7 +6,7 @@
       {
         "type": "const char *",
         "name": "path",
-        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/05E81EC7-70F8-4F74-AF3B-267504B3C37D/Documents/secret.json"
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Documents/secret.json"
       },
       { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
     ],
@@ -14,20 +14,8 @@
       "type": "int",
       "value": {
         "fd": 4,
-        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/05E81EC7-70F8-4F74-AF3B-267504B3C37D/Documents/secret.json"
+        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Documents/secret.json"
       }
-    },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "_NSOpenFileDescriptor_Protected (Foundation:0x1c0595970)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0b9cc74)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c092669c)",
-        "partial apply for specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0bb1ad4)",
-        "_SwiftURL.withUnsafeFileSystemRepresentation<A>(_:) (Foundation:0x1c0c39ae0)",
-        "protocol witness for _URLProtocol.withUnsafeFileSystemRepresentation<A>(_:) in conformance _SwiftURL (Foundation:0x1c0c404ac)",
-        "StringProtocol.write(to:atomically:encoding:) (Foundation:0x1c0bb07cc)",
-        "0x1753 (0x1753) (:0x10248d754)"
-      ]
     }
   },
   {
@@ -37,7 +25,7 @@
       {
         "type": "const char *",
         "name": "path",
-        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/05E81EC7-70F8-4F74-AF3B-267504B3C37D/Library/secret.json"
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/secret.json"
       },
       { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
     ],
@@ -45,20 +33,8 @@
       "type": "int",
       "value": {
         "fd": 4,
-        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/05E81EC7-70F8-4F74-AF3B-267504B3C37D/Library/secret.json"
+        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/secret.json"
       }
-    },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "_NSOpenFileDescriptor_Protected (Foundation:0x1c0595970)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0b9cc74)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c092669c)",
-        "partial apply for specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0bb1ad4)",
-        "_SwiftURL.withUnsafeFileSystemRepresentation<A>(_:) (Foundation:0x1c0c39ae0)",
-        "protocol witness for _URLProtocol.withUnsafeFileSystemRepresentation<A>(_:) in conformance _SwiftURL (Foundation:0x1c0c404ac)",
-        "StringProtocol.write(to:atomically:encoding:) (Foundation:0x1c0bb07cc)",
-        "0x1753 (0x1753) (:0x10248d754)"
-      ]
     }
   },
   {
@@ -68,7 +44,7 @@
       {
         "type": "const char *",
         "name": "path",
-        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/05E81EC7-70F8-4F74-AF3B-267504B3C37D/Library/Application Support/secret.json"
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/Application Support/secret.json"
       },
       { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
     ],
@@ -76,18 +52,6 @@
       "type": "int",
       "value": { "fd": -1, "path": null },
       "errno": { "number": 2, "name": "ENOENT", "message": "No such file or directory" }
-    },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "_NSOpenFileDescriptor_Protected (Foundation:0x1c0595970)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0b9cc74)",
-        "specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c092669c)",
-        "partial apply for specialized closure #1 in writeToFileNoAux<A>(path:buffer:options:attributes:reportProgress:) (Foundation:0x1c0bb1ad4)",
-        "_SwiftURL.withUnsafeFileSystemRepresentation<A>(_:) (Foundation:0x1c0c39ae0)",
-        "protocol witness for _URLProtocol.withUnsafeFileSystemRepresentation<A>(_:) in conformance _SwiftURL (Foundation:0x1c0c404ac)",
-        "StringProtocol.write(to:atomically:encoding:) (Foundation:0x1c0bb07cc)",
-        "0x1753 (0x1753) (:0x10248d754)"
-      ]
     }
   }
 ]

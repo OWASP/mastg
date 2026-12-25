@@ -1,2 +1,2 @@
 #!/bin/bash
-frooky -U -f org.owasp.mastestapp.MASTestApp-iOS --minimal --format json ../MASTG-DEMO-0044/hooks.yaml
+frooky -U -f org.owasp.mastestapp.MASTestApp-iOS --minimal --format json hooks.yaml

@@ -9,13 +9,7 @@
         "name": "purposes",
         "value": ["PURPOSE_DECRYPT", "PURPOSE_ENCRYPT", "PURPOSE_SIGN", "PURPOSE_VERIFY"]
       }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.generateKey (MastgTest.kt:97)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:41)"
-      ]
-    }
+    ]
   },
   {
     "javaClass": "javax.crypto.Cipher",
@@ -30,17 +24,11 @@
           "value": {
             "algorithm": "RSA",
             "format": "X.509",
-            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100d56a9caa8d48e64d4e93cfb44e3eb58723665ba732eadbe50680ec6486660490ca89076893fe5c51c9f2345ff017745ef5b8430ddc2a27365060e33d6755b1e770d8a9c71589744afcc493d6e2fa891ab661d09056656050ccd33df5a03a25efc1abf33306eff49d7531b727f869dd027a97524096fd8ae9d2a6f852d8c398bde58887ba1e9c5e641110e62cee860e729be17c0d567f5bcd12f37579f7c3b438ce9b7ff255ba4b8bcc4b086ca53a47a47388f1ef935767bc2fea40edbd858ddbf87affdcdd30e64f6b99a7615e3809b507fa4a352489eac11a7109da155c3d18d14178bfe1fdf47ca780061e1d2de97d6dee3670073fccedf9aa80565b63a6890203010001"
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100a773323d9ef1255a9af164ba46072e4379626e218b6bf95b65cf8bd985dd4734f4a832af168fced0f790df757fafa1451849037931fb6941aeb4b6f459ef14946501088bc70c9890b4322b86f75bccfe8f34e022e7345916f02f2696890bdb459aba08ed71891796cb06f2c9713d29beb85b3e5751c4754abfe34fc92c3860d6d952f0d1685260a316abe16fec0dba3524727342bae7d9a565d19f6b768efb034fbb40ccb633647682c119f1b9d47321fc6c01d1c466b4a094375c34d7da596b3bf0b4f016877749f7a8abd57671694fd88e0bca102a776373bf42f55ff2ea741e00efc8cbf4fb49811018beafcaafc4acc8114062c2d954d4705c6dfc5eecff0203010001"
           }
         }
       }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:126)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:47)"
-      ]
-    }
+    ]
   },
   {
     "javaClass": "javax.crypto.Cipher",
@@ -52,16 +40,10 @@
         "name": "key",
         "value": {
           "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
-          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@ab2084a5"
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@dfe49059"
         }
       }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.decrypt (MastgTest.kt:145)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:55)"
-      ]
-    }
+    ]
   },
   {
     "javaClass": "java.security.Signature",
@@ -72,16 +54,10 @@
         "name": "privateKey",
         "value": {
           "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
-          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@ab2084a5"
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@dfe49059"
         }
       }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.sign (MastgTest.kt:163)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:60)"
-      ]
-    }
+    ]
   },
   {
     "javaClass": "java.security.Signature",
@@ -95,16 +71,10 @@
           "value": {
             "algorithm": "RSA",
             "format": "X.509",
-            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100d56a9caa8d48e64d4e93cfb44e3eb58723665ba732eadbe50680ec6486660490ca89076893fe5c51c9f2345ff017745ef5b8430ddc2a27365060e33d6755b1e770d8a9c71589744afcc493d6e2fa891ab661d09056656050ccd33df5a03a25efc1abf33306eff49d7531b727f869dd027a97524096fd8ae9d2a6f852d8c398bde58887ba1e9c5e641110e62cee860e729be17c0d567f5bcd12f37579f7c3b438ce9b7ff255ba4b8bcc4b086ca53a47a47388f1ef935767bc2fea40edbd858ddbf87affdcdd30e64f6b99a7615e3809b507fa4a352489eac11a7109da155c3d18d14178bfe1fdf47ca780061e1d2de97d6dee3670073fccedf9aa80565b63a6890203010001"
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100a773323d9ef1255a9af164ba46072e4379626e218b6bf95b65cf8bd985dd4734f4a832af168fced0f790df757fafa1451849037931fb6941aeb4b6f459ef14946501088bc70c9890b4322b86f75bccfe8f34e022e7345916f02f2696890bdb459aba08ed71891796cb06f2c9713d29beb85b3e5751c4754abfe34fc92c3860d6d952f0d1685260a316abe16fec0dba3524727342bae7d9a565d19f6b768efb034fbb40ccb633647682c119f1b9d47321fc6c01d1c466b4a094375c34d7da596b3bf0b4f016877749f7a8abd57671694fd88e0bca102a776373bf42f55ff2ea741e00efc8cbf4fb49811018beafcaafc4acc8114062c2d954d4705c6dfc5eecff0203010001"
           }
         }
       }
-    ],
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.verify (MastgTest.kt:177)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:67)"
-      ]
-    }
+    ]
   }
 ]

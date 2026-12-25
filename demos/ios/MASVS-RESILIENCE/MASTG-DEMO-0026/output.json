@@ -6,15 +6,6 @@
       { "type": "LAPolicy", "name": "policy", "value": "LAPolicyDeviceOwnerAuthentication" }
     ],
     "argsOut": [{ "type": "NSError **", "name": "error", "value": null }],
-    "returnValue": { "type": "BOOL", "value": true },
-    "stackTrace": {
-      "nativeStackTrace": [
-        "static MastgTest.devicePasscodeSet() (MASTestApp.debug.dylib:0x1026f93ec)",
-        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x1026f930c)",
-        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x1026fb6ec)",
-        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)",
-        "specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)"
-      ]
-    }
+    "returnValue": { "type": "BOOL", "value": true }
   }
 ]

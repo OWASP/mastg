@@ -131,13 +131,7 @@
     "argsIn": [{ "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }],
     "returnValue": {
       "type": "byte[]",
-      "value": "0x4e0730de722e6a0f1cb6214e27418c5648ae7a5e90f46e7a11fa28685f07fb068a7d791cdf0fc9e03641586e3f32c2c65916a95806a2"
-    },
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:79)",
-        "org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0$0 (MainActivity.kt:101)"
-      ]
+      "value": "0x53ba865b75f364b346a30af73b5c6edf90ee52d7dcc6fdcc6bd5cad8796eb479aa9534c00f14d194731fd658794ec4cb0affac5a9d4d"
     }
   },
   {
@@ -146,15 +140,9 @@
     "argsIn": [
       {
         "type": "byte[]",
-        "value": "0x4e0730de722e6a0f1cb6214e27418c5648ae7a5e90f46e7a11fa28685f07fb068a7d791cdf0fc9e03641586e3f32c2c65916a95806a2"
+        "value": "0x53ba865b75f364b346a30af73b5c6edf90ee52d7dcc6fdcc6bd5cad8796eb479aa9534c00f14d194731fd658794ec4cb0affac5a9d4d"
       }
     ],
-    "returnValue": { "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" },
-    "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:89)",
-        "org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0$0 (MainActivity.kt:101)"
-      ]
-    }
+    "returnValue": { "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }
   }
 ]

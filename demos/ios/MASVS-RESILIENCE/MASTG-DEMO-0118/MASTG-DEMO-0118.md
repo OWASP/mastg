@@ -31,7 +31,7 @@ This sample encrypts and decrypts a sensitive API key using CommonCrypto's `CCCr
 4. Tap the **Start** button.
 5. Observe that the app terminates before the hooks can capture any data.
 
-{{ ../MASTG-DEMO-0117/hooks.yaml # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 

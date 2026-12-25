@@ -38,18 +38,18 @@ Two files are written to external storage:
 - `/storage/emulated/0/Android/data/org.owasp.mastestapp/files/secret.txt`:
     - Written via `java.io.FileOutputStream`
     - Location: `org.owasp.mastestapp.MastgTest.mastgTestApi (MastgTest.kt:26)`.
-- `secretFile2.txt`:
+- `secretFile90.txt`:
     - Written via `android.content.ContentResolver.insert`
     - Location: `org.owasp.mastestapp.MastgTest.mastgTestMediaStore (MastgTest.kt:44)`.
-    - Found as URI: `content://media/external/downloads/22`.
+    - Found as URI: `content://media/external/downloads/23`.
 
 The `ContentResolver.insert` call used the following `ContentValues`:
 
-- `_display_name: secretFile2.txt`
+- `_display_name: secretFile90.txt`
 - `mime_type: text/plain`
 - `relative_path: Download`
 
-Using this information we can infer the path of the file written to external storage: `/storage/emulated/0/Download/secretFile2.txt`.
+Using this information we can infer the path of the file written to external storage: `/storage/emulated/0/Download/secretFile90.txt`.
 
 ## Evaluation
 

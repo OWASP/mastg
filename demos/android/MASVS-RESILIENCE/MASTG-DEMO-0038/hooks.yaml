@@ -4,8 +4,6 @@ metadata:
   platform: Android
 
 settings:
-  javaStackTrace: true
-  maxStackFrames: 2
   callerFilter: { startsWith: org.owasp.mastestapp. }
 
 types:

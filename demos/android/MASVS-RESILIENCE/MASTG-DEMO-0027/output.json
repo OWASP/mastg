@@ -4,10 +4,7 @@
     "method": "isDeviceSecure",
     "returnValue": { "type": "boolean", "value": false },
     "stackTrace": {
-      "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.isDeviceSecure (MastgTest.kt:24)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:10)"
-      ]
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.isDeviceSecure (MastgTest.kt:24)"]
     }
   },
   {
@@ -17,8 +14,7 @@
     "returnValue": { "type": "int", "value": "BIOMETRIC_ERROR_NONE_ENROLLED" },
     "stackTrace": {
       "javaStackTrace": [
-        "org.owasp.mastestapp.MastgTest.checkStrongBiometricStatus (MastgTest.kt:38)",
-        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:11)"
+        "org.owasp.mastestapp.MastgTest.checkStrongBiometricStatus (MastgTest.kt:38)"
       ]
     }
   }

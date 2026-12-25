@@ -39,8 +39,6 @@ hookCollections:
   - javaClass: android.net.Uri
     settings:
       callerFilter: { matches: "\\.(shouldOverrideUrlLoading|shouldInterceptRequest)$" }
-      javaStackTrace: true
-      maxStackFrames: 2
     hooks:
       - getHost
       - getScheme

@@ -16,8 +16,5 @@ hookCollections:
 
   # Extract plaintext from CCCrypt once detection is bypassed
   - module: libcommonCrypto.dylib
-    settings:
-      nativeStackTrace: true
-      maxStackFrames: 5
     hooks:
       - CCCrypt

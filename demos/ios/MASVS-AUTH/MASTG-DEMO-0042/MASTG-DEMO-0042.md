@@ -20,7 +20,7 @@ This demo uses the same sample as @MASTG-DEMO-0041.
 4. Click the **Start** button
 5. Stop the script by pressing `Ctrl+C`
 
-{{ hooks.yaml # ../MASTG-DEMO-0044/hooks.yaml # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 

@@ -53,9 +53,9 @@ A simple Python server that listens for incoming requests on port 5001 and logs 
 4. Click the **Start** button
 5. Stop the script by pressing `Ctrl+C`
 
-{{ ../MASTG-DEMO-0030/hooks.yaml # run.sh }}
+{{ hooks.yaml # run.sh }}
 
-`../MASTG-DEMO-0030/hooks.yaml` hooks the `WebSettings` setter methods in Chromium's `com.android.webview.chromium.*` implementation (with Java stack traces) as well as `WebViewClient.onPageFinished`, where `types` with `call` decoders on `WebView` and `WebSettings` inspect the effective `WebSettings` values.
+`hooks.yaml` hooks the `WebSettings` setter methods in Chromium's `com.android.webview.chromium.*` implementation (with Java stack traces) as well as `WebViewClient.onPageFinished`, where `types` with `call` decoders on `WebView` and `WebSettings` inspect the effective `WebSettings` values.
 
 ## Observation
 

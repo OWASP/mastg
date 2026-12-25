@@ -19,8 +19,5 @@ hookCollections:
   # Extract plaintext from Cipher.doFinal once detection is bypassed
   # Docs: https://developer.android.com/reference/javax/crypto/Cipher
   - javaClass: javax.crypto.Cipher
-    settings:
-      javaStackTrace: true
-      maxStackFrames: 2
     hooks:
       - doFinal
