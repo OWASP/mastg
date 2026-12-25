@@ -1,0 +1,24 @@
+metadata:
+  id: MASTG-DEMO-0027
+  name: Runtime Use of KeyguardManager.isDeviceSecure and BiometricManager.canAuthenticate APIs
+  platform: Android
+
+settings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/app/KeyguardManager#isDeviceSecure()
+  - javaClass: android.app.KeyguardManager
+    hooks:
+      - method: isDeviceSecure
+        params: []
+
+  # Docs: https://developer.android.com/reference/android/hardware/biometrics/BiometricManager#canAuthenticate(int)
+  - javaClass: android.hardware.biometrics.BiometricManager
+    hooks:
+      - method: canAuthenticate
+        params:
+          - [int, authenticators, { decoder: { bitmask: { class: android.hardware.biometrics.BiometricManager.Authenticators } } }]
+        returns: { decoder: { constant: { fields: "BIOMETRIC_*" } } }

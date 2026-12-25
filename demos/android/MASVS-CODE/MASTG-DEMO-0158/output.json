@@ -1,0 +1,35 @@
+[
+  {
+    "javaClass": "android.webkit.WebView",
+    "method": "setWebViewClient",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebViewClient",
+        "value": {
+          "type": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+          "value": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2@840c00c"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "argsIn": [
+      { "type": "android.webkit.WebView", "name": "view", "value": "android.webkit.WebView" },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.dZ",
+          "value": {
+            "getUrl": { "type": "android.net.Uri.StringUri", "value": "https://mas.owasp.org/" },
+            "getMethod": "GET",
+            "isForMainFrame": true
+          }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  }
+]

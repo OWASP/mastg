@@ -1,2 +1,2 @@
 #!/bin/bash
-frida -U -f org.owasp.mastestapp.MASTestApp-iOS -l ../MASTG-DEMO-0044/script.js -o output.txt
+frooky -U -f org.owasp.mastestapp.MASTestApp-iOS --minimal --format json ../MASTG-DEMO-0044/hooks.yaml

@@ -25,17 +25,18 @@ See @MASTG-KNOW-0030 and @MASTG-KNOW-0032 for more context on bypassing runtime 
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0005)
-2. Run `run.sh` to spawn the app with the bypass script
-3. Click the **Start** button
-4. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145
+4. Click the **Start** button
+5. Stop the script by pressing `Ctrl+C`
 
-{{ bypass.js # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output contains eight `frida-agent-64.so` memory segments filtered from `/proc/self/maps` across two scans. Two `Cipher.doFinal()` calls are captured: one in `ENCRYPT_MODE` with the plaintext input `sk-OWASP-MAS-SuperSecretKey-1234567890`, and another in `DECRYPT_MODE` with the same plaintext as output.
+The output contains fourteen `frida-agent-64.so` memory segments filtered from `/proc/self/maps` across two scans (`originalValue` replaced with `""`). Two `Cipher.doFinal()` calls are captured: one during encryption with the plaintext input `sk-OWASP-MAS-SuperSecretKey-1234567890`, and another during decryption with the same plaintext as output.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

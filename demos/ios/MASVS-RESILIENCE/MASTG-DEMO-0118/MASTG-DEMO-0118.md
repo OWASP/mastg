@@ -26,18 +26,18 @@ This sample encrypts and decrypts a sensitive API key using CommonCrypto's `CCCr
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056).
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and frida-server running on the device.
-3. Run `run.sh` to spawn the app with Frida.
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and frida-server running on the device.
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145 and record the verbose output, which includes how the app terminated.
 4. Tap the **Start** button.
 5. Observe that the app terminates before the hooks can capture any data.
 
-{{ run.sh # script.js }}
+{{ ../MASTG-DEMO-0117/hooks.yaml # run.sh }}
 
 ## Observation
 
-The output contains no `CCCrypt` calls found at runtime. The app terminated after the script loaded but before any hooks could capture the sensitive API key.
+`output.txt` contains the verbose output of @MASTG-TOOL-0145, which shows how the app terminated (`exit(0)`, `Events captured: 0`). `output.json` contains no events because the app terminated before any hooks could capture the sensitive API key.
 
-{{ output.txt }}
+{{ output.txt # output.json }}
 
 ## Evaluation
 

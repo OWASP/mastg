@@ -1,0 +1,373 @@
+[
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "srand",
+    "argsIn": [{ "type": "unsigned int", "name": "seed", "value": 1798217854 }]
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1110107947 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 246340093 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 2036955282 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 2070607747 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 731904194 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 327458542 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1742611780 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 694208674 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 286529767 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1047457395 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1692983306 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1959584839 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 933178681 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 861017526 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1376745996 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "rand",
+    "returnValue": { "type": "int", "value": 1981141994 }
+  },
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "open",
+    "argsIn": [
+      { "type": "const char *", "name": "path", "value": "/dev/random" },
+      { "type": "int", "name": "flags", "value": ["O_RDONLY"] }
+    ],
+    "returnValue": { "type": "int", "value": { "fd": 4, "path": "/dev/random" } }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 104 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 211 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 245 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 195 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 178 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 161 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 245 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 223 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 139 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 132 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 190 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 202 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 183 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 68 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 47 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random_uniform",
+    "argsIn": [{ "type": "uint32_t", "name": "upper_bound", "value": 256 }],
+    "returnValue": { "type": "uint32_t", "value": 155 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 2349389498 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 4138274419 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 4284191277 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1889900 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 3015899783 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1749346140 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 4008507464 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1134703958 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 4293398635 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 2585032694 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1023606081 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 40241892 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 3637775063 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 2436646938 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1762281804 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "arc4random",
+    "returnValue": { "type": "uint32_t", "value": 1365520194 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.39646477376027534 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.8404853694114252 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.3533360972452435 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.44658343479654405 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.31869277231188065 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.8864284332230312 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.01558284940832877 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.5840902203172718 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.15936862653180484 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.38371587480719427 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.6910043733821958 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.05885891359273643 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.899854306161604 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.1635459506303647 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.15907150258180636 }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "drand48",
+    "returnValue": { "type": "double", "value": 0.5330647140218545 }
+  },
+  {
+    "module": "libcommonCrypto.dylib",
+    "symbol": "CCRandomGenerateBytes",
+    "argsIn": [{ "type": "size_t", "name": "count", "value": 16 }],
+    "argsOut": [
+      { "type": "void *", "name": "bytes", "value": "0x22ac165450f9890f7d87ad4146d5cc54" }
+    ],
+    "returnValue": { "type": "CCRNGStatus", "value": "kCCSuccess" }
+  },
+  {
+    "module": "Security",
+    "symbol": "SecRandomCopyBytes",
+    "argsIn": [
+      { "type": "SecRandomRef", "name": "rnd", "value": null },
+      { "type": "size_t", "name": "count", "value": 16 }
+    ],
+    "argsOut": [
+      { "type": "void *", "name": "bytes", "value": "0xb35af201b7875bc884d003d188ba13fd" }
+    ],
+    "returnValue": { "type": "int", "value": 0 }
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "module": "Foundation",
+    "symbol": "NSLogv",
+    "argsIn": [
+      {
+        "type": "CFStringRef",
+        "name": "format",
+        "value": "[DEBUG] Attempting to connect to API endpoint: https://internal-api.example.com/v2/auth/login"
+      }
+    ]
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "fwrite",
+    "argsIn": [
+      {
+        "type": "const void *",
+        "name": "ptr",
+        "value": "[DEBUG] performLogin() called with username: testuser"
+      },
+      { "type": "size_t", "name": "size", "value": 1 },
+      { "type": "size_t", "name": "nitems", "value": 53 },
+      { "type": "FILE *", "name": "stream", "value": "0x22e67ed20" }
+    ]
+  },
+  {
+    "module": "libsystem_trace.dylib",
+    "symbol": "_os_log_impl",
+    "argsIn": [
+      { "type": "void *", "name": "dso", "value": "0x102420000" },
+      { "type": "void *", "name": "log", "value": "0x103a3e940" },
+      { "type": "uint8_t", "name": "type", "value": 2 },
+      {
+        "type": "const char *",
+        "name": "format",
+        "value": "Validating credentials against local database"
+      }
+    ]
+  },
+  {
+    "module": "libsystem_trace.dylib",
+    "symbol": "_os_log_impl",
+    "argsIn": [
+      { "type": "void *", "name": "dso", "value": "0x102420000" },
+      { "type": "void *", "name": "log", "value": "0x103a3e940" },
+      { "type": "uint8_t", "name": "type", "value": 2 },
+      {
+        "type": "const char *",
+        "name": "format",
+        "value": "Checking password hash: SHA256 algorithm"
+      }
+    ]
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "fwrite",
+    "argsIn": [
+      {
+        "type": "const void *",
+        "name": "ptr",
+        "value": "\"✅ [DEBUG] Authentication successful - Session token generated: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\""
+      },
+      { "type": "size_t", "name": "size", "value": 1 },
+      { "type": "size_t", "name": "nitems", "value": 103 },
+      { "type": "FILE *", "name": "stream", "value": "0x22e67ed20" }
+    ]
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "fwrite",
+    "argsIn": [
+      {
+        "type": "const void *",
+        "name": "ptr",
+        "value": "\"[DEBUG] User profile loaded from cache, bypassing network call\""
+      },
+      { "type": "size_t", "name": "size", "value": 1 },
+      { "type": "size_t", "name": "nitems", "value": 64 },
+      { "type": "FILE *", "name": "stream", "value": "0x22e67ed20" }
+    ]
+  }
+]

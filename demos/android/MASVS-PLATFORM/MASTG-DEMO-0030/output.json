@@ -1,0 +1,71 @@
+[
+  {
+    "javaClass": "com.android.webview.chromium.ContentSettingsAdapter",
+    "method": "setJavaScriptEnabled",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:29)",
+        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)",
+        "org.owasp.mastestapp.MainActivityWebViewKt.$r8$lambda$KujR4D0QZSZgP2elEecsalJDFWc (:0)"
+      ]
+    }
+  },
+  {
+    "javaClass": "com.android.webview.chromium.ContentSettingsAdapter",
+    "method": "setAllowUniversalAccessFromFileURLs",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:43)",
+        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)",
+        "org.owasp.mastestapp.MainActivityWebViewKt.$r8$lambda$KujR4D0QZSZgP2elEecsalJDFWc (:0)"
+      ]
+    }
+  },
+  {
+    "javaClass": "android.webkit.WebView",
+    "method": "loadDataWithBaseURL",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "file:///" },
+      {
+        "type": "java.lang.String",
+        "value": "<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>MASTG-DEMO-0030</title>\n  </head>\n  <body>\n    <h1>MASTG-DEMO-0030</h1>\n    <p>This HTML page is vulnerable to XSS. An attacker was able to inject..."
+      },
+      { "type": "java.lang.String", "value": "text/html" },
+      { "type": "java.lang.String", "value": "UTF-8" },
+      { "type": "java.lang.String", "value": null }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:115)",
+        "org.owasp.mastestapp.MainActivityWebViewKt.WebViewScreen$lambda$11$0$0 (MainActivityWebView.kt:75)"
+      ]
+    }
+  },
+  {
+    "javaClass": "android.webkit.WebViewClient",
+    "method": "onPageFinished",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": {
+          "getSettings": {
+            "type": "com.android.webview.chromium.ContentSettingsAdapter",
+            "value": {
+              "getJavaScriptEnabled": true,
+              "getAllowFileAccess": false,
+              "getAllowFileAccessFromFileURLs": false,
+              "getAllowUniversalAccessFromFileURLs": true,
+              "getAllowContentAccess": true,
+              "getMixedContentMode": 1,
+              "getSafeBrowsingEnabled": true
+            }
+          }
+        }
+      },
+      { "type": "java.lang.String", "name": "url", "value": "file:///" }
+    ]
+  }
+]

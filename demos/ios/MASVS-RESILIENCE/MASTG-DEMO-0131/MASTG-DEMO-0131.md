@@ -24,24 +24,24 @@ The checks query device properties and Apple Metal GPU availability as generic v
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056).
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and `frida-server` running on the device.
-3. Run `run.sh` to spawn the app with Frida.
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and `frida-server` running on the device.
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145.
 4. Tap the **Start** button.
 5. Stop the script by pressing `Ctrl+C`.
 
-{{ run.sh # script.js }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows the virtual device detection-related API calls captured by the Frida hooks during app execution.
+The output shows the virtual device detection-related API calls captured by the @MASTG-TOOL-0145 hooks during app execution.
 
-{{ output.txt }}
+{{ output.json }}
 
 The runtime trace shows that tapping the **Start** button triggers the following checks:
 
-- `sysctlbyname("hw.machine")` is called and returns `iPhone10,6`. The trace shows one early framework-level call from CoreFoundation and one app-level call from `VirtualDeviceDetector.currentMachineIdentifier()`, confirming that the sample queries the runtime device model.
-- `MTLCreateSystemDefaultDevice()` is called from `VirtualDeviceDetector.metalIndicator()` and returns `available`, confirming that the sample checks for Metal GPU availability.
-- `stat("/usr/libexec/corelliumd")` is called from `VirtualDeviceDetector.corelliumDaemonExists()` and returns `missing`, confirming that the sample checks for the specific @MASTG-TOOL-0108 daemon file.
+- `sysctlbyname("hw.machine")` is called from `VirtualDeviceDetector.currentMachineIdentifier()`, decoding the device model identifier in `argsOut` (`oldp`), confirming that the sample queries the runtime device model.
+- `MTLCreateSystemDefaultDevice()` is called from `VirtualDeviceDetector.metalIndicator()` and returns the `MTLDevice` instance (or `null` when unavailable), confirming that the sample checks for Metal GPU availability.
+- `stat("/usr/libexec/corelliumd")` is called from `VirtualDeviceDetector.corelliumDaemonExists()` and returns `-1` (`ENOENT`) when absent, confirming that the sample checks for the specific @MASTG-TOOL-0108 daemon file.
 
 ## Evaluation
 

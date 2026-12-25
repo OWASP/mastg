@@ -1,0 +1,23 @@
+metadata:
+  id: MASTG-DEMO-0119
+  name: Bypassing Frida D-Bus Port Detection to Extract Sensitive Data
+  platform: iOS
+
+hookCollections:
+  # Block connections to Frida's default port (27042) by overriding connect() to return -1
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: connect
+        params:
+          - [int, fd, { decoder: fd }]
+          - [const struct sockaddr *, addr, { slice: { length: addrlen }, argFilter: { contains: ":27042" } }]
+          - [socklen_t, addrlen]
+        returns: [int, { set: -1 }]
+
+  # Extract plaintext from CCCrypt once detection is bypassed
+  - module: libcommonCrypto.dylib
+    settings:
+      nativeStackTrace: true
+      maxStackFrames: 5
+    hooks:
+      - CCCrypt

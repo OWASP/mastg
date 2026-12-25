@@ -1,0 +1,110 @@
+[
+  {
+    "javaClass": "android.security.keystore.KeyGenParameterSpec.Builder",
+    "method": "$init",
+    "argsIn": [
+      { "type": "java.lang.String", "name": "keystoreAlias", "value": "MultiPurposeKey" },
+      {
+        "type": "int",
+        "name": "purposes",
+        "value": ["PURPOSE_DECRYPT", "PURPOSE_ENCRYPT", "PURPOSE_SIGN", "PURPOSE_VERIFY"]
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.generateKey (MastgTest.kt:97)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:41)"
+      ]
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "ENCRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100d56a9caa8d48e64d4e93cfb44e3eb58723665ba732eadbe50680ec6486660490ca89076893fe5c51c9f2345ff017745ef5b8430ddc2a27365060e33d6755b1e770d8a9c71589744afcc493d6e2fa891ab661d09056656050ccd33df5a03a25efc1abf33306eff49d7531b727f869dd027a97524096fd8ae9d2a6f852d8c398bde58887ba1e9c5e641110e62cee860e729be17c0d567f5bcd12f37579f7c3b438ce9b7ff255ba4b8bcc4b086ca53a47a47388f1ef935767bc2fea40edbd858ddbf87affdcdd30e64f6b99a7615e3809b507fa4a352489eac11a7109da155c3d18d14178bfe1fdf47ca780061e1d2de97d6dee3670073fccedf9aa80565b63a6890203010001"
+          }
+        }
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.encrypt (MastgTest.kt:126)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:47)"
+      ]
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "DECRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@ab2084a5"
+        }
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.decrypt (MastgTest.kt:145)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:55)"
+      ]
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initSign",
+    "argsIn": [
+      {
+        "type": "java.security.PrivateKey",
+        "name": "privateKey",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@ab2084a5"
+        }
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.sign (MastgTest.kt:163)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:60)"
+      ]
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initVerify",
+    "argsIn": [
+      {
+        "type": "java.security.PublicKey",
+        "name": "publicKey",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100d56a9caa8d48e64d4e93cfb44e3eb58723665ba732eadbe50680ec6486660490ca89076893fe5c51c9f2345ff017745ef5b8430ddc2a27365060e33d6755b1e770d8a9c71589744afcc493d6e2fa891ab661d09056656050ccd33df5a03a25efc1abf33306eff49d7531b727f869dd027a97524096fd8ae9d2a6f852d8c398bde58887ba1e9c5e641110e62cee860e729be17c0d567f5bcd12f37579f7c3b438ce9b7ff255ba4b8bcc4b086ca53a47a47388f1ef935767bc2fea40edbd858ddbf87affdcdd30e64f6b99a7615e3809b507fa4a352489eac11a7109da155c3d18d14178bfe1fdf47ca780061e1d2de97d6dee3670073fccedf9aa80565b63a6890203010001"
+          }
+        }
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.verify (MastgTest.kt:177)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:67)"
+      ]
+    }
+  }
+]

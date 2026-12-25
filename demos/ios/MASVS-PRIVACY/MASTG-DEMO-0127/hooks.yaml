@@ -1,0 +1,16 @@
+metadata:
+  id: MASTG-DEMO-0127
+  name: Unjustified Capability Exposure due to Excessive Entitlements
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore?language=objc
+  - objcClass: HKHealthStore
+    hooks:
+      - "+isHealthDataAvailable"
+      - "-requestAuthorizationToShareTypes:readTypes:completion:"
+      - "-authorizationStatusForType:"
+      - "-getRequestStatusForAuthorizationToShareTypes:readTypes:completion:"
+      - "-executeQuery:"
+      - "-saveObject:withCompletion:"
+      - "-saveObjects:withCompletion:"

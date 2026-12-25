@@ -1,0 +1,80 @@
+[
+  {
+    "module": "libcommonCrypto.dylib",
+    "symbol": "CCCrypt",
+    "argsIn": [
+      { "type": "CCOperation", "name": "op", "value": "kCCEncrypt" },
+      { "type": "CCAlgorithm", "name": "alg", "value": "kCCAlgorithmAES" },
+      { "type": "CCOptions", "name": "options", "value": ["kCCOptionPKCS7Padding"] },
+      {
+        "type": "const void *",
+        "name": "key",
+        "value": "0x3031323334353637383961626364656630313233343536373839616263646566"
+      },
+      { "type": "size_t", "name": "keyLength", "value": 32 },
+      { "type": "const void *", "name": "iv", "value": "0x103694700" },
+      {
+        "type": "const void *",
+        "name": "dataIn",
+        "value": "sk-OWASP-MAS-SuperSecretKey-1234567890"
+      },
+      { "type": "size_t", "name": "dataInLength", "value": 38 },
+      { "type": "size_t", "name": "dataOutAvailable", "value": 54 }
+    ],
+    "argsOut": [
+      {
+        "type": "void *",
+        "name": "dataOut",
+        "value": "0xe0ab968a6bd66bb1399369fd358bd311c2ddb6267f84fcce467d46c04e5a0d45f8a2b920724e438e838c6807915a8afc"
+      },
+      { "type": "size_t *", "name": "dataOutMoved", "value": 48 }
+    ],
+    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261c1e4)",
+        "partial apply for closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d96c)",
+        "Data.withUnsafeBytes<A, B>(_:) (MASTestApp.debug.dylib:0x10261c828)",
+        "closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261bff0)",
+        "partial apply for closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d8e8)"
+      ]
+    }
+  },
+  {
+    "module": "libcommonCrypto.dylib",
+    "symbol": "CCCrypt",
+    "argsIn": [
+      { "type": "CCOperation", "name": "op", "value": "kCCDecrypt" },
+      { "type": "CCAlgorithm", "name": "alg", "value": "kCCAlgorithmAES" },
+      { "type": "CCOptions", "name": "options", "value": ["kCCOptionPKCS7Padding"] },
+      {
+        "type": "const void *",
+        "name": "key",
+        "value": "0x3031323334353637383961626364656630313233343536373839616263646566"
+      },
+      { "type": "size_t", "name": "keyLength", "value": 32 },
+      { "type": "const void *", "name": "iv", "value": "0x103694700" },
+      {
+        "type": "const void *",
+        "name": "dataIn",
+        "value": "0xe0ab968a6bd66bb1399369fd358bd311c2ddb6267f84fcce467d46c04e5a0d45f8a2b920724e438e838c6807915a8afc"
+      },
+      { "type": "size_t", "name": "dataInLength", "value": 48 },
+      { "type": "size_t", "name": "dataOutAvailable", "value": 64 }
+    ],
+    "argsOut": [
+      { "type": "void *", "name": "dataOut", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" },
+      { "type": "size_t *", "name": "dataOutMoved", "value": 38 }
+    ],
+    "returnValue": { "type": "CCCryptorStatus", "value": "kCCSuccess" },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261c1e4)",
+        "partial apply for closure #1 in closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d96c)",
+        "Data.withUnsafeBytes<A, B>(_:) (MASTestApp.debug.dylib:0x10261c828)",
+        "closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261bff0)",
+        "partial apply for closure #1 in closure #1 in closure #1 in static MastgTest.crypt(operation:data:key:iv:) (MASTestApp.debug.dylib:0x10261d8e8)"
+      ]
+    }
+  }
+]

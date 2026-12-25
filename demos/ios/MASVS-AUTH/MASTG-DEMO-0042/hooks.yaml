@@ -1,0 +1,18 @@
+metadata:
+  id: MASTG-DEMO-0042
+  name: Runtime Use of LAContext.evaluatePolicy
+  platform: iOS
+
+settings:
+  nativeStackTrace: true
+  maxStackFrames: 5
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/localauthentication/lacontext/evaluatepolicy(_:localizedreason:reply:)?language=objc
+  - objcClass: LAContext
+    hooks:
+      - method: "-evaluatePolicy:localizedReason:reply:"
+        params:
+          - [LAPolicy, policy]
+          - [NSString *, localizedReason]
+          - [id, reply]

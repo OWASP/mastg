@@ -14,15 +14,19 @@ The snippet contains many calls to logging APIs which are used to print out secr
 
 ## Steps
 
-Execute `frida-trace` against the sample app, tracing logging classes and methods.
+1. Install the app on a device (@MASTG-TECH-0005)
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145
+4. Click the **Start** button
+5. Stop the script by pressing `Ctrl+C`
 
-{{ run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-`frida-trace` has identified several instances where log output has been printed.
+@MASTG-TOOL-0145 has identified several instances where log output has been printed.
 
-{{ output.txt }}
+{{ output.json }}
 
 As a reference, this is the corresponding logcat output obtained from Android Studio.
 

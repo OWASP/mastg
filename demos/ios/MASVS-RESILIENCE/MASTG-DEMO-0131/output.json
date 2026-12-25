@@ -1,0 +1,102 @@
+[
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "sysctlbyname",
+    "argsIn": [
+      { "type": "const char *", "name": "name", "value": "hw.machine" },
+      { "type": "size_t *", "name": "oldlenp", "value": 0 }
+    ],
+    "argsOut": [
+      { "type": "char *", "name": "oldp", "value": null },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "returnValue": { "type": "int", "value": 0 },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x102b399b0)",
+        "VirtualDeviceDetector.run() (MASTestApp.debug.dylib:0x102b39350)",
+        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x102b39300)",
+        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x102b40038)",
+        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)"
+      ]
+    }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "sysctlbyname",
+    "argsIn": [
+      { "type": "const char *", "name": "name", "value": "hw.machine" },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "argsOut": [
+      { "type": "char *", "name": "oldp", "value": "arm64" },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "returnValue": { "type": "int", "value": 0 },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x102b3b470)",
+        "partial apply for closure #1 in VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x102b3b4b8)",
+        "Array.withUnsafeMutableBufferPointer<A, B>(_:) (MASTestApp.debug.dylib:0x102b3b5ac)",
+        "VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x102b39a64)",
+        "VirtualDeviceDetector.run() (MASTestApp.debug.dylib:0x102b39350)"
+      ]
+    }
+  },
+  {
+    "module": "Metal",
+    "symbol": "MTLCreateSystemDefaultDevice",
+    "returnValue": { "type": "id", "value": "0x1041a9400" },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "VirtualDeviceDetector.metalIndicator() (MASTestApp.debug.dylib:0x102b39dc8)",
+        "VirtualDeviceDetector.run() (MASTestApp.debug.dylib:0x102b393c0)",
+        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x102b39300)",
+        "closure #1 in closure #1 in closure #1 in ContentView.body.getter (MASTestApp.debug.dylib:0x102b40038)",
+        "<deduplicated_symbol> (SwiftUI:0x1c9cd6d30)"
+      ]
+    }
+  },
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "stat",
+    "argsIn": [{ "type": "const char *", "name": "path", "value": "/usr/libexec/corelliumd" }],
+    "argsOut": [
+      {
+        "type": "struct stat *",
+        "name": "buf",
+        "value": {
+          "st_dev": 0,
+          "st_ino": 0,
+          "st_mode": 0,
+          "st_nlink": 0,
+          "st_uid": 0,
+          "st_gid": 0,
+          "st_rdev": 0,
+          "st_size": 0,
+          "st_blksize": 0,
+          "st_blocks": 0,
+          "st_flags": 0,
+          "st_atimespec": { "tv_sec": 0, "tv_nsec": 0 },
+          "st_mtimespec": { "tv_sec": 0, "tv_nsec": 0 },
+          "st_ctimespec": { "tv_sec": 0, "tv_nsec": 0 },
+          "st_birthtimespec": { "tv_sec": 0, "tv_nsec": 0 }
+        }
+      }
+    ],
+    "returnValue": {
+      "type": "int",
+      "value": -1,
+      "errno": { "number": 2, "name": "ENOENT", "message": "No such file or directory" }
+    },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in VirtualDeviceDetector.corelliumDaemonExists() (MASTestApp.debug.dylib:0x102b3bb70)",
+        "partial apply for closure #1 in VirtualDeviceDetector.corelliumDaemonExists() (MASTestApp.debug.dylib:0x102b3bbac)",
+        "String.withCString<A, B>(_:) (MASTestApp.debug.dylib:0x102b3c0f4)",
+        "VirtualDeviceDetector.corelliumDaemonExists() (MASTestApp.debug.dylib:0x102b3af4c)",
+        "VirtualDeviceDetector.corelliumIndicator() (MASTestApp.debug.dylib:0x102b39fac)"
+      ]
+    }
+  }
+]

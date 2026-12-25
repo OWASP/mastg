@@ -1,0 +1,26 @@
+metadata:
+  id: MASTG-DEMO-0108
+  name: Bypassing Frida Detection in /proc/self/maps to Extract Sensitive Data
+  platform: Android
+
+settings:
+  maxLength: 200
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+hookCollections:
+  # Replace lines mentioning Frida or Gadget with an empty string while scanning /proc/self/maps
+  # Docs: https://developer.android.com/reference/java/io/BufferedReader#readLine()
+  - javaClass: java.io.BufferedReader
+    hooks:
+      - method: readLine
+        params: []
+        returns: { returnFilter: { matches: "[Ff]rida|[Gg]adget" }, set: "" }
+
+  # Extract plaintext from Cipher.doFinal once detection is bypassed
+  # Docs: https://developer.android.com/reference/javax/crypto/Cipher
+  - javaClass: javax.crypto.Cipher
+    settings:
+      javaStackTrace: true
+      maxStackFrames: 2
+    hooks:
+      - doFinal

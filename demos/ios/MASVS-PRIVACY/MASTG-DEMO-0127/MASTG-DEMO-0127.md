@@ -18,12 +18,12 @@ This runtime demo traces representative HealthKit APIs associated with the `com.
 
 1. Use @MASTG-TOOL-0129 with its `-OC` option to extract the entitlements from the signed app bundle and save the output as `entitlements_reversed.plist`.
 2. Install the app on a device (@MASTG-TECH-0056).
-3. Make sure you have @MASTG-TOOL-0039 installed on your machine and the frida-server running on the device.
-4. Run `run_frida.sh` to spawn the app with Frida.
+3. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device.
+4. Run `run_frooky.sh` to spawn the app with @MASTG-TOOL-0145.
 5. Tap the **Start** button to exercise the sample flow.
 6. Stop the script by pressing `Ctrl+C`.
 
-{{ run.sh # script.js # run_frida.sh }}
+{{ run.sh # hooks.yaml # run_frooky.sh }}
 
 ## Observation
 
@@ -31,9 +31,9 @@ This runtime demo traces representative HealthKit APIs associated with the `com.
 
 {{ entitlements_reversed.plist }}
 
-The Frida script output shows the HealthKit runtime hooks or class lookup result captured while exercising the app:
+The @MASTG-TOOL-0145 output shows the HealthKit hook states and `recorded: 0` for every `HKHealthStore` hook in `session-end` captured while exercising the app:
 
-{{ output_frida.txt }}
+{{ output.json }}
 
 ## Evaluation
 

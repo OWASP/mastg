@@ -15,26 +15,26 @@ This demo uses the same sample as @MASTG-DEMO-0076.
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056).
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and the frida-server running on the device.
-3. Run `run.sh` to spawn your app with Frida.
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device.
+3. Run `run.sh` to spawn your app with @MASTG-TOOL-0145.
 4. Click the **Start** button.
 5. Stop the script by pressing `Ctrl+C`.
 
-{{ run.sh # script.js }}
+{{ hooks.yaml # run.sh }}
 
-The script hooks into text input controls at runtime and monitors when they lose focus. For each interaction, it captures the entered text, the input field class, accessibility identifier when available, placeholder text when available, and the relevant input traits such as `autocorrectionType`, `spellCheckingType`, and `isSecureTextEntry`. Based on these values, it reports whether the input is eligible for keyboard caching.
+`hooks.yaml` hooks `-[NSNotificationCenter postNotificationName:object:userInfo:]` filtered to `UITextFieldTextDidEndEditingNotification` and `UITextViewTextDidEndEditingNotification` to monitor text input controls when they lose focus, using `types` with `call` and Apple `enum` decoders on `UITextField`, `UITextView`, and `UITextInputTraits` to capture the entered `text`, `accessibilityIdentifier`, `placeholder`, and the relevant input traits (`autocorrectionType`, `spellCheckingType`, and `isSecureTextEntry`).
 
 ## Observation
 
-{{ output.txt }}
+{{ output.json }}
 
-The output contains all text that the user entered in every text input, along with its keyboard-cache eligibility.
+The output contains all text that the user entered in every text input, along with its decoded input traits.
 
 ## Evaluation
 
 The test fails because the output shows two text fields that are eligible for keyboard caching and contain sensitive information: the user's name and email address.
 
-- The name input has `autocorrectionType` set to `default`, making it eligible for keyboard caching.
-- The email input has `autocorrectionType` set to `no` but `spellCheckingType` set to `default`, making it eligible for keyboard caching.
+- The name input has `autocorrectionType` set to `"UITextAutocorrectionTypeDefault"`, making it eligible for keyboard caching.
+- The email input has `autocorrectionType` set to `"UITextAutocorrectionTypeNo"` but `spellCheckingType` set to `"UITextSpellCheckingTypeDefault"`, making it eligible for keyboard caching.
 
 The password input is protected against keyboard caching because `isSecureTextEntry` is set to `true`.

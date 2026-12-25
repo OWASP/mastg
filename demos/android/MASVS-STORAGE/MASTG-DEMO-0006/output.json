@@ -1,0 +1,61 @@
+[
+  {
+    "javaClass": "android.util.Log",
+    "method": "v",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "key: MAS-Sensitive-Value" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "android.util.Log",
+    "method": "i",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "key: MAS-Sensitive-Password" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "android.util.Log",
+    "method": "w",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "test: MAS-Sensitive-Value-IV" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "android.util.Log",
+    "method": "d",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "test: MAS-Sensitive-Value-IV-2" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "android.util.Log",
+    "method": "e",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "test: MAS-Sensitive-Value" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "android.util.Log",
+    "method": "wtf",
+    "argsIn": [
+      { "type": "java.lang.String", "value": "MASTG" },
+      { "type": "java.lang.String", "value": "test: MAS-Sensitive-Value" }
+    ],
+    "returnValue": { "type": "int", "value": 1 }
+  },
+  {
+    "javaClass": "java.util.logging.Logger",
+    "method": "severe",
+    "argsIn": [{ "type": "java.lang.String", "value": "MAS-Sensitive-Key" }]
+  }
+]

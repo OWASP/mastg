@@ -1,0 +1,21 @@
+metadata:
+  id: MASTG-DEMO-0067
+  name: Runtime Tracking of Files Eligible for Backup
+  platform: iOS
+
+settings:
+  nativeStackTrace: true
+  maxStackFrames: 8
+
+hookCollections:
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: open
+        params:
+          - [const char *, path, { argFilter: { matches: "/Containers/Data/Application/[^/]+/(?!tmp/|Library/Caches/)" } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]
+      - symbol: openat
+        params:
+          - [int, dirfd]
+          - [const char *, path, { argFilter: { matches: "/Containers/Data/Application/[^/]+/(?!tmp/|Library/Caches/)" } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]

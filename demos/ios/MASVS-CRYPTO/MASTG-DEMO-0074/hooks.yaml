@@ -1,0 +1,43 @@
+metadata:
+  id: MASTG-DEMO-0074
+  name: Uses of Insecure Random Number Generation
+  platform: iOS
+
+hookCollections:
+  - module: libsystem_c.dylib
+    settings:
+      callerFilter: { startsWith: MASTestApp }
+    hooks:
+      - symbol: srand
+        params:
+          - [unsigned int, seed]
+      - symbol: rand
+        returns: int
+      - symbol: drand48
+        returns: double
+      - symbol: arc4random
+        returns: uint32_t
+      - symbol: arc4random_uniform
+        params:
+          - [uint32_t, upper_bound]
+        returns: uint32_t
+
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: open
+        params:
+          - [const char *, path, { argFilter: { equals: /dev/random } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]
+
+  # Docs: https://developer.apple.com/documentation/security/secrandomcopybytes(_:_:_:)?language=objc
+  - module: Security
+    settings:
+      callerFilter: { startsWith: MASTestApp }
+    hooks:
+      - SecRandomCopyBytes
+
+  - module: libcommonCrypto.dylib
+    settings:
+      callerFilter: { startsWith: MASTestApp }
+    hooks:
+      - CCRandomGenerateBytes

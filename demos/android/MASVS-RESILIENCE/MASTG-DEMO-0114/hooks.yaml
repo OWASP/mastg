@@ -1,0 +1,69 @@
+metadata:
+  id: MASTG-DEMO-0114
+  name: Detecting Emulator Detection Checks
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest }
+
+types:
+  android.content.Intent:
+    decoder: { fields: [mAction, mCategories] }
+
+hookCollections:
+  - javaClass: org.owasp.mastestapp.MastgTest
+    hooks:
+      - queryBuildValue
+
+  # Docs: https://developer.android.com/reference/android/os/Build
+  - javaClass: android.os.Build
+    hooks:
+      - getSerial
+      - getRadioVersion
+
+  # Select zero-argument public overloads so internal subscription/slot helper calls are not duplicated
+  # Docs: https://developer.android.com/reference/android/telephony/TelephonyManager
+  - javaClass: android.telephony.TelephonyManager
+    hooks:
+      - method: getLine1Number
+        params: []
+      - method: getNetworkCountryIso
+        params: []
+      - method: getNetworkType
+        params: []
+        returns: { decoder: { constant: { fields: "NETWORK_TYPE_*" } } }
+      - method: getNetworkOperator
+        params: []
+      - method: getNetworkOperatorName
+        params: []
+      - method: getPhoneType
+        params: []
+        returns: { decoder: { constant: { fields: "PHONE_TYPE_*" } } }
+      - method: getSimCountryIso
+        params: []
+      - method: getVoiceMailNumber
+        params: []
+
+  # Decode returned lists by their size to avoid dumping unrelated preinstalled packages on the device
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager
+  - javaClass: android.app.ApplicationPackageManager
+    hooks:
+      - method: hasSystemFeature
+        params:
+          - [java.lang.String, name]
+      - method: queryIntentActivities
+        returns: { decoder: { call: [size] } }
+      - getPackageInfo
+
+  # Docs: https://developer.android.com/reference/android/app/ActivityManager#getRunningServices(int)
+  - javaClass: android.app.ActivityManager
+    hooks:
+      - method: getRunningServices
+        returns: { decoder: { call: [size] } }
+
+  # Docs: https://developer.android.com/reference/android/opengl/GLES20#glGetString(int)
+  - javaClass: android.opengl.GLES20
+    hooks:
+      - method: glGetString
+        params:
+          - [int, name, { decoder: { constant: { fields: "GL_*" } } }]

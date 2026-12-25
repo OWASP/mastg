@@ -28,18 +28,18 @@ See @MASTG-KNOW-0087 for more context on bypassing runtime detection mechanisms.
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056).
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and frida-server running on the device.
-3. Run `run.sh` to spawn the app with the bypass script.
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and frida-server running on the device.
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145.
 4. Tap the **Start** button.
 5. Stop the script by pressing `Ctrl+C`.
 
-{{ bypass.js # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
 The output shows that the `connect()` call to a Frida port was blocked, followed by two `CCCrypt` calls found at runtime. The encryption call reveals the sensitive API key as plaintext input, and the decryption call reveals the same API key as plaintext output.
 
-{{ output.txt }}
+{{ output.json }}
 
 ## Evaluation
 

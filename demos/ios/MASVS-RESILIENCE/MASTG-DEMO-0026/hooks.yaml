@@ -1,0 +1,17 @@
+metadata:
+  id: MASTG-DEMO-0026
+  name: Runtime Use of LAContext.canEvaluatePolicy
+  platform: iOS
+
+settings:
+  nativeStackTrace: true
+  maxStackFrames: 5
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/localauthentication/lacontext/canevaluatepolicy(_:error:)?language=objc
+  - objcClass: LAContext
+    hooks:
+      - method: "-canEvaluatePolicy:error:"
+        params:
+          - [LAPolicy, policy]
+          - [NSError **, error, { direction: out }]

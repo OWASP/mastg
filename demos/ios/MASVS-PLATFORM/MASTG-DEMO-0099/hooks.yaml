@@ -1,0 +1,29 @@
+metadata:
+  id: MASTG-DEMO-0099
+  name: Runtime Monitoring of WebView File Access
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/webkit/wkpreferences?language=objc
+  - objcClass: WKPreferences
+    hooks:
+      - "-_setAllowFileAccessFromFileURLs:"
+      - "-setJavaScriptEnabled:"
+
+  # Docs: https://developer.apple.com/documentation/webkit/wkwebpagepreferences/allowscontentjavascript?language=objc
+  - objcClass: WKWebpagePreferences
+    hooks:
+      - "-setAllowsContentJavaScript:"
+
+  # Docs: https://developer.apple.com/documentation/webkit/wkwebviewconfiguration?language=objc
+  - objcClass: WKWebViewConfiguration
+    hooks:
+      - "-_setAllowUniversalAccessFromFileURLs:"
+
+  # Docs: https://developer.apple.com/documentation/webkit/wkwebview/loadfileurl(_:allowingreadaccessto:)?language=objc
+  - objcClass: WKWebView
+    hooks:
+      - method: "-loadFileURL:allowingReadAccessToURL:"
+        params:
+          - [NSURL *, URL]
+          - [NSURL *, readAccessURL]

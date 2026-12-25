@@ -1,0 +1,54 @@
+metadata:
+  id: MASTG-DEMO-0030
+  name: Uses of WebViews Allowing Content and File Access
+  platform: Android
+
+types:
+  android.webkit.WebView:
+    decoder: { call: [getSettings] }
+  android.webkit.WebSettings:
+    decoder:
+      call:
+        - getJavaScriptEnabled
+        - getAllowFileAccess
+        - getAllowFileAccessFromFileURLs
+        - getAllowUniversalAccessFromFileURLs
+        - getAllowContentAccess
+        - getMixedContentMode
+        - getSafeBrowsingEnabled
+
+hookCollections:
+  # Record explicit WebSettings setter calls in the Chromium WebView implementation
+  # Docs: https://developer.android.com/reference/android/webkit/WebSettings
+  - javaClass: com.android.webview.chromium.*
+    settings:
+      javaStackTrace: true
+      maxStackFrames: 3
+      callerFilter: { startsWith: org.owasp.mastestapp. }
+    hooks:
+      - setJavaScriptEnabled
+      - setAllowFileAccess
+      - setAllowFileAccessFromFileURLs
+      - setAllowUniversalAccessFromFileURLs
+      - setAllowContentAccess
+
+  # Inspect the effective WebSettings (including defaults) once the WebView finishes loading
+  # Docs: https://developer.android.com/reference/android/webkit/WebViewClient#onPageFinished(android.webkit.WebView,%20java.lang.String)
+  - javaClass: android.webkit.WebViewClient
+    hooks:
+      - method: onPageFinished
+        params:
+          - [android.webkit.WebView, view]
+          - [java.lang.String, url, { argFilter: { not: { equals: "about:blank" } } }]
+
+  # Docs: https://developer.android.com/reference/android/webkit/WebView
+  - javaClass: android.webkit.WebView
+    settings:
+      javaStackTrace: true
+      maxStackFrames: 2
+      maxLength: 200
+      callerFilter: { startsWith: org.owasp.mastestapp. }
+    hooks:
+      - loadDataWithBaseURL
+      - loadData
+      - loadUrl

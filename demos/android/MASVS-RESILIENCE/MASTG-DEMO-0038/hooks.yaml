@@ -1,0 +1,26 @@
+metadata:
+  id: MASTG-DEMO-0038
+  name: Detecting StrictMode Uses
+  platform: Android
+
+settings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+types:
+  android.os.StrictMode.VmPolicy.Builder: { decoder: { fields: [mMask] } }
+  android.os.StrictMode.ThreadPolicy.Builder: { decoder: { fields: [mMask] } }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/os/StrictMode
+  - javaClass: android.os.StrictMode
+    hooks:
+      - setVmPolicy
+      - setThreadPolicy
+
+  # Matches StrictMode.VmPolicy.Builder and StrictMode.ThreadPolicy.Builder
+  - javaClass: android.os.StrictMode.*Policy.Builder
+    hooks:
+      - "detect*"
+      - "penalty*"

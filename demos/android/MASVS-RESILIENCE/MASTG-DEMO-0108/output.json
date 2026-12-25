@@ -1,0 +1,160 @@
+[
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7980ac3000-7982f7b000 r-xp 00000000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7b000-7982f7c000 r-xp 024b8000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7c000-7982f7f000 r-xp 024b9000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7f000-7982f80000 r-xp 024bc000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f80000-7982f83000 r-xp 024bd000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f83000-7982f84000 r-xp 024c0000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f84000-7982f85000 r-xp 024c1000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7980ac3000-7982f7b000 r-xp 00000000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7b000-7982f7c000 r-xp 024b8000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7c000-7982f7f000 r-xp 024b9000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f7f000-7982f80000 r-xp 024bc000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f80000-7982f83000 r-xp 024bd000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f83000-7982f84000 r-xp 024c0000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "java.io.BufferedReader",
+    "method": "readLine",
+    "returnValue": {
+      "type": "java.lang.String",
+      "originalValue": "7982f84000-7982f85000 r-xp 024c1000 00:01 2442                           /memfd:frida-agent-64.so (deleted)",
+      "value": ""
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "doFinal",
+    "argsIn": [{ "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }],
+    "returnValue": {
+      "type": "byte[]",
+      "value": "0x4e0730de722e6a0f1cb6214e27418c5648ae7a5e90f46e7a11fa28685f07fb068a7d791cdf0fc9e03641586e3f32c2c65916a95806a2"
+    },
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:79)",
+        "org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0$0 (MainActivity.kt:101)"
+      ]
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "doFinal",
+    "argsIn": [
+      {
+        "type": "byte[]",
+        "value": "0x4e0730de722e6a0f1cb6214e27418c5648ae7a5e90f46e7a11fa28685f07fb068a7d791cdf0fc9e03641586e3f32c2c65916a95806a2"
+      }
+    ],
+    "returnValue": { "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" },
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:89)",
+        "org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0$0 (MainActivity.kt:101)"
+      ]
+    }
+  }
+]

@@ -1,0 +1,17 @@
+metadata:
+  id: MASTG-DEMO-0082
+  name: WebView WebStorage Cleanup
+  platform: Android
+
+settings:
+  javaStackTrace: true
+  maxStackFrames: 3
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+hookCollections:
+  # Frooky automatically resolves classes in the Chromium WebView DEX class loader
+  # Docs: https://developer.android.com/reference/android/webkit/WebStorage#deleteAllData()
+  - javaClass: com.android.webview.chromium.*
+    hooks:
+      - deleteAllData
+      - setDomStorageEnabled

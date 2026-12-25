@@ -23,12 +23,12 @@ The `Info.plist` declares a single purpose string, `NSLocationWhenInUseUsageDesc
 3. Use @MASTG-TECH-0138 to convert `Info.plist` to a readable format if needed.
 4. Use @MASTG-TECH-0154 to inspect the purpose strings by running `run.sh`.
 5. Install the app on a device using @MASTG-TECH-0056.
-6. Make sure @MASTG-TOOL-0039 is installed on your machine and `frida-server` is running on the device.
-7. Run `run_frida.sh` to spawn the app with Frida (@MASTG-TECH-0095).
+6. Make sure @MASTG-TOOL-0145 is installed on your machine and `frida-server` is running on the device.
+7. Run `run_frooky.sh` to spawn the app with @MASTG-TOOL-0145 (@MASTG-TECH-0095).
 8. Tap the **Start** button to trigger the countdown and observe the location access in the background.
 9. Stop the script by pressing `Ctrl+C`.
 
-{{ run_frida.sh # script.js }}
+{{ run_frooky.sh # hooks.yaml }}
 
 ## Observation
 
@@ -40,9 +40,9 @@ The only declared purpose string is:
 
 - `NSLocationWhenInUseUsageDescription`
 
-The Frida script output reveals the location APIs reached at runtime while the countdown runs.
+The @MASTG-TOOL-0145 output reveals the location APIs reached at runtime while the countdown runs.
 
-{{ output_frida.txt }}
+{{ output.json }}
 
 The runtime trace shows that tapping **Start**:
 

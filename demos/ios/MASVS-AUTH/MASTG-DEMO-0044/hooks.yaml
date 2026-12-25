@@ -1,0 +1,15 @@
+metadata:
+  id: MASTG-DEMO-0044
+  name: Runtime Use of kSecAccessControlUserPresence
+  platform: iOS
+
+settings:
+  nativeStackTrace: true
+  maxStackFrames: 5
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)?language=objc
+  - module: Security
+    hooks:
+      - SecAccessControlCreateWithFlags
+      - SecItemAdd

@@ -1,0 +1,43 @@
+[
+  {
+    "javaClass": "android.os.StrictMode.VmPolicy.Builder",
+    "method": "detectLeakedClosableObjects",
+    "returnValue": { "type": "android.os.StrictMode.VmPolicy.Builder", "value": { "mMask": 2 } },
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.enableStrictMode (MastgTest.kt:22)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:11)"
+      ]
+    }
+  },
+  {
+    "javaClass": "android.os.StrictMode.VmPolicy.Builder",
+    "method": "penaltyLog",
+    "returnValue": {
+      "type": "android.os.StrictMode.VmPolicy.Builder",
+      "value": { "mMask": 1073741826 }
+    },
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.enableStrictMode (MastgTest.kt:23)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:11)"
+      ]
+    }
+  },
+  {
+    "javaClass": "android.os.StrictMode",
+    "method": "setVmPolicy",
+    "argsIn": [
+      {
+        "type": "android.os.StrictMode.VmPolicy",
+        "value": "[StrictMode.VmPolicy; mask=1073741826]"
+      }
+    ],
+    "stackTrace": {
+      "javaStackTrace": [
+        "org.owasp.mastestapp.MastgTest.enableStrictMode (MastgTest.kt:20)",
+        "org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:11)"
+      ]
+    }
+  }
+]

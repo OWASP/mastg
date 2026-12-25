@@ -1,0 +1,37 @@
+[
+  {
+    "objcClass": "WKWebpagePreferences",
+    "method": "setAllowsContentJavaScript:",
+    "argsIn": [{ "type": "BOOL", "value": true }]
+  },
+  {
+    "objcClass": "WKPreferences",
+    "method": "_setAllowFileAccessFromFileURLs:",
+    "argsIn": [{ "type": "BOOL", "value": true }]
+  },
+  {
+    "objcClass": "WKWebViewConfiguration",
+    "method": "_setAllowUniversalAccessFromFileURLs:",
+    "argsIn": [{ "type": "BOOL", "value": false }]
+  },
+  {
+    "objcClass": "WKWebView",
+    "method": "loadFileURL:allowingReadAccessToURL:",
+    "argsIn": [
+      {
+        "type": "NSURL *",
+        "name": "URL",
+        "value": "file:///Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/B23C4EDD-CFAE-41B4-80D8-922065833F8E/Library/Caches/demoRoot/app/index.html"
+      },
+      {
+        "type": "NSURL *",
+        "name": "readAccessURL",
+        "value": "file:///Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/B23C4EDD-CFAE-41B4-80D8-922065833F8E/Library/Caches/demoRoot/"
+      }
+    ],
+    "returnValue": {
+      "type": "id",
+      "value": { "type": "WKNavigation", "value": "WKNavigation@623fc01" }
+    }
+  }
+]

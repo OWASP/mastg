@@ -1,0 +1,34 @@
+metadata:
+  id: MASTG-DEMO-0113
+  name: Runtime Monitoring of Text Input Fields Not Hiding Sensitive Data
+  platform: iOS
+
+types:
+  UITextField:
+    decoder:
+      call:
+        - text
+        - placeholder
+        - accessibilityIdentifier
+        - textInputTraits
+  UITextView:
+    decoder:
+      call:
+        - text
+        - accessibilityIdentifier
+        - textInputTraits
+  UITextInputTraits:
+    decoder:
+      call:
+        - isSecureTextEntry
+
+hookCollections:
+  # UIKit posts DidEndEditing with the UITextField / UITextView instance as `object` when a field loses focus
+  # Docs: https://developer.apple.com/documentation/foundation/nsnotificationcenter/postnotificationname:object:userinfo:?language=objc
+  - objcClass: NSNotificationCenter
+    hooks:
+      - method: "-postNotificationName:object:userInfo:"
+        params:
+          - [NSString *, name, { argFilter: { matches: "^UIText(Field|View)TextDidEndEditingNotification$" } }]
+          - [id, control]
+          - [NSDictionary *, userInfo]

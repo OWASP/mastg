@@ -1,0 +1,13 @@
+metadata:
+  id: MASTG-DEMO-0117
+  name: Extracting Sensitive Data from CCCrypt via Frida Hooking
+  platform: iOS
+
+settings:
+  nativeStackTrace: true
+  maxStackFrames: 5
+
+hookCollections:
+  - module: libcommonCrypto.dylib
+    hooks:
+      - CCCrypt
