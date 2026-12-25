@@ -37,13 +37,3 @@ hookCollections:
         params:
           - [android.webkit.WebView, view]
           - [java.lang.String, url, { argFilter: { not: { equals: "about:blank" } } }]
-
-  # Docs: https://developer.android.com/reference/android/webkit/WebView
-  - javaClass: android.webkit.WebView
-    settings:
-      maxLength: 200
-      callerFilter: { startsWith: org.owasp.mastestapp. }
-    hooks:
-      - loadDataWithBaseURL
-      - loadData
-      - loadUrl

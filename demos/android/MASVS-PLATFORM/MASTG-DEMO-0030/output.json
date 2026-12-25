@@ -20,20 +20,6 @@
     }
   },
   {
-    "javaClass": "android.webkit.WebView",
-    "method": "loadDataWithBaseURL",
-    "argsIn": [
-      { "type": "java.lang.String", "value": "file:///" },
-      {
-        "type": "java.lang.String",
-        "value": "<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>MASTG-DEMO-0030</title>\n  </head>\n  <body>\n    <h1>MASTG-DEMO-0030</h1>\n    <p>This HTML page is vulnerable to XSS. An attacker was able to inject..."
-      },
-      { "type": "java.lang.String", "value": "text/html" },
-      { "type": "java.lang.String", "value": "UTF-8" },
-      { "type": "java.lang.String", "value": null }
-    ]
-  },
-  {
     "javaClass": "android.webkit.WebViewClient",
     "method": "onPageFinished",
     "argsIn": [

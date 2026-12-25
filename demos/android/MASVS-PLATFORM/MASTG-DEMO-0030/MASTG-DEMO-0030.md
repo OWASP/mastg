@@ -60,7 +60,7 @@ A simple Python server that listens for incoming requests on port 5001 and logs 
 
 ## Observation
 
-The output shows the explicit `WebSettings` setter calls, the `loadDataWithBaseURL` call, and the effective `WebView` settings inspected via `getSettings()`. Java stack traces are also provided to help identify where in the code the settings are configured.
+The output shows the explicit `WebSettings` setter calls and the effective `WebView` settings inspected via `getSettings()`. Java stack traces are also provided to help identify where in the code the settings are configured.
 
 {{ output.json }}
 

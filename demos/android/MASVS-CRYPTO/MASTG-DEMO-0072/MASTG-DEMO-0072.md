@@ -37,7 +37,7 @@ A single RSA key pair is performing both encryption and decryption, as well as s
 In the sample output:
 
 - `KeyGenParameterSpec.Builder.$init` creates `MultiPurposeKey` with `purposes` decoded as `["PURPOSE_DECRYPT", "PURPOSE_ENCRYPT", "PURPOSE_SIGN", "PURPOSE_VERIFY"]`
-- the private key instance (`android.security.keystore2.AndroidKeyStoreRSAPrivateKey`) is consistently identified by `@dfe49059`, appearing both in `Cipher.init` with `DECRYPT_MODE` and in `Signature.initSign`
-- the matching public key instance (`com.android.org.conscrypt.OpenSSLRSAPublicKey`), identified by its identical `encoded` bytes (`0x30820122...`), appears both in `Cipher.init` with `ENCRYPT_MODE` and in `Signature.initVerify`
+- the private key instance (`android.security.keystore2.AndroidKeyStoreRSAPrivateKey`) is consistently identified by `@3d434578`, appearing both in `Cipher.init` (`RSA/ECB/PKCS1Padding`) with `DECRYPT_MODE` and in `Signature.initSign` (`SHA256withRSA`)
+- the matching public key instance (`com.android.org.conscrypt.OpenSSLRSAPublicKey`), identified by its identical `encoded` bytes (`0x30820122...`), appears both in `Cipher.init` (`RSA/ECB/PKCS1Padding`) with `ENCRYPT_MODE` and in `Signature.initVerify` (`SHA256withRSA`)
 
 These two objects form one key pair in the Android Keystore. Their appearances across different operations show the misuse.

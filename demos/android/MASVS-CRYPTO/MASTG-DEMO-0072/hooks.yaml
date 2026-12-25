@@ -9,6 +9,8 @@ settings:
 types:
   # AndroidKeyStoreRSAPrivateKey overrides toString() using the underlying KeyStore key ID
   java.security.PrivateKey: { decoder: string }
+  javax.crypto.Cipher: { decoder: hashCode }
+  java.security.Signature: { decoder: hashCode }
 
 hookCollections:
   # Docs: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder
@@ -22,6 +24,9 @@ hookCollections:
   # Docs: https://developer.android.com/reference/javax/crypto/Cipher
   - javaClass: javax.crypto.Cipher
     hooks:
+      - method: getInstance
+        params:
+          - [java.lang.String, transformation]
       - method: init
         params:
           - [int, opmode, { decoder: { constant: { fields: "*_MODE" } } }]
@@ -34,6 +39,9 @@ hookCollections:
   # Docs: https://developer.android.com/reference/java/security/Signature
   - javaClass: java.security.Signature
     hooks:
+      - method: getInstance
+        params:
+          - [java.lang.String, algorithm]
       - method: initSign
         params:
           - [java.security.PrivateKey, privateKey]
