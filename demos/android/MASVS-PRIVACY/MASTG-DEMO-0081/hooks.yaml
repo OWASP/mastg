@@ -1,0 +1,9 @@
+metadata:
+  id: MASTG-DEMO-0081
+  name: Sensitive User Data Sent to Firebase Analytics
+  platform: Android
+
+hookCollections:
+  - javaClass: com.google.firebase.analytics.FirebaseAnalytics
+    hooks:
+      - logEvent

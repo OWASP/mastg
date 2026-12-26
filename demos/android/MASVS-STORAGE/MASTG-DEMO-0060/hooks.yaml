@@ -1,0 +1,19 @@
+metadata:
+  id: MASTG-DEMO-0060
+  name: EncryptedSharedPreferences Sensitive Data Storage
+  platform: Android
+
+types:
+  # Each put method returns the editor. Show only its class instead of all values written so far.
+  android.content.SharedPreferences.Editor: { decoder: hashCode }
+
+hookCollections:
+  # Captures both EncryptedSharedPreferences.Editor (plaintext) and the underlying EditorImpl (ciphertext)
+  - javaClass: android.content.SharedPreferences.Editor
+    includeSubclasses: true
+    hooks:
+      - method: putString
+        # Skip the Tink keysets written when EncryptedSharedPreferences is created
+        params: [[ java.lang.String, key, { argFilter: { not: { startsWith: __androidx_security_crypto_ } } } ], [ java.lang.String, value ]]
+      - method: putStringSet
+        params: [[ java.lang.String, key ], [ java.util.Set, values ]]

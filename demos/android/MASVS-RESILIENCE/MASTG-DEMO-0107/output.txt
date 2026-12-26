@@ -1,0 +1,42 @@
+
+   ___    ____                                Frooky v0.13.0b5
+  / __\  / _  |    _     _    _  _   _   _    
+ / _\   | (_) |  / _ \ / _ \ | / /  | | | |   Frida host:   v17.32.3
+/ /     / / | | | (_) | (_) ||  <   | |_| |   Frida device: v17.32.3
+\/     /_/  |_|  \___/ \___/ |_|\_\  \__, |   Frida agent:  v17.32.3
+                                     |___/    
+                                              Device:  Android Emulator 5556 (emulator-5556)
+  .------.      .-------.      .------.       Target:  org.owasp.mastestapp (spawned)
+  | YAML |----->| FRIDA |----->| JSON |       Output:  output.json
+  '------'      '-------'      '------'       Runtime: QuickJS
+                                              
+                                              Keys:    R reload  S stats  E events  ^C stop
+
+09:53:54  INFO   Agent init: Android (linux/arm64), pid 3828, Frida 17.32.3
+09:53:54  INFO   Parsed hooks.yaml: 1 Java hook, 1 to resolve
+09:53:54  INFO   Resolving 1 Java hook in 1 class (hooks.yaml)
+09:53:54  INFO   Hooked javax.crypto.Cipher.doFinal(byte[]) (hooks.yaml)
+09:53:54  INFO   Loaded hooks.yaml: 1 new; hooked 1 method
+09:53:54  INFO   Hooks ready: 1 hooked
+09:53:54  INFO   targetReady: the app's code is loaded and about to run, installing the hooks that waited for it
+09:53:55  INFO   The app tries to end itself: kill(3828, SIGKILL)
+                 Java stack trace:
+                   android.os.Process.sendSignal (Process.java:-2)
+                   android.os.Process.killProcess (Process.java:1377)
+                   org.owasp.mastestapp.MastgTest.<init> (MastgTest.kt:22)
+                   org.owasp.mastestapp.MainActivityKt.MainScreen (MainActivity.kt:86)
+                   org.owasp.mastestapp.ComposableSingletons$MainActivityKt.lambda__1647210896$lambda$0 (MainActivity.kt:37)
+                   org.owasp.mastestapp.ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda0.invoke (D8$$SyntheticClass:0)
+                   androidx.compose.runtime.internal.ComposableLambdaImpl.invoke (ComposableLambda.kt:122)
+                   androidx.compose.runtime.internal.ComposableLambdaImpl.invoke (ComposableLambda.kt:52)
+                   androidx.compose.ui.platform.ComposeView.Content (ComposeView.android.kt:615)
+                   androidx.compose.ui.platform.AbstractComposeView.ensureCompositionCreated$lambda$0$0 (ComposeView.android.kt:335)
+09:53:56  INFO   Session detached: process-terminated (pid 3828), 1.8 s after spawn, 1.1 s after hooks ready
+09:53:56  INFO   No crash reported by Frida or the agent
+ # Hooks   1  │  Last Event Waiting for events...                            # Events       0  │  Event Rate     0/s  │  Running 00:02 
+  Stopped: Process terminated
+  If the app crashed, for the crash report run: adb logcat -d -b crash
+  If the app stopped responding (ANR), run: adb logcat -d -b events | grep am_anr
+  Hooks: 1 hooked
+  Events captured: 0
+  Output written to: output.json

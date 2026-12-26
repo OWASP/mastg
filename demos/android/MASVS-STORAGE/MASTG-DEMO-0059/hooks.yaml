@@ -1,0 +1,34 @@
+metadata:
+  id: MASTG-DEMO-0059
+  name: SharedPreferences Sensitive Data Storage
+  platform: Android
+
+types:
+  # Each put method returns the editor. Show only its class instead of all values written so far.
+  android.content.SharedPreferences.Editor: { decoder: hashCode }
+
+hookCollections:
+  - javaClass: android.content.SharedPreferences.Editor
+    includeSubclasses: true
+    settings:
+      javaStackTrace: true # Shows where in the app the values are written
+      maxStackFrames: 1
+    hooks:
+      - method: putString
+        params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+      - method: putStringSet
+        params: [[ java.lang.String, key ], [ java.util.Set, values ]]
+
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - method: getInstance
+        params: [[ java.lang.String, transformation ]]
+      - method: init
+        params: [[ int, opmode, { decoder: { constant: { fields: "*_MODE" } } } ], [ java.security.Key, key ]]
+      - method: doFinal
+        params: [[ "byte[]", input ]]
+
+  - javaClass: android.util.Base64
+    hooks:
+      - method: encodeToString
+        params: [[ "byte[]", input ], [ int, flags, { decoder: bitmask } ]]

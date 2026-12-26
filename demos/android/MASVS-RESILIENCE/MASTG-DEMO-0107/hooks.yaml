@@ -1,0 +1,10 @@
+metadata:
+  id: MASTG-DEMO-0107
+  name: Detecting Frida hooks and terminating the application on response
+  platform: Android
+
+hookCollections:
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - method: doFinal
+        params: [[ "byte[]", input ]]
