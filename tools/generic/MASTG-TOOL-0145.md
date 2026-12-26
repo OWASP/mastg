@@ -10,11 +10,11 @@ Frooky is a Frida-based dynamic analysis tool for Android and iOS applications. 
 ## Capabilities
 
 - Hook Java/Kotlin methods and native C/C++ functions, as well as Objective-C and Swift (preview) methods on iOS
-- Support for method overloads with specific argument signatures, and wildcards in class and method names
+- Support for method overloads with specific argument signatures, subclasses and interfaces (`includeSubclasses`), and wildcards in class and method names
 - Decoding of arguments and return values for many data types, with settings to choose the fields, constants, or format to show
 - Built-in signatures of common native functions, such as those of the C library, OpenSSL/BoringSSL, and SQLite
 - Optional Java and native stack traces with configurable depth
-- Filtering of events by argument value (`argFilter`), return value (`returnFilter`), or caller (`callerFilter`)
+- Filtering of events by argument value (`argFilter`), return value (`returnFilter`), including specific fields (`fields`), or caller (`callerFilter`)
 - JSON Lines (NDJSON) output for streamlined data processing, or a single readable JSON array
 - Setting arguments and return values to fixed values (`set`)
 - Validation of hook files without a device or app (`--validate`)
@@ -26,12 +26,12 @@ Frooky is a Frida-based dynamic analysis tool for Android and iOS applications. 
 Frooky requires Python 3.12 or later.
 
 !!! warning
-    The YAML hook files used in the MASTG require Frooky 0.13.0b2 or later, which isn't available on PyPI yet. `pip install frooky` installs an older version that doesn't support them.
+    The YAML hook files used in the MASTG require Frooky 0.13.0b5 or later, which isn't available on PyPI yet. `pip install frooky` installs an older version that doesn't support them.
 
 Until then, build and install it from source. This requires [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/):
 
 ```bash
-git clone --branch v0.13.0b2 https://github.com/frooky-org/frooky.git
+git clone --branch v0.13.0b5 https://github.com/frooky-org/frooky.git
 cd frooky
 uv sync
 uv run scripts/compile_agent.py
@@ -64,4 +64,4 @@ By default, Frooky writes the captured events and information about the session 
 frooky -U -f com.example.app --minimal --format json hooks.yaml
 ```
 
-Refer to the [official documentation](https://github.com/frooky-org/frooky/blob/v0.13.0b2/docs/README.md) for more details on command-line options and hook files.
+Refer to the [official documentation](https://github.com/frooky-org/frooky/blob/v0.13.0b5/docs/README.md) for more details on command-line options and hook files.

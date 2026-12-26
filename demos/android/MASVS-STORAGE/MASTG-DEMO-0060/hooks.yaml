@@ -8,19 +8,12 @@ types:
   android.content.SharedPreferences.Editor: { decoder: hashCode }
 
 hookCollections:
-  # What the app passes to EncryptedSharedPreferences (plaintext)
-  - javaClass: androidx.security.crypto.EncryptedSharedPreferences.Editor
+  # Captures both EncryptedSharedPreferences.Editor (plaintext) and the underlying EditorImpl (ciphertext)
+  - javaClass: android.content.SharedPreferences.Editor
+    includeSubclasses: true
     hooks:
       - method: putString
-        params: [[ java.lang.String, key ], [ java.lang.String, value ]]
+        # Skip the Tink keysets written when EncryptedSharedPreferences is created
+        params: [[ java.lang.String, key, { argFilter: { not: { startsWith: __androidx_security_crypto_ } } } ], [ java.lang.String, value ]]
       - method: putStringSet
         params: [[ java.lang.String, key ], [ java.util.Set, values ]]
-
-  # What EncryptedSharedPreferences writes to the underlying SharedPreferences (ciphertext)
-  - javaClass: android.app.SharedPreferencesImpl.EditorImpl
-    settings:
-      callerFilter: { startsWith: androidx.security.crypto.EncryptedSharedPreferences.Editor. }
-    hooks:
-      # Encrypted string sets are written with putString too
-      - method: putString
-        params: [[ java.lang.String, key ], [ java.lang.String, value ]]

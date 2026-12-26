@@ -8,7 +8,8 @@ types:
   android.content.SharedPreferences.Editor: { decoder: hashCode }
 
 hookCollections:
-  - javaClass: android.app.SharedPreferencesImpl.EditorImpl
+  - javaClass: android.content.SharedPreferences.Editor
+    includeSubclasses: true
     settings:
       javaStackTrace: true # Shows where in the app the values are written
       maxStackFrames: 1

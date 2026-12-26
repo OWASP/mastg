@@ -19,7 +19,8 @@ hookCollections:
       - method: exec
         params: [[ "java.lang.String[]", cmdarray ]]
 
-  - javaClass: android.app.ApplicationPackageManager
+  - javaClass: android.content.pm.PackageManager
+    includeSubclasses: true
     hooks:
       - method: getPackageInfo
-        params: [[ java.lang.String, packageName ], [ int, flags ]]
+        params: [[ java.lang.String, packageName ], [ int, flags, { decoder: { bitmask: { fields: "GET_*" } } } ]]

@@ -119,7 +119,10 @@
     "argsIn": [{ "type": "java.lang.String[]", "name": "cmdarray", "value": ["which", "su"] }],
     "returnValue": {
       "type": "java.lang.Process",
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7505, hasExited=false]" }
+      "value": {
+        "type": "java.lang.UNIXProcess",
+        "value": "Process[pid=3566 ,hasExited=true, exitcode=1]"
+      }
     },
     "stackTrace": {
       "javaStackTrace": [
@@ -133,7 +136,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.noshufou.android.su" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.noshufou.android.su",
     "stackTrace": {
@@ -152,7 +155,7 @@
         "name": "packageName",
         "value": "com.noshufou.android.su.elite"
       },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.noshufou.android.su.elite",
     "stackTrace": {
@@ -167,7 +170,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "eu.chainfire.supersu" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: eu.chainfire.supersu",
     "stackTrace": {
@@ -182,7 +185,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.koushikdutta.superuser" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.koushikdutta.superuser",
     "stackTrace": {
@@ -197,7 +200,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.thirdparty.superuser" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.thirdparty.superuser",
     "stackTrace": {
@@ -212,7 +215,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.yellowes.su" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.yellowes.su",
     "stackTrace": {
@@ -227,7 +230,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.topjohnwu.magisk" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.topjohnwu.magisk",
     "stackTrace": {
@@ -242,7 +245,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.kingroot.kinguser" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.kingroot.kinguser",
     "stackTrace": {
@@ -257,7 +260,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.kingo.root" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.kingo.root",
     "stackTrace": {
@@ -272,7 +275,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.smedialink.oneclickroot" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.smedialink.oneclickroot",
     "stackTrace": {
@@ -287,7 +290,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.zhiqupk.root.global" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.zhiqupk.root.global",
     "stackTrace": {
@@ -302,7 +305,7 @@
     "method": "getPackageInfo",
     "argsIn": [
       { "type": "java.lang.String", "name": "packageName", "value": "com.alephzain.framaroot" },
-      { "type": "int", "name": "flags", "value": 0 }
+      { "type": "int", "name": "flags", "value": [] }
     ],
     "exception": "android.content.pm.PackageManager$NameNotFoundException: com.alephzain.framaroot",
     "stackTrace": {
@@ -320,7 +323,7 @@
     ],
     "returnValue": {
       "type": "java.lang.Process",
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7507, hasExited=false]" }
+      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=3577, hasExited=false]" }
     },
     "stackTrace": {
       "javaStackTrace": [
@@ -337,7 +340,7 @@
     ],
     "returnValue": {
       "type": "java.lang.Process",
-      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=7508, hasExited=false]" }
+      "value": { "type": "java.lang.UNIXProcess", "value": "Process[pid=3578, hasExited=false]" }
     },
     "stackTrace": {
       "javaStackTrace": [
