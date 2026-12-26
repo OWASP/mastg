@@ -10,16 +10,12 @@ types:
         - text
         - placeholder
         - accessibilityIdentifier
-        - textInputTraits
+        - isSecureTextEntry
   UITextView:
     decoder:
       call:
         - text
         - accessibilityIdentifier
-        - textInputTraits
-  UITextInputTraits:
-    decoder:
-      call:
         - isSecureTextEntry
 
 hookCollections:

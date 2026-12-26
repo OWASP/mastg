@@ -27,7 +27,7 @@ The code configures a WebView with a custom `WebViewClient` that intercepts URL 
 `hooks.yaml` does three things:
 
 - It hooks `setWebViewClient` to reveal, at launch, the `WebViewClient` implementation the app registers. This requires no navigation.
-- It hooks the `shouldOverrideUrlLoading` and `shouldInterceptRequest` methods on `org.owasp.mastestapp.**` (filtered via `argFilter` to main-frame navigations where `isForMainFrame` is `true` so page subresources are omitted) to log each `WebResourceRequest` URL they receive at runtime and the value they return.
+- It hooks the `shouldOverrideUrlLoading` and `shouldInterceptRequest` methods on `android.webkit.WebViewClient` with `includeSubclasses: true` (filtered via `argFilter` `fields` to main-frame navigations where `isForMainFrame` is `true` so page subresources are omitted) to log each `WebResourceRequest` URL they receive at runtime and the value they return.
 - It hooks the URL inspection accessors `Uri.getHost`, `Uri.getScheme`, `Uri.getPath`, and `Uri.getAuthority` with `callerFilter` restricted to `shouldOverrideUrlLoading` and `shouldInterceptRequest` so any call made _while a handler is executing_ is recorded. A genuine allowlist check must read the host (and usually the scheme) to decide whether a URL is trusted, so if a handler runs without ever calling these, it performs no host-based validation.
 
 ## Observation

@@ -56,7 +56,7 @@ A simple Python server that listens for incoming requests on port 5001 and logs 
 
 {{ hooks.yaml # run.sh }}
 
-`hooks.yaml` hooks the `WebSettings` setter methods in Chromium's `com.android.webview.chromium.*` implementation (with Java stack traces) as well as `WebViewClient.onPageFinished`, where `types` with `call` decoders on `WebView` and `WebSettings` inspect the effective `WebSettings` values.
+`hooks.yaml` hooks the `WebSettings` setter methods (with `includeSubclasses: true` and Java stack traces) as well as `WebViewClient.onPageFinished`, where `types` with `call` decoders on `WebView` and `WebSettings` inspect the effective `WebSettings` values.
 
 ## Observation
 

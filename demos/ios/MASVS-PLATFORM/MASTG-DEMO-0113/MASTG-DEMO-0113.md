@@ -22,7 +22,7 @@ This demo uses the same sample as @MASTG-DEMO-0112.
 
 {{ hooks.yaml # run.sh }}
 
-`hooks.yaml` hooks `-[NSNotificationCenter postNotificationName:object:userInfo:]` filtered to `UITextFieldTextDidEndEditingNotification` and `UITextViewTextDidEndEditingNotification` to monitor text input controls when they lose focus, using `types` with `call` decoders on `UITextField`, `UITextView`, and `UITextInputTraits` to capture the entered `text`, `accessibilityIdentifier`, `placeholder`, and `isSecureTextEntry` attribute.
+`hooks.yaml` hooks `-[NSNotificationCenter postNotificationName:object:userInfo:]` filtered to `UITextFieldTextDidEndEditingNotification` and `UITextViewTextDidEndEditingNotification` to monitor text input controls when they lose focus, using `types` with `call` decoders on `UITextField` and `UITextView` to capture the entered `text`, `accessibilityIdentifier`, `placeholder`, and `isSecureTextEntry` attribute.
 
 ## Observation
 

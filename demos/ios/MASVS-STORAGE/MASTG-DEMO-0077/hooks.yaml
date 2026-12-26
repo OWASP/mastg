@@ -10,16 +10,14 @@ types:
         - text
         - placeholder
         - accessibilityIdentifier
-        - textInputTraits
+        - isSecureTextEntry
+        - [autocorrectionType, { decoder: { constant: { enum: UITextAutocorrectionType } } }]
+        - [spellCheckingType, { decoder: { constant: { enum: UITextSpellCheckingType } } }]
   UITextView:
     decoder:
       call:
         - text
         - accessibilityIdentifier
-        - textInputTraits
-  UITextInputTraits:
-    decoder:
-      call:
         - isSecureTextEntry
         - [autocorrectionType, { decoder: { constant: { enum: UITextAutocorrectionType } } }]
         - [spellCheckingType, { decoder: { constant: { enum: UITextSpellCheckingType } } }]

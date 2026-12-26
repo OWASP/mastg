@@ -16,9 +16,10 @@ types:
         - getAllowFileAccessFromFileURLs
 
 hookCollections:
-  # Record explicit WebSettings setter calls in the Chromium WebView implementation
+  # Record explicit WebSettings setter calls
   # Docs: https://developer.android.com/reference/android/webkit/WebSettings
-  - javaClass: com.android.webview.chromium.*
+  - javaClass: android.webkit.WebSettings
+    includeSubclasses: true
     settings:
       javaStackTrace: true # Shows where in the app the WebView settings are configured
       maxStackFrames: 1
@@ -31,6 +32,7 @@ hookCollections:
   # Inspect the effective WebSettings (including defaults) once the WebView finishes loading
   # Docs: https://developer.android.com/reference/android/webkit/WebViewClient#onPageFinished(android.webkit.WebView,%20java.lang.String)
   - javaClass: android.webkit.WebViewClient
+    includeSubclasses: true
     hooks:
       - method: onPageFinished
         params:

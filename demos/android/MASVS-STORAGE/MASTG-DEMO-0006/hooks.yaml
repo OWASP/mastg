@@ -7,7 +7,6 @@ settings:
   callerFilter: { startsWith: org.owasp.mastestapp.MastgTest. }
 
 hookCollections:
-  # Hook public Log methods; select public wtf overloads to omit internal Log.wtf(int, ...) delegation
   # Docs: https://developer.android.com/reference/android/util/Log
   - javaClass: android.util.Log
     hooks:
@@ -16,12 +15,7 @@ hookCollections:
       - i
       - w
       - e
-      - method: wtf
-        params: [java.lang.String, java.lang.String]
-      - method: wtf
-        params: [java.lang.String, java.lang.Throwable]
-      - method: wtf
-        params: [java.lang.String, java.lang.String, java.lang.Throwable]
+      - wtf
 
   # Hook public level methods without Logger.log(...) so convenience calls are not recorded multiple times
   # Docs: https://developer.android.com/reference/java/util/logging/Logger

@@ -13,10 +13,7 @@
             "text": "username",
             "placeholder": "Username",
             "accessibilityIdentifier": "username_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": { "isSecureTextEntry": false }
-            }
+            "isSecureTextEntry": false
           }
         }
       },
@@ -41,10 +38,7 @@
             "text": "password",
             "placeholder": "Password",
             "accessibilityIdentifier": "password_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": { "isSecureTextEntry": false }
-            }
+            "isSecureTextEntry": false
           }
         }
       },
@@ -69,10 +63,7 @@
             "text": "1234",
             "placeholder": "OTP 1",
             "accessibilityIdentifier": "otp_1_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": { "isSecureTextEntry": true }
-            }
+            "isSecureTextEntry": true
           }
         }
       },
@@ -97,10 +88,7 @@
             "text": "5678",
             "placeholder": "OTP 2",
             "accessibilityIdentifier": "otp_2_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": { "isSecureTextEntry": true }
-            }
+            "isSecureTextEntry": true
           }
         }
       },

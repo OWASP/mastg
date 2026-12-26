@@ -130,7 +130,7 @@
   {
     "javaClass": "android.os.Build",
     "method": "getSerial",
-    "exception": "java.lang.SecurityException: getSerial: The uid 10297 does not meet the requirements to access device identifiers."
+    "exception": "java.lang.SecurityException: getSerial: The uid 10314 does not meet the requirements to access device identifiers."
   },
   {
     "javaClass": "org.owasp.mastestapp.MastgTest",

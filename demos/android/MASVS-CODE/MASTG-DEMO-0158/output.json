@@ -7,7 +7,7 @@
         "type": "android.webkit.WebViewClient",
         "value": {
           "type": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
-          "value": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2@840c00c"
+          "value": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2@e8a9c26"
         }
       }
     ]

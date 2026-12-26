@@ -12,8 +12,7 @@ hookCollections:
   # Docs: https://developer.android.com/reference/android/app/KeyguardManager#isDeviceSecure()
   - javaClass: android.app.KeyguardManager
     hooks:
-      - method: isDeviceSecure
-        params: []
+      - isDeviceSecure
 
   # Docs: https://developer.android.com/reference/android/hardware/biometrics/BiometricManager#canAuthenticate(int)
   - javaClass: android.hardware.biometrics.BiometricManager

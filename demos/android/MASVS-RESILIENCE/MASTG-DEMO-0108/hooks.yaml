@@ -13,7 +13,6 @@ hookCollections:
   - javaClass: java.io.BufferedReader
     hooks:
       - method: readLine
-        params: []
         returns: { returnFilter: { matches: "[Ff]rida|[Gg]adget" }, set: "" }
 
   # Extract plaintext from Cipher.doFinal once detection is bypassed

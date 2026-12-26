@@ -13,14 +13,9 @@
             "text": "OWASP MAS",
             "placeholder": "Name",
             "accessibilityIdentifier": "name_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": {
-                "isSecureTextEntry": false,
-                "autocorrectionType": "UITextAutocorrectionTypeDefault",
-                "spellCheckingType": "UITextSpellCheckingTypeNo"
-              }
-            }
+            "isSecureTextEntry": false,
+            "autocorrectionType": "UITextAutocorrectionTypeDefault",
+            "spellCheckingType": "UITextSpellCheckingTypeNo"
           }
         }
       },
@@ -45,14 +40,9 @@
             "text": "mas@owasp.org",
             "placeholder": "E-Mail",
             "accessibilityIdentifier": "email_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": {
-                "isSecureTextEntry": false,
-                "autocorrectionType": "UITextAutocorrectionTypeNo",
-                "spellCheckingType": "UITextSpellCheckingTypeDefault"
-              }
-            }
+            "isSecureTextEntry": false,
+            "autocorrectionType": "UITextAutocorrectionTypeNo",
+            "spellCheckingType": "UITextSpellCheckingTypeDefault"
           }
         }
       },
@@ -77,14 +67,9 @@
             "text": "my$ecr3tP4sS!",
             "placeholder": "Password",
             "accessibilityIdentifier": "password_field",
-            "textInputTraits": {
-              "type": "UITextInputTraits",
-              "value": {
-                "isSecureTextEntry": true,
-                "autocorrectionType": "UITextAutocorrectionTypeNo",
-                "spellCheckingType": "UITextSpellCheckingTypeNo"
-              }
-            }
+            "isSecureTextEntry": true,
+            "autocorrectionType": "UITextAutocorrectionTypeNo",
+            "spellCheckingType": "UITextSpellCheckingTypeNo"
           }
         }
       },

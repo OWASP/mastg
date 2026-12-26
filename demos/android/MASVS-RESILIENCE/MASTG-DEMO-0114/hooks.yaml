@@ -21,32 +21,24 @@ hookCollections:
       - getSerial
       - getRadioVersion
 
-  # Select zero-argument public overloads so internal subscription/slot helper calls are not duplicated
   # Docs: https://developer.android.com/reference/android/telephony/TelephonyManager
   - javaClass: android.telephony.TelephonyManager
     hooks:
-      - method: getLine1Number
-        params: []
-      - method: getNetworkCountryIso
-        params: []
+      - getLine1Number
+      - getNetworkCountryIso
       - method: getNetworkType
-        params: []
         returns: { decoder: { constant: { fields: "NETWORK_TYPE_*" } } }
-      - method: getNetworkOperator
-        params: []
-      - method: getNetworkOperatorName
-        params: []
+      - getNetworkOperator
+      - getNetworkOperatorName
       - method: getPhoneType
-        params: []
         returns: { decoder: { constant: { fields: "PHONE_TYPE_*" } } }
-      - method: getSimCountryIso
-        params: []
-      - method: getVoiceMailNumber
-        params: []
+      - getSimCountryIso
+      - getVoiceMailNumber
 
   # Decode returned lists by their size to avoid dumping unrelated preinstalled packages on the device
   # Docs: https://developer.android.com/reference/android/content/pm/PackageManager
-  - javaClass: android.app.ApplicationPackageManager
+  - javaClass: android.content.pm.PackageManager
+    includeSubclasses: true
     hooks:
       - method: hasSystemFeature
         params:

@@ -131,7 +131,7 @@
     "argsIn": [{ "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }],
     "returnValue": {
       "type": "byte[]",
-      "value": "0x53ba865b75f364b346a30af73b5c6edf90ee52d7dcc6fdcc6bd5cad8796eb479aa9534c00f14d194731fd658794ec4cb0affac5a9d4d"
+      "value": "0xbf5706a906f2d68a8929d00bcab644044da9931c4e467f78d2e41b4b01f48d238cc09dc7105e2845462d694a33ffaac259f8e6474093"
     }
   },
   {
@@ -140,7 +140,7 @@
     "argsIn": [
       {
         "type": "byte[]",
-        "value": "0x53ba865b75f364b346a30af73b5c6edf90ee52d7dcc6fdcc6bd5cad8796eb479aa9534c00f14d194731fd658794ec4cb0affac5a9d4d"
+        "value": "0xbf5706a906f2d68a8929d00bcab644044da9931c4e467f78d2e41b4b01f48d238cc09dc7105e2845462d694a33ffaac259f8e6474093"
       }
     ],
     "returnValue": { "type": "byte[]", "value": "sk-OWASP-MAS-SuperSecretKey-1234567890" }

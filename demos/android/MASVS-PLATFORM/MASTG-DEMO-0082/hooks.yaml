@@ -7,9 +7,14 @@ settings:
   callerFilter: { startsWith: org.owasp.mastestapp. }
 
 hookCollections:
-  # Frooky automatically resolves classes in the Chromium WebView DEX class loader
   # Docs: https://developer.android.com/reference/android/webkit/WebStorage#deleteAllData()
-  - javaClass: com.android.webview.chromium.*
+  - javaClass: android.webkit.WebStorage
+    includeSubclasses: true
     hooks:
       - deleteAllData
+
+  # Docs: https://developer.android.com/reference/android/webkit/WebSettings#setDomStorageEnabled(boolean)
+  - javaClass: android.webkit.WebSettings
+    includeSubclasses: true
+    hooks:
       - setDomStorageEnabled

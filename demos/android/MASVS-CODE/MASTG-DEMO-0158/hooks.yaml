@@ -21,18 +21,20 @@ hookCollections:
     hooks:
       - setWebViewClient
 
-  # Hook the app's WebViewClient subclass overrides and filter to main-frame navigations (isForMainFrame == true)
+  # Hook WebViewClient subclass overrides and filter to main-frame navigations (isForMainFrame == true)
   # to omit subresource requests (stylesheets, scripts, images, analytics) loaded by the web page
-  - javaClass: org.owasp.mastestapp.**
+  # Docs: https://developer.android.com/reference/android/webkit/WebViewClient
+  - javaClass: android.webkit.WebViewClient
+    includeSubclasses: true
     hooks:
       - method: shouldOverrideUrlLoading
         params:
           - [android.webkit.WebView, view]
-          - [android.webkit.WebResourceRequest, request, { argFilter: { equals: true } }]
+          - [android.webkit.WebResourceRequest, request, { argFilter: { fields: { isForMainFrame: { equals: true } } } }]
       - method: shouldInterceptRequest
         params:
           - [android.webkit.WebView, view]
-          - [android.webkit.WebResourceRequest, request, { argFilter: { equals: true } }]
+          - [android.webkit.WebResourceRequest, request, { argFilter: { fields: { isForMainFrame: { equals: true } } } }]
 
   # Record URL component reads only when called from a WebViewClient URL handler
   # Docs: https://developer.android.com/reference/android/net/Uri
