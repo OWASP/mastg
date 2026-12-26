@@ -1,0 +1,53 @@
+metadata:
+  id: MASTG-DEMO-0072
+  name: Runtime Use of Asymmetric Key Pairs Used For Multiple Purposes
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+types:
+  # AndroidKeyStoreRSAPrivateKey overrides toString() using the underlying KeyStore key ID
+  java.security.PrivateKey: { decoder: string }
+  javax.crypto.Cipher: { decoder: hashCode }
+  java.security.Signature: { decoder: hashCode }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder
+  - javaClass: android.security.keystore.KeyGenParameterSpec.Builder
+    hooks:
+      - method: $init
+        params:
+          - [java.lang.String, keystoreAlias]
+          - [int, purposes, { decoder: { bitmask: { class: android.security.keystore.KeyProperties, fields: "PURPOSE_*" } } }]
+
+  # Docs: https://developer.android.com/reference/javax/crypto/Cipher
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - method: getInstance
+        params:
+          - [java.lang.String, transformation]
+      - method: init
+        params:
+          - [int, opmode, { decoder: { constant: { fields: "*_MODE" } } }]
+          - [java.security.Key, key]
+      - method: init
+        params:
+          - [int, opmode, { decoder: { constant: { fields: "*_MODE" } } }]
+          - [java.security.cert.Certificate, certificate]
+
+  # Docs: https://developer.android.com/reference/java/security/Signature
+  - javaClass: java.security.Signature
+    hooks:
+      - method: getInstance
+        params:
+          - [java.lang.String, algorithm]
+      - method: initSign
+        params:
+          - [java.security.PrivateKey, privateKey]
+      - method: initVerify
+        params:
+          - [java.security.PublicKey, publicKey]
+      - method: initVerify
+        params:
+          - [java.security.cert.Certificate, certificate]

@@ -1,0 +1,67 @@
+[
+  {
+    "module": "libc.so",
+    "symbol": "open",
+    "argsIn": [
+      {
+        "type": "const char *",
+        "name": "path",
+        "value": "/storage/emulated/0/Android/data/org.owasp.mastestapp/files/secret.txt"
+      },
+      { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
+    ],
+    "returnValue": {
+      "type": "int",
+      "value": {
+        "fd": 128,
+        "path": "/storage/emulated/0/Android/data/org.owasp.mastestapp/files/secret.txt"
+      }
+    },
+    "stackTrace": {
+      "javaStackTrace": [
+        "libcore.io.Linux.open (Linux.java:-2)",
+        "libcore.io.ForwardingOs.open (ForwardingOs.java:568)",
+        "libcore.io.BlockGuardOs.open (BlockGuardOs.java:274)",
+        "libcore.io.ForwardingOs.open (ForwardingOs.java:568)",
+        "android.app.ActivityThread$AndroidOs.open (ActivityThread.java:8953)",
+        "libcore.io.IoBridge.open (IoBridge.java:560)",
+        "java.io.FileOutputStream.<init> (FileOutputStream.java:259)",
+        "java.io.FileOutputStream.<init> (FileOutputStream.java:208)",
+        "org.owasp.mastestapp.MastgTest.mastgTestApi (MastgTest.kt:26)"
+      ]
+    }
+  },
+  {
+    "javaClass": "android.content.ContentResolver",
+    "method": "insert",
+    "argsIn": [
+      {
+        "type": "android.net.Uri",
+        "name": "url",
+        "value": {
+          "type": "android.net.Uri.HierarchicalUri",
+          "value": "content://media/external/downloads"
+        }
+      },
+      {
+        "type": "android.content.ContentValues",
+        "name": "values",
+        "value": {
+          "_display_name": { "type": "java.lang.String", "value": "secretFile90.txt" },
+          "mime_type": { "type": "java.lang.String", "value": "text/plain" },
+          "relative_path": { "type": "java.lang.String", "value": "Download" }
+        }
+      }
+    ],
+    "returnValue": {
+      "type": "android.net.Uri",
+      "value": {
+        "type": "android.net.Uri.HierarchicalUri",
+        "value": "content://media/external/downloads/23"
+      }
+    },
+    "stackTrace": {
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTestMediaStore (MastgTest.kt:44)"]
+    }
+  }
+]

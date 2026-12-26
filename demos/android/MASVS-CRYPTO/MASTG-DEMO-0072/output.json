@@ -1,0 +1,122 @@
+[
+  {
+    "javaClass": "android.security.keystore.KeyGenParameterSpec.Builder",
+    "method": "$init",
+    "argsIn": [
+      { "type": "java.lang.String", "name": "keystoreAlias", "value": "MultiPurposeKey" },
+      {
+        "type": "int",
+        "name": "purposes",
+        "value": ["PURPOSE_DECRYPT", "PURPOSE_ENCRYPT", "PURPOSE_SIGN", "PURPOSE_VERIFY"]
+      }
+    ]
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "getInstance",
+    "argsIn": [
+      { "type": "java.lang.String", "name": "transformation", "value": "RSA/ECB/PKCS1Padding" }
+    ],
+    "returnValue": { "type": "javax.crypto.Cipher", "value": "javax.crypto.Cipher" }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "ENCRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100b944307d70011bd518ab238b77e8da2c87a17d9ab0bca8afdee6defb3e26c2655e15ecbbe1a9d875d19086cb00c962606ef3c374db35b4053f348c508f0bf491731a0af59428222d8b7f3b92e5dbb92b4d2eeac6be97048234ad9a39dd71362aa527b78184f0bffb654f3d289f2788dfdd5ff357adf24eadfeddbd4df5feb638669e438b892bb6c5cc1bcf8cc7468a4e2c0f1fa116167ff5759d671eae9f32e6ebde00ce8f4bc25c72c68dba5890c379014b21dda146b51ec6ea3b66b2ccdfb79a60042a6ddda9070d49c368380168490b46c490590bb4adaafda15ba439b0461aef59c996d5d933d80b88cbf50ab1242403bdc40b30b90e9b1e836994505b790203010001"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "getInstance",
+    "argsIn": [
+      { "type": "java.lang.String", "name": "transformation", "value": "RSA/ECB/PKCS1Padding" }
+    ],
+    "returnValue": { "type": "javax.crypto.Cipher", "value": "javax.crypto.Cipher" }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "DECRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@3d434578"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "name": "algorithm", "value": "SHA256withRSA" }],
+    "returnValue": {
+      "type": "java.security.Signature",
+      "value": {
+        "type": "java.security.Signature.Delegate",
+        "value": "java.security.Signature.Delegate",
+        "hashCode": "e55e1d8"
+      }
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initSign",
+    "argsIn": [
+      {
+        "type": "java.security.PrivateKey",
+        "name": "privateKey",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@3d434578"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "name": "algorithm", "value": "SHA256withRSA" }],
+    "returnValue": {
+      "type": "java.security.Signature",
+      "value": {
+        "type": "java.security.Signature.Delegate",
+        "value": "java.security.Signature.Delegate",
+        "hashCode": "9a1a816"
+      }
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initVerify",
+    "argsIn": [
+      {
+        "type": "java.security.PublicKey",
+        "name": "publicKey",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100b944307d70011bd518ab238b77e8da2c87a17d9ab0bca8afdee6defb3e26c2655e15ecbbe1a9d875d19086cb00c962606ef3c374db35b4053f348c508f0bf491731a0af59428222d8b7f3b92e5dbb92b4d2eeac6be97048234ad9a39dd71362aa527b78184f0bffb654f3d289f2788dfdd5ff357adf24eadfeddbd4df5feb638669e438b892bb6c5cc1bcf8cc7468a4e2c0f1fa116167ff5759d671eae9f32e6ebde00ce8f4bc25c72c68dba5890c379014b21dda146b51ec6ea3b66b2ccdfb79a60042a6ddda9070d49c368380168490b46c490590bb4adaafda15ba439b0461aef59c996d5d933d80b88cbf50ab1242403bdc40b30b90e9b1e836994505b790203010001"
+          }
+        }
+      }
+    ]
+  }
+]

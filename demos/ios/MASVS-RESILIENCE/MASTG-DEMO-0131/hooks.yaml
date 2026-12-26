@@ -1,0 +1,32 @@
+metadata:
+  id: MASTG-DEMO-0131
+  name: Detecting Virtual Device Detection Checks
+  platform: iOS
+
+settings:
+  callerFilter: { startsWith: MASTestApp }
+  nativeStackTrace: true # Shows which VirtualDeviceDetector check made each call
+  maxStackFrames: 1
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/metal/mtlcreatesystemdefaultdevice()?language=objc
+  - module: Metal
+    hooks:
+      - symbol: MTLCreateSystemDefaultDevice
+        returns: id
+
+  - module: libsystem_c.dylib
+    hooks:
+      - symbol: sysctlbyname
+        params:
+          - [const char *, name, { argFilter: { equals: hw.machine } }]
+          - [char *, oldp, { direction: out }]
+          - [size_t *, oldlenp, { direction: inout }]
+        returns: [int, { errno: true }]
+
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: stat
+        params:
+          - [const char *, path, { argFilter: { equals: /usr/libexec/corelliumd } }]
+        returns: [int, { errno: true }]

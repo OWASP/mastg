@@ -1,0 +1,48 @@
+metadata:
+  id: MASTG-DEMO-0158
+  name: Runtime Use of WebViewClient URL Loading Handlers
+  platform: Android
+
+types:
+  android.webkit.WebView: { decoder: hashCode }
+  # Call getters to expose the URL, HTTP method, and whether the request targets the main frame
+  android.webkit.WebResourceRequest:
+    decoder:
+      call:
+        - getUrl
+        - getMethod
+        - isForMainFrame
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/webkit/WebView#setWebViewClient(android.webkit.WebViewClient)
+  - javaClass: android.webkit.WebView
+    settings:
+      callerFilter: { startsWith: org.owasp.mastestapp. }
+    hooks:
+      - setWebViewClient
+
+  # Hook WebViewClient subclass overrides and filter to main-frame navigations (isForMainFrame == true)
+  # to omit subresource requests (stylesheets, scripts, images, analytics) loaded by the web page
+  # Docs: https://developer.android.com/reference/android/webkit/WebViewClient
+  - javaClass: android.webkit.WebViewClient
+    includeSubclasses: true
+    hooks:
+      - method: shouldOverrideUrlLoading
+        params:
+          - [android.webkit.WebView, view]
+          - [android.webkit.WebResourceRequest, request, { argFilter: { fields: { isForMainFrame: { equals: true } } } }]
+      - method: shouldInterceptRequest
+        params:
+          - [android.webkit.WebView, view]
+          - [android.webkit.WebResourceRequest, request, { argFilter: { fields: { isForMainFrame: { equals: true } } } }]
+
+  # Record URL component reads only when called from a WebViewClient URL handler
+  # Docs: https://developer.android.com/reference/android/net/Uri
+  - javaClass: android.net.Uri
+    settings:
+      callerFilter: { matches: "\\.(shouldOverrideUrlLoading|shouldInterceptRequest)$" }
+    hooks:
+      - getHost
+      - getScheme
+      - getPath
+      - getAuthority

@@ -1,0 +1,9 @@
+metadata:
+  id: MASTG-DEMO-0118
+  name: Detecting Frida Hooks Before Sensitive Cryptographic Operations
+  platform: iOS
+
+hookCollections:
+  - module: libcommonCrypto.dylib
+    hooks:
+      - CCCrypt

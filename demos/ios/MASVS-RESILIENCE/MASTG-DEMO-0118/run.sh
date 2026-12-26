@@ -1,2 +1,2 @@
 #!/bin/bash
-frida -U -f org.owasp.mastestapp.MASTestApp-iOS -l ./script.js -o output.txt
+COLUMNS=135 frooky -U -f org.owasp.mastestapp.MASTestApp-iOS -v --minimal --format json hooks.yaml | tee output.txt

@@ -1,0 +1,16 @@
+metadata:
+  id: MASTG-DEMO-0126
+  name: Runtime Location Capture with a Deceptive Purpose String
+  platform: iOS
+
+settings:
+  nativeStackTrace: true # Links the location calls to LocationCapture and the countdown dismiss flow
+  maxStackFrames: 4
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager?language=objc
+  - objcClass: CLLocationManager
+    hooks:
+      - "-requestWhenInUseAuthorization"
+      - "-startUpdatingLocation"
+      - "-stopUpdatingLocation"

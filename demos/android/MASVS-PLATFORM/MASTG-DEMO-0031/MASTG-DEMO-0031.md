@@ -48,27 +48,20 @@ A simple Python server that listens for incoming requests on port 5001 and logs 
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0005)
-2. Make sure you have @MASTG-TOOL-0001 installed on your machine and the frida-server running on the device
-3. Run `run.sh` to spawn the app with Frida
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145
 4. Click the **Start** button
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI
+5. Stop the script by pressing `Ctrl+C`
 
-{{ run.sh # ../MASTG-DEMO-0030/script.js }}
+{{ hooks.yaml # run.sh }}
 
-The Frida script is designed to enumerate instances of `WebView` in the application and list their configuration values. The script does not explicitly hook the setters of the `WebView` settings but instead calls the `getSettings()` method to retrieve the current configuration.
-
-The script performs the following steps:
-
-1. Enumerates all instances of `WebView` in the application.
-2. For each `WebView` instance, it calls the `getSettings()` method to retrieve the current settings.
-3. Prints the configuration values of the `WebView` settings.
-4. Prints a backtrace when the `getSettings()` method is called to help identify where in the code the settings are being accessed.
+`hooks.yaml` hooks the `WebSettings` setter methods (with `includeSubclasses: true` and Java stack traces) as well as `WebViewClient.onPageFinished`, where `types` with `call` decoders on `WebView` and `WebSettings` inspect the effective `WebSettings` values.
 
 ## Observation
 
-The output shows that Frida found one WebView instance and lists many of the WebView settings. A backtrace is also provided to help identify where in the code the settings are being accessed.
+The output shows the explicit `WebSettings` setter calls and the effective `WebView` settings inspected via `getSettings()`. Java stack traces are also provided to help identify where in the code the settings are configured.
 
-{{ output.txt }}
+{{ output.json }}
 
 We can also see how the sensitive data was exfiltrated to the attacker's server by inspecting the server logs.
 
@@ -80,6 +73,4 @@ The test **fails** due to the following WebView settings being configured:
 
 {{ evaluation.txt }}
 
-Note that using this approach we can't really tell if the methods are explicitly called in the code since we're inspecting the WebView settings after they have been configured. However, in this case, **all methods detected must have been explicitly called in the code since the settings are not enabled by default**.
-
-As indicated by the backtrace in the output, the settings were called in the `mastgTest` method of the `MastgTestWebView` class. Since this app is a demo and symbols aren't stripped, we can even see the exact file and line number where the settings were configured: `MastgTestWebView.kt:25`.
+As indicated by the setter events and stack traces in `output.json`, `setJavaScriptEnabled(true)` (`MastgTestWebView.kt:30`), `setAllowFileAccess(true)` (`MastgTestWebView.kt:37`), and `setAllowFileAccessFromFileURLs(true)` (`MastgTestWebView.kt:42`) were explicitly called in the `mastgTest` method of the `MastgTestWebView` class, while `getAllowUniversalAccessFromFileURLs` remained `false`. Since this app is a demo and symbols aren't stripped, we can see the exact file and line numbers where the settings were configured.

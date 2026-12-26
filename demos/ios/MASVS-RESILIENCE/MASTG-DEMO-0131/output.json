@@ -1,0 +1,63 @@
+[
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "sysctlbyname",
+    "argsIn": [
+      { "type": "const char *", "name": "name", "value": "hw.machine" },
+      { "type": "size_t *", "name": "oldlenp", "value": 0 }
+    ],
+    "argsOut": [
+      { "type": "char *", "name": "oldp", "value": null },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "returnValue": { "type": "int", "value": 0 },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x1024e99b0)"
+      ]
+    }
+  },
+  {
+    "module": "libsystem_c.dylib",
+    "symbol": "sysctlbyname",
+    "argsIn": [
+      { "type": "const char *", "name": "name", "value": "hw.machine" },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "argsOut": [
+      { "type": "char *", "name": "oldp", "value": "arm64" },
+      { "type": "size_t *", "name": "oldlenp", "value": 6 }
+    ],
+    "returnValue": { "type": "int", "value": 0 },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in VirtualDeviceDetector.currentMachineIdentifier() (MASTestApp.debug.dylib:0x1024eb470)"
+      ]
+    }
+  },
+  {
+    "module": "Metal",
+    "symbol": "MTLCreateSystemDefaultDevice",
+    "returnValue": { "type": "id", "value": "0x1039a5400" },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "VirtualDeviceDetector.metalIndicator() (MASTestApp.debug.dylib:0x1024e9dc8)"
+      ]
+    }
+  },
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "stat",
+    "argsIn": [{ "type": "const char *", "name": "path", "value": "/usr/libexec/corelliumd" }],
+    "returnValue": {
+      "type": "int",
+      "value": -1,
+      "errno": { "number": 2, "name": "ENOENT", "message": "No such file or directory" }
+    },
+    "stackTrace": {
+      "nativeStackTrace": [
+        "closure #1 in VirtualDeviceDetector.corelliumDaemonExists() (MASTestApp.debug.dylib:0x1024ebb70)"
+      ]
+    }
+  }
+]

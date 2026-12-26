@@ -1,0 +1,41 @@
+[
+  {
+    "module": "Security",
+    "symbol": "SecAccessControlCreateWithFlags",
+    "argsIn": [
+      { "type": "CFAllocatorRef", "name": "allocator", "value": null },
+      { "type": "CFTypeRef", "name": "protection", "value": { "type": "NSString", "value": "ak" } },
+      {
+        "type": "SecAccessControlCreateFlags",
+        "name": "flags",
+        "value": ["kSecAccessControlBiometryAny"]
+      },
+      { "type": "CFErrorRef *", "name": "error", "value": null }
+    ],
+    "returnValue": {
+      "type": "SecAccessControlRef",
+      "value": "<SecAccessControlRef: ak;od(cbio(pbioc()));odel(true);oe(true)>"
+    }
+  },
+  {
+    "module": "Security",
+    "symbol": "SecItemAdd",
+    "argsIn": [
+      {
+        "type": "CFDictionaryRef",
+        "name": "attributes",
+        "value": {
+          "acct": { "type": "NSString", "value": "com.mastg.sectoken" },
+          "v_Data": { "type": "NSData", "value": "8767086b9f6f976g-a8df76" },
+          "accc": {
+            "type": "NSObject",
+            "value": "<SecAccessControlRef: ak;od(cbio(pbioc()));odel(true);oe(true)>"
+          },
+          "class": { "type": "NSString", "value": "genp" }
+        }
+      }
+    ],
+    "argsOut": [{ "type": "CFTypeRef *", "name": "result", "value": null }],
+    "returnValue": { "type": "OSStatus", "value": "errSecSuccess" }
+  }
+]

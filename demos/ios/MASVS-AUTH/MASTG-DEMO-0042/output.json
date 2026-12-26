@@ -1,0 +1,23 @@
+[
+  {
+    "objcClass": "LAContext",
+    "method": "evaluatePolicy:localizedReason:reply:",
+    "argsIn": [
+      {
+        "type": "LAPolicy",
+        "name": "policy",
+        "value": "LAPolicyDeviceOwnerAuthenticationWithBiometrics"
+      },
+      {
+        "type": "NSString *",
+        "name": "localizedReason",
+        "value": "Authenticate to access your token"
+      },
+      {
+        "type": "id",
+        "name": "reply",
+        "value": { "type": "NSBlock", "value": "NSBlock@11c60451" }
+      }
+    ]
+  }
+]

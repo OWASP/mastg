@@ -15,33 +15,32 @@ This demo uses the same sample as @MASTG-DEMO-0098.
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056).
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and the `frida-server` running on the device.
-3. Launch the MASTestApp on the device.
-4. Run `run.sh` to attach Frida to the running app.
-5. Click the **Start** button in the app to trigger the WebView configuration.
-6. Stop the script by pressing `Ctrl+C`.
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the `frida-server` running on the device.
+3. Run `run.sh` to spawn the app with @MASTG-TOOL-0145.
+4. Click the **Start** button in the app to trigger the WebView configuration.
+5. Stop the script by pressing `Ctrl+C`.
 
-{{ run.sh # script.js }}
+{{ hooks.yaml # run.sh }}
 
-The Frida script hooks several WebKit APIs at runtime and logs their arguments when they are invoked:
+`hooks.yaml` hooks several WebKit APIs at runtime and logs their arguments when they are invoked:
 
 - `WKPreferences _setAllowFileAccessFromFileURLs:` to detect when the app enables access from `file://` pages to other local files.
 - `WKWebViewConfiguration _setAllowUniversalAccessFromFileURLs:` to detect when the app allows `file://` pages to access any origin.
-- `WKPreferences setJavaScriptEnabled:` to determine whether JavaScript execution is enabled in the WebView.
+- `WKWebpagePreferences setAllowsContentJavaScript:` and `WKPreferences setJavaScriptEnabled:` to determine whether JavaScript execution is enabled in the WebView.
 - `WKWebView loadFileURL:allowingReadAccessToURL:` to identify when the app loads local files into a WebView and to capture both the loaded file and the granted read access scope.
 
 ## Observation
 
 The output shows that the application enables file access from `file://` URLs in the WebView and loads a local HTML file from a demo directory under the app's caches directory.
 
-{{ output.txt }}
+{{ output.json }}
 
 The logs indicate that:
 
-- `allowFileAccessFromFileURLs` is set to `1`.
-- `allowUniversalAccessFromFileURLs` remains `0` (disabled).
-- The WebView loads a local file such as `.../Library/Caches/demoRoot/index.html`.
-- `allowingReadAccessTo` is set to the `demoRoot` directory under the app's caches directory `.../Library/Caches/demoRoot/`.
+- `_setAllowFileAccessFromFileURLs:` is called with `true`.
+- `_setAllowUniversalAccessFromFileURLs:` is called with `false` (disabled).
+- The WebView loads a local file such as `.../Library/Caches/demoRoot/app/index.html`.
+- `allowingReadAccessToURL:` is set to the `demoRoot` directory under the app's caches directory `.../Library/Caches/demoRoot/`.
 
 ## Evaluation
 

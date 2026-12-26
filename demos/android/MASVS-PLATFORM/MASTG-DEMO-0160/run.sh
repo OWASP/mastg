@@ -1,4 +1,2 @@
 #!/bin/bash
-
-# Spawn the app with Frida, hook the accessibility data sensitivity setters, and dump the view hierarchy
-frida -U -f org.owasp.mastestapp -l ./script.js -o output.txt
+COLUMNS=135 frooky -U -f org.owasp.mastestapp -l dump_views.js --minimal --format json hooks.yaml | tee output.txt

@@ -1,0 +1,30 @@
+metadata:
+  id: MASTG-DEMO-0006
+  name: Tracing Common Logging APIs Looking for Secrets
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest. }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/util/Log
+  - javaClass: android.util.Log
+    hooks:
+      - v
+      - d
+      - i
+      - w
+      - e
+      - wtf
+
+  # Hook public level methods without Logger.log(...) so convenience calls are not recorded multiple times
+  # Docs: https://developer.android.com/reference/java/util/logging/Logger
+  - javaClass: java.util.logging.Logger
+    hooks:
+      - severe
+      - warning
+      - info
+      - config
+      - fine
+      - finer
+      - finest

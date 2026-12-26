@@ -1,0 +1,11 @@
+[
+  {
+    "objcClass": "LAContext",
+    "method": "canEvaluatePolicy:error:",
+    "argsIn": [
+      { "type": "LAPolicy", "name": "policy", "value": "LAPolicyDeviceOwnerAuthentication" }
+    ],
+    "argsOut": [{ "type": "NSError **", "name": "error", "value": null }],
+    "returnValue": { "type": "BOOL", "value": true }
+  }
+]

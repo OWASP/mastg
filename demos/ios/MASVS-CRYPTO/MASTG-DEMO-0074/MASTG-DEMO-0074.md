@@ -1,6 +1,6 @@
 ---
 platform: ios
-title: Uses of Insecure Random Number Generation with frida-trace
+title: Uses of Insecure Random Number Generation with Frooky
 code: [swift]
 id: MASTG-DEMO-0074
 test: MASTG-TEST-0349
@@ -15,16 +15,16 @@ This demo uses the same sample code as in @MASTG-DEMO-0073. It demonstrates the 
 ## Steps
 
 1. Install the app on a device (@MASTG-TECH-0056)
-2. Make sure you have @MASTG-TOOL-0039 installed on your machine and the frida-server running on the device
-3. Run `run.sh` to spawn your app with Frida
+2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
+3. Run `run.sh` to spawn your app with @MASTG-TOOL-0145
 4. Click the **Start** button
 5. Stop the script by pressing `Ctrl+C`
 
-{{ run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-{{ output.txt }}
+{{ output.json }}
 
 This output contains both insecure and secure APIs. For this test case the interesting calls are:
 
@@ -35,4 +35,4 @@ This output contains both insecure and secure APIs. For this test case the inter
 
 The test fails because insecure PRNGs are used in a security relevant context. See the evaluation section in @MASTG-DEMO-0073 for more details.
 
-The same output also shows calls to secure sources such as `SecRandomCopyBytes`, `CCRandomGenerateBytes`, `SystemRandomNumberGenerator`, and the Swift standard library's `FixedWidthInteger.random` implementation. These are present in the sample for contrast, but they are not the reason the test fails.
+The same output also shows calls to secure sources such as `SecRandomCopyBytes`, `CCRandomGenerateBytes`, `arc4random`, `arc4random_uniform`, and `/dev/random`. These are present in the sample for contrast, but they are not the reason the test fails.

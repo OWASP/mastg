@@ -1,1 +1,42 @@
-[+] CCCrypt hooked: extracting sensitive cryptographic data
+19:52:00  INFO   Attached to PID 64121 after frida-helper crashed 2x while the simulator app was starting
+
+   ___    ____                                Frooky v0.13.0b3
+  / __\  / _  |    _     _    _  _   _   _
+ / _\   | (_) |  / _ \ / _ \ | / /  | | | |   Frida host:   v17.32.3
+/ /     / / | | | (_) | (_) ||  <   | |_| |   Frida device: v17.32.3
+\/     /_/  |_|  \___/ \___/ |_|\_\  \__, |   Frida agent:  v17.32.3
+                                     |___/
+                                              Device:  Local System (local)
+  .------.      .-------.      .------.       Target:  org.owasp.mastestapp.MASTestApp-iOS (launched, attached)
+  | YAML |----->| FRIDA |----->| JSON |       Output:  output.json
+  '------'      '-------'      '------'       Runtime: QuickJS
+
+                                              Keys:    R reload  S stats  E events  ^C stop
+
+19:52:00  INFO   Launched org.owasp.mastestapp.MASTestApp-iOS in the iOS Simulator via simctl and attached (not suspended; first
+                 startup calls may be missed)
+19:52:00  INFO   Agent init: iOS (darwin/arm64), pid 64121, Frida 17.32.3
+19:52:00  INFO   Parsed hooks.yaml: 1 native hook, 1 to resolve
+19:52:00  INFO   Resolving 1 native hook in 1 module (hooks.yaml)
+19:52:00  INFO   Hooked libcommonCrypto.dylib!CCCrypt at 0x25b37a51c (hooks.yaml)
+19:52:00  INFO   Loaded hooks.yaml: 1 new; hooked 1 function
+19:52:00  INFO   Hooks ready: 1 hooked
+19:52:03  INFO   The app tries to end itself: exit(0)
+                 Native stack trace:
+                   static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x1025cd364)
+                   0x9b87 (0x9b87) (:0x1025d5b88)
+                   <deduplicated_symbol> (SwiftUI:0x1c9cd6d30)
+                   specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)
+                   ButtonAction.callAsFunction() (SwiftUI:0x1ca3e1868)
+                   <deduplicated_symbol> (SwiftUI:0x1c96799fc)
+                   ButtonBehavior.ended() (SwiftUI:0x1c9c65a0c)
+                   partial apply for implicit closure #2 in implicit closure #1 in ButtonBehavior.body.getter (SwiftUI:0x1c9c6bbb4)
+                   partial apply for closure #1 in closure #2 in closure #1 in _ButtonGesture.internalBody.getter (SwiftUI:0x1ca387484)
+                   specialized static MainActor.assumeIsolated<A>(_:file:line:) (SwiftUI:0x1ca41cbf8)
+19:52:03  INFO   Session detached: process-terminated (pid 64121), 2.9 s after attach, 2.5 s after hooks ready
+19:52:03  INFO   No crash reported by Frida or the agent
+ # Hooks   1  │  Last Event Waiting for events...                            # Events       0  │  Event Rate     0/s  │  Running 00:05
+  Stopped: Process terminated
+  Hooks: 1 hooked
+  Events captured: 0
+  Output written to: output.json

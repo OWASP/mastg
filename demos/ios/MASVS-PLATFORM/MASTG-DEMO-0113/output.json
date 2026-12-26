@@ -1,0 +1,102 @@
+[
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "username",
+            "placeholder": "Username",
+            "accessibilityIdentifier": "username_field",
+            "isSecureTextEntry": false
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  },
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "password",
+            "placeholder": "Password",
+            "accessibilityIdentifier": "password_field",
+            "isSecureTextEntry": false
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  },
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "1234",
+            "placeholder": "OTP 1",
+            "accessibilityIdentifier": "otp_1_field",
+            "isSecureTextEntry": true
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  },
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "SwiftUI.UIKitTextField",
+          "value": {
+            "text": "5678",
+            "placeholder": "OTP 2",
+            "accessibilityIdentifier": "otp_2_field",
+            "isSecureTextEntry": true
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  }
+]

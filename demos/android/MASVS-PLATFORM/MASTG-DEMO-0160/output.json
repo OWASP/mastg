@@ -1,0 +1,34 @@
+[
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "argsIn": [{ "type": "int", "name": "mode", "value": "ACCESSIBILITY_DATA_SENSITIVE_YES" }],
+    "stackTrace": {
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:53)"]
+    }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setFilterTouchesWhenObscured",
+    "argsIn": [{ "type": "boolean", "name": "filter", "value": true }],
+    "stackTrace": {
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:58)"]
+    }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "argsIn": [{ "type": "int", "name": "mode", "value": "ACCESSIBILITY_DATA_SENSITIVE_YES" }],
+    "stackTrace": {
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:65)"]
+    }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "argsIn": [{ "type": "int", "name": "mode", "value": "ACCESSIBILITY_DATA_SENSITIVE_NO" }],
+    "stackTrace": {
+      "javaStackTrace": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:75)"]
+    }
+  }
+]

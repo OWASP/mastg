@@ -1,0 +1,22 @@
+metadata:
+  id: MASTG-DEMO-0042
+  name: Runtime Use of LAContext.evaluatePolicy
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/localauthentication/lacontext/evaluatepolicy(_:localizedreason:reply:)?language=objc
+  - objcClass: LAContext
+    hooks:
+      - method: "-evaluatePolicy:localizedReason:reply:"
+        params:
+          - [LAPolicy, policy]
+          - [NSString *, localizedReason]
+          - [id, reply]
+
+  # Also hook Keychain access-control APIs to verify whether biometric Keychain protection is used
+  # Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)?language=objc
+  - module: Security
+    hooks:
+      - SecAccessControlCreateWithFlags
+      - SecItemAdd
+      - SecItemCopyMatching

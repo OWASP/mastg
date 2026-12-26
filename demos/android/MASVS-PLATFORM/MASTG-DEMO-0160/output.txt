@@ -1,54 +1,52 @@
-[*] Hooks installed. Tap Start, or call dumpViews() to dump the current screen.
 
-[setAccessibilityDataSensitive] android.widget.EditText hint="Password" mode=YES
-    at android.view.View.setAccessibilityDataSensitive(Native Method)
-    at org.owasp.mastestapp.MastgTest.mastgTest(MastgTest.kt:53)
-    at org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0(MainActivity.kt:97)
-    at org.owasp.mastestapp.MainActivityKt.$r8$lambda$R4Oi7w_P465QEr26at0FWIUKYxE(Unknown Source:0)
-    at org.owasp.mastestapp.MainActivityKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-    at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
+   ___    ____                                Frooky v0.13.0b3
+  / __\  / _  |    _     _    _  _   _   _    
+ / _\   | (_) |  / _ \ / _ \ | / /  | | | |   Frida host:   v17.32.3
+/ /     / / | | | (_) | (_) ||  <   | |_| |   Frida device: v17.32.3
+\/     /_/  |_|  \___/ \___/ |_|\_\  \__, |   Frida agent:  v17.32.3
+                                     |___/    
+                                              Device:  Android Emulator 5556 (emulator-5556)
+  .------.      .-------.      .------.       Target:  org.owasp.mastestapp (spawned)
+  | YAML |----->| FRIDA |----->| JSON |       Output:  output.json
+  '------'      '-------'      '------'       Runtime: QuickJS
+                                              
+                                              Keys:    R reload  S stats  E events  ^C stop
 
-[setFilterTouchesWhenObscured] android.widget.EditText hint="One-time code" enabled=true
-    at android.view.View.setFilterTouchesWhenObscured(Native Method)
-    at org.owasp.mastestapp.MastgTest.mastgTest(MastgTest.kt:58)
-    at org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0(MainActivity.kt:97)
-    at org.owasp.mastestapp.MainActivityKt.$r8$lambda$R4Oi7w_P465QEr26at0FWIUKYxE(Unknown Source:0)
-    at org.owasp.mastestapp.MainActivityKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-    at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
+18:48:35  WARN   A -l script uses frida-java-bridge: if it hooks a Java method also declared in your hook files, the later hook 
+                 replaces the earlier one.
+18:48:36  INFO   Hooks ready: 2 hooked
+18:48:44  INFO   [dump_views.js] 
+                 [*] View hierarchy of org.owasp.mastestapp.MainActivity:
+18:48:44  INFO   [dump_views.js] com.android.internal.policy.DecorView isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                   android.widget.LinearLayout isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                     android.view.ViewStub id=action_mode_bar_stub isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                     android.widget.FrameLayout id=content isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                       androidx.compose.ui.platform.ComposeView isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                         androidx.compose.ui.platform.AndroidComposeView isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                           android.view.View isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                           androidx.compose.ui.platform.AndroidViewsHandler isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                           androidx.compose.material.ripple.RippleContainer isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                             androidx.compose.material.ripple.RippleHostView isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                       android.widget.LinearLayout isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                         android.widget.EditText hint="Username" isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                         android.widget.EditText hint="Password" isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
+                         android.widget.EditText hint="One-time code" isAccessibilityDataSensitive=true filterTouchesWhenObscured=true
+                         android.widget.LinearLayout isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
+                           android.widget.EditText hint="Card number" isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
+                           android.widget.Button text="Confirm Payment" isAccessibilityDataSensitive=false 
+                 filterTouchesWhenObscured=false
+                         android.widget.Button text="Cancel" isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+                   androidx.activity.EdgeToEdge$enableEdgeToEdge$1$2 isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
+18:48:44  INFO   [dump_views.js] 
+                 [*] Finished dumping the view hierarchy.
+   # Hooks   2  │  Last Event android.view.View.setAccessibilityDataSensitive  # Events       4  │  Event Rate     0/s  │  Running 00:13 
+  Stopped: stopped by user (Ctrl+C)
+  Hooks: 2 hooked
+  Events captured: 4
+  Output written to: output.json
 
-[setAccessibilityDataSensitive] android.widget.LinearLayout mode=YES
-    at android.view.View.setAccessibilityDataSensitive(Native Method)
-    at org.owasp.mastestapp.MastgTest.mastgTest(MastgTest.kt:65)
-    at org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0(MainActivity.kt:97)
-    at org.owasp.mastestapp.MainActivityKt.$r8$lambda$R4Oi7w_P465QEr26at0FWIUKYxE(Unknown Source:0)
-    at org.owasp.mastestapp.MainActivityKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-    at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
-
-[setAccessibilityDataSensitive] android.widget.Button text="Confirm Payment" mode=NO
-    at android.view.View.setAccessibilityDataSensitive(Native Method)
-    at org.owasp.mastestapp.MastgTest.mastgTest(MastgTest.kt:75)
-    at org.owasp.mastestapp.MainActivityKt.MainScreen$lambda$4$0(MainActivity.kt:97)
-    at org.owasp.mastestapp.MainActivityKt.$r8$lambda$R4Oi7w_P465QEr26at0FWIUKYxE(Unknown Source:0)
-    at org.owasp.mastestapp.MainActivityKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-    at androidx.compose.foundation.AbstractClickableNode.performClick(Clickable.kt:1701)
-
-[*] View hierarchy of org.owasp.mastestapp.MainActivity:
-com.android.internal.policy.DecorView isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-  android.widget.LinearLayout isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-    android.view.ViewStub id=action_mode_bar_stub isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-    android.widget.FrameLayout id=content isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-      androidx.compose.ui.platform.ComposeView isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-        androidx.compose.ui.platform.AndroidComposeView isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-          androidx.compose.material.ripple.RippleContainer isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-            androidx.compose.material.ripple.RippleHostView isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-      android.widget.LinearLayout isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-        android.widget.EditText hint="Username" isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-        android.widget.EditText hint="Password" isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
-        android.widget.EditText hint="One-time code" isAccessibilityDataSensitive=true filterTouchesWhenObscured=true
-        android.widget.LinearLayout isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
-          android.widget.EditText hint="Card number" isAccessibilityDataSensitive=true filterTouchesWhenObscured=false
-          android.widget.Button text="Confirm Payment" isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-        android.widget.Button text="Cancel" isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-  androidx.activity.EdgeToEdge$enableEdgeToEdge$1$2 isAccessibilityDataSensitive=false filterTouchesWhenObscured=false
-
-[*] Finished dumping the view hierarchy.

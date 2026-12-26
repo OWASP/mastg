@@ -1,0 +1,189 @@
+[
+  {
+    "id": "501c9267-4a46-4b1d-9aba-893cba84ca86",
+    "timestamp": "2026-12-25T17:21:33.767Z",
+    "type": "session-start",
+    "frooky": "0.13.0b3",
+    "frida": { "host": "17.32.3", "device": "17.32.3", "agent": "17.32.3" },
+    "runtime": "qjs",
+    "device": { "name": "Local System", "platform": "iOS", "arch": "arm64" },
+    "target": {
+      "identifier": "org.owasp.mastestapp.MASTestApp-iOS",
+      "name": "MASTestApp",
+      "pid": 42019,
+      "spawned": false,
+      "version": "1.0",
+      "build": "1"
+    }
+  },
+  {
+    "id": "80c16b33-feeb-45f2-b6d6-1207e5c6e16f",
+    "timestamp": "2026-12-25T17:21:33.768Z",
+    "type": "hook-file",
+    "state": "loaded",
+    "hookFile": "MASTG-DEMO-0127",
+    "path": "hooks.yaml",
+    "sha256": "f58f7a2c9f849bf67162c8afd4d62b0ccb2f40c9c1a374383f3eedafba6b72a5",
+    "metadata": {
+      "id": "MASTG-DEMO-0127",
+      "name": "Unjustified Capability Exposure due to Excessive Entitlements",
+      "platform": "iOS"
+    }
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f0e",
+    "timestamp": "2026-12-25T17:21:33.900Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "isHealthDataAvailable",
+    "methodType": "class"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f10",
+    "timestamp": "2026-12-25T17:21:33.901Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "requestAuthorizationToShareTypes:readTypes:completion:",
+    "methodType": "instance"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f12",
+    "timestamp": "2026-12-25T17:21:33.901Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "authorizationStatusForType:",
+    "methodType": "instance"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f14",
+    "timestamp": "2026-12-25T17:21:33.902Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "getRequestStatusForAuthorizationToShareTypes:readTypes:completion:",
+    "methodType": "instance"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f16",
+    "timestamp": "2026-12-25T17:21:33.902Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "executeQuery:",
+    "methodType": "instance"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f18",
+    "timestamp": "2026-12-25T17:21:33.902Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "saveObject:withCompletion:",
+    "methodType": "instance"
+  },
+  {
+    "id": "84fd4911-3e16-431d-b793-36e84ed47f1a",
+    "timestamp": "2026-12-25T17:21:33.903Z",
+    "type": "hook",
+    "state": "hooked",
+    "hookFile": "MASTG-DEMO-0127",
+    "kind": "objc",
+    "objcClass": "HKHealthStore",
+    "method": "saveObjects:withCompletion:",
+    "methodType": "instance"
+  },
+  {
+    "id": "c309dfcc-98d7-4038-948e-b12dcda1c97b",
+    "timestamp": "2026-12-25T17:21:42.398Z",
+    "type": "session-end",
+    "reason": "user-interrupt",
+    "duration": 8.776,
+    "hooks": [
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "isHealthDataAvailable",
+        "methodType": "class",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "requestAuthorizationToShareTypes:readTypes:completion:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "authorizationStatusForType:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "getRequestStatusForAuthorizationToShareTypes:readTypes:completion:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "executeQuery:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "saveObject:withCompletion:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      },
+      {
+        "hookFile": "MASTG-DEMO-0127",
+        "kind": "objc",
+        "objcClass": "HKHealthStore",
+        "method": "saveObjects:withCompletion:",
+        "methodType": "instance",
+        "state": "hooked",
+        "recorded": 0,
+        "filtered": 0
+      }
+    ]
+  }
+]

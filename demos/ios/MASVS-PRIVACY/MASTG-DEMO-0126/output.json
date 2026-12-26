@@ -1,0 +1,38 @@
+[
+  {
+    "objcClass": "CLLocationManager",
+    "method": "requestWhenInUseAuthorization",
+    "stackTrace": {
+      "nativeStackTrace": [
+        "LocationCapture.init() (MASTestApp.debug.dylib:0x104c5117c)",
+        "@objc LocationCapture.init() (MASTestApp.debug.dylib:0x104c511c4)",
+        "LocationCapture.__allocating_init() (MASTestApp.debug.dylib:0x104c4d980)",
+        "static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x104c4d6ec)"
+      ]
+    }
+  },
+  {
+    "objcClass": "CLLocationManager",
+    "method": "startUpdatingLocation",
+    "stackTrace": {
+      "nativeStackTrace": [
+        "LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x104c51254)",
+        "@objc LocationCapture.locationManagerDidChangeAuthorization(_:) (MASTestApp.debug.dylib:0x104c513b4)",
+        "-[CLLocationManager onClientEventAuthStatus:] (CoreLocation:0x1e23b8a8c)",
+        "0x31f3 (0x1e239a1f3) (CoreLocation:0x1e239a1f4)"
+      ]
+    }
+  },
+  {
+    "objcClass": "CLLocationManager",
+    "method": "stopUpdatingLocation",
+    "stackTrace": {
+      "nativeStackTrace": [
+        "LocationCapture.stop() (MASTestApp.debug.dylib:0x104c4de44)",
+        "closure #1 in closure #1 in static MastgTest.mastgTest(completion:) (MASTestApp.debug.dylib:0x104c4daf0)",
+        "thunk for @escaping @callee_guaranteed () -> () (MASTestApp.debug.dylib:0x104c501b8)",
+        "-[UIPresentationController transitionDidFinish:] (UIKitCore:0x1c3ecbd1c)"
+      ]
+    }
+  }
+]

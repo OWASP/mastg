@@ -1,0 +1,57 @@
+[
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "open",
+    "argsIn": [
+      {
+        "type": "const char *",
+        "name": "path",
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Documents/secret.json"
+      },
+      { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
+    ],
+    "returnValue": {
+      "type": "int",
+      "value": {
+        "fd": 4,
+        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Documents/secret.json"
+      }
+    }
+  },
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "open",
+    "argsIn": [
+      {
+        "type": "const char *",
+        "name": "path",
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/secret.json"
+      },
+      { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
+    ],
+    "returnValue": {
+      "type": "int",
+      "value": {
+        "fd": 4,
+        "path": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/secret.json"
+      }
+    }
+  },
+  {
+    "module": "libsystem_kernel.dylib",
+    "symbol": "open",
+    "argsIn": [
+      {
+        "type": "const char *",
+        "name": "path",
+        "value": "/Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/A99F9AB0-52C1-4696-88DC-051124834CFA/Library/Application Support/secret.json"
+      },
+      { "type": "int", "name": "flags", "value": ["O_WRONLY", "O_CREAT", "O_TRUNC"] }
+    ],
+    "returnValue": {
+      "type": "int",
+      "value": { "fd": -1, "path": null },
+      "errno": { "number": 2, "name": "ENOENT", "message": "No such file or directory" }
+    }
+  }
+]

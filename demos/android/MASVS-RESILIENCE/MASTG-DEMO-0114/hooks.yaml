@@ -1,0 +1,61 @@
+metadata:
+  id: MASTG-DEMO-0114
+  name: Detecting Emulator Detection Checks
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest }
+
+types:
+  android.content.Intent:
+    decoder: { fields: [mAction, mCategories] }
+
+hookCollections:
+  - javaClass: org.owasp.mastestapp.MastgTest
+    hooks:
+      - queryBuildValue
+
+  # Docs: https://developer.android.com/reference/android/os/Build
+  - javaClass: android.os.Build
+    hooks:
+      - getSerial
+      - getRadioVersion
+
+  # Docs: https://developer.android.com/reference/android/telephony/TelephonyManager
+  - javaClass: android.telephony.TelephonyManager
+    hooks:
+      - getLine1Number
+      - getNetworkCountryIso
+      - method: getNetworkType
+        returns: { decoder: { constant: { fields: "NETWORK_TYPE_*" } } }
+      - getNetworkOperator
+      - getNetworkOperatorName
+      - method: getPhoneType
+        returns: { decoder: { constant: { fields: "PHONE_TYPE_*" } } }
+      - getSimCountryIso
+      - getVoiceMailNumber
+
+  # Decode returned lists by their size to avoid dumping unrelated preinstalled packages on the device
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager
+  - javaClass: android.content.pm.PackageManager
+    includeSubclasses: true
+    hooks:
+      - method: hasSystemFeature
+        params:
+          - [java.lang.String, name]
+      - method: queryIntentActivities
+        returns: { decoder: { call: [size] } }
+      - getPackageInfo
+
+  # Docs: https://developer.android.com/reference/android/app/ActivityManager#getRunningServices(int)
+  - javaClass: android.app.ActivityManager
+    hooks:
+      - method: getRunningServices
+        returns: { decoder: { call: [size] } }
+
+  # Docs: https://developer.android.com/reference/android/opengl/GLES20#glGetString(int)
+  - javaClass: android.opengl.GLES20
+    hooks:
+      - method: glGetString
+        params:
+          - [int, name, { decoder: { constant: { fields: "GL_*" } } }]

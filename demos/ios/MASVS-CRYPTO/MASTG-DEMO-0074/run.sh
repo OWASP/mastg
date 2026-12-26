@@ -1,1 +1,2 @@
-frida-trace -n 'MASTestApp' -i "*FixedWidthInteger*random*" -i "*rand" -i "*rand48" -i "arc4random*" -i "*SystemRandomNumberGenerator*" -i "CCRandom*" -i "SecRandomCopyBytes" # -i "open"
+#!/bin/bash
+frooky -U -f org.owasp.mastestapp.MASTestApp-iOS --minimal --format json hooks.yaml

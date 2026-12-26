@@ -1,0 +1,41 @@
+[
+  {
+    "module": "Security",
+    "symbol": "SecAccessControlCreateWithFlags",
+    "argsIn": [
+      { "type": "CFAllocatorRef", "name": "allocator", "value": null },
+      { "type": "CFTypeRef", "name": "protection", "value": { "type": "NSString", "value": "ak" } },
+      {
+        "type": "SecAccessControlCreateFlags",
+        "name": "flags",
+        "value": ["kSecAccessControlUserPresence"]
+      },
+      { "type": "CFErrorRef *", "name": "error", "value": null }
+    ],
+    "returnValue": {
+      "type": "SecAccessControlRef",
+      "value": "<SecAccessControlRef: ak;od(cpo(DeviceOwnerAuthentication));odel(true);oe(true)>"
+    }
+  },
+  {
+    "module": "Security",
+    "symbol": "SecItemAdd",
+    "argsIn": [
+      {
+        "type": "CFDictionaryRef",
+        "name": "attributes",
+        "value": {
+          "class": { "type": "NSString", "value": "genp" },
+          "accc": {
+            "type": "NSObject",
+            "value": "<SecAccessControlRef: ak;od(cpo(DeviceOwnerAuthentication));odel(true);oe(true)>"
+          },
+          "v_Data": { "type": "NSData", "value": "8767086b9f6f976g-a8df76" },
+          "acct": { "type": "NSString", "value": "com.mastg.sectoken" }
+        }
+      }
+    ],
+    "argsOut": [{ "type": "CFTypeRef *", "name": "result", "value": null }],
+    "returnValue": { "type": "OSStatus", "value": "errSecSuccess" }
+  }
+]

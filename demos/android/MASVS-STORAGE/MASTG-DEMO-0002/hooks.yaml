@@ -1,0 +1,33 @@
+metadata:
+  id: MASTG-DEMO-0002
+  name: External Storage APIs Tracing
+  platform: Android
+
+hookCollections:
+  # Docs: https://man7.org/linux/man-pages/man2/open.2.html
+  - module: libc.so
+    settings:
+      javaStackTrace: true # Traverses FileOutputStream frames to show the caller in MastgTest
+      maxStackFrames: 9
+    hooks:
+      - symbol: open
+        params:
+          - [const char *, path, { argFilter: { matches: "^(/sdcard|/storage/emulated)" } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]
+      - symbol: openat
+        params:
+          - [int, dirfd]
+          - [const char *, path, { argFilter: { matches: "^(/sdcard|/storage/emulated)" } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]
+
+  # Docs: https://developer.android.com/reference/android/content/ContentResolver#insert(android.net.Uri,%20android.content.ContentValues)
+  - javaClass: android.content.ContentResolver
+    settings:
+      javaStackTrace: true # Shows where in the app ContentResolver.insert is called
+      maxStackFrames: 1
+      callerFilter: { startsWith: org.owasp.mastestapp. }
+    hooks:
+      - method: insert
+        params:
+          - [android.net.Uri, url]
+          - [android.content.ContentValues, values]

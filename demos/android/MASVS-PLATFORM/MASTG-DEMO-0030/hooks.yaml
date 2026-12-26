@@ -1,0 +1,40 @@
+metadata:
+  id: MASTG-DEMO-0030
+  name: Uses of WebViews Allowing Content Access
+  platform: Android
+
+types:
+  android.webkit.WebView:
+    decoder: { call: [getSettings] }
+  android.webkit.WebSettings:
+    decoder:
+      call:
+        - getJavaScriptEnabled
+        - getAllowContentAccess
+        - getAllowUniversalAccessFromFileURLs
+        - getAllowFileAccess
+        - getAllowFileAccessFromFileURLs
+
+hookCollections:
+  # Record explicit WebSettings setter calls
+  # Docs: https://developer.android.com/reference/android/webkit/WebSettings
+  - javaClass: android.webkit.WebSettings
+    includeSubclasses: true
+    settings:
+      javaStackTrace: true # Shows where in the app the WebView settings are configured
+      maxStackFrames: 1
+      callerFilter: { startsWith: org.owasp.mastestapp. }
+    hooks:
+      - setJavaScriptEnabled
+      - setAllowContentAccess
+      - setAllowUniversalAccessFromFileURLs
+
+  # Inspect the effective WebSettings (including defaults) once the WebView finishes loading
+  # Docs: https://developer.android.com/reference/android/webkit/WebViewClient#onPageFinished(android.webkit.WebView,%20java.lang.String)
+  - javaClass: android.webkit.WebViewClient
+    includeSubclasses: true
+    hooks:
+      - method: onPageFinished
+        params:
+          - [android.webkit.WebView, view]
+          - [java.lang.String, url, { argFilter: { not: { equals: "about:blank" } } }]

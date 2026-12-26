@@ -1,0 +1,68 @@
+metadata:
+  id: MASTG-DEMO-0125
+  name: Implementation Details Exposed in App Logs
+  platform: iOS
+
+hookCollections:
+  # Capture stdout (fd 1) and stderr (fd 2) writes
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: write
+        params:
+          - [int, fd, { argFilter: { min: 1, max: 2 } }]
+          - [const void *, buf, { slice: { length: count }, decoder: string, argFilter: { not: { equals: "\n" } } }]
+          - [size_t, count]
+
+  # Capture C stdio output used by Swift print / debugPrint
+  - module: libsystem_c.dylib
+    hooks:
+      - symbol: fwrite
+        params:
+          - [const void *, ptr, { slice: { length: nitems }, decoder: string, argFilter: { not: { equals: "\n" } } }]
+          - [size_t, size]
+          - [size_t, nitems]
+          - [FILE *, stream]
+      - symbol: puts
+        params:
+          - [const char *, s]
+      - fputs
+
+  # Capture NSLog / NSLogv format strings
+  - module: Foundation
+    hooks:
+      - symbol: NSLog
+        params:
+          - [CFStringRef, format]
+      - symbol: NSLogv
+        params:
+          - [CFStringRef, format]
+
+  # Capture unified logging calls originating directly from MASTestApp
+  - module: libsystem_trace.dylib
+    settings:
+      callerFilter: { startsWith: MASTestApp }
+    hooks:
+      - symbol: _os_log_impl
+        params:
+          - [void *, dso]
+          - [void *, log]
+          - [uint8_t, type]
+          - [const char *, format]
+      - symbol: _os_log_debug_impl
+        params:
+          - [void *, dso]
+          - [void *, log]
+          - [uint8_t, type]
+          - [const char *, format]
+      - symbol: _os_log_error_impl
+        params:
+          - [void *, dso]
+          - [void *, log]
+          - [uint8_t, type]
+          - [const char *, format]
+      - symbol: _os_log_fault_impl
+        params:
+          - [void *, dso]
+          - [void *, log]
+          - [uint8_t, type]
+          - [const char *, format]

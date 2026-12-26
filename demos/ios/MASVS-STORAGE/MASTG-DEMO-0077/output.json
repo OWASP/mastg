@@ -1,0 +1,83 @@
+[
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "OWASP MAS",
+            "placeholder": "Name",
+            "accessibilityIdentifier": "name_field",
+            "isSecureTextEntry": false,
+            "autocorrectionType": "UITextAutocorrectionTypeDefault",
+            "spellCheckingType": "UITextSpellCheckingTypeNo"
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  },
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "mas@owasp.org",
+            "placeholder": "E-Mail",
+            "accessibilityIdentifier": "email_field",
+            "isSecureTextEntry": false,
+            "autocorrectionType": "UITextAutocorrectionTypeNo",
+            "spellCheckingType": "UITextSpellCheckingTypeDefault"
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  },
+  {
+    "objcClass": "NSNotificationCenter",
+    "method": "postNotificationName:object:userInfo:",
+    "argsIn": [
+      { "type": "NSString *", "name": "name", "value": "UITextFieldTextDidEndEditingNotification" },
+      {
+        "type": "id",
+        "name": "control",
+        "value": {
+          "type": "UITextField",
+          "value": {
+            "text": "my$ecr3tP4sS!",
+            "placeholder": "Password",
+            "accessibilityIdentifier": "password_field",
+            "isSecureTextEntry": true,
+            "autocorrectionType": "UITextAutocorrectionTypeNo",
+            "spellCheckingType": "UITextSpellCheckingTypeNo"
+          }
+        }
+      },
+      {
+        "type": "NSDictionary *",
+        "name": "userInfo",
+        "value": { "UITextFieldEndEditingReasonKey": { "type": "NSNumber", "value": 0 } }
+      }
+    ]
+  }
+]
