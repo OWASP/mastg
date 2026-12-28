@@ -16,6 +16,8 @@ The following samples contain:
 
 {{ MastgTest.kt # AndroidManifest.xml # backup_rules.xml }}
 
+> **Note:** `backup_rules.xml` uses the `clientSideEncryption` flag, which the LocalTransport only supports from Android 12 onward. Run this demo on Android 12 or newer; on Android 11 and lower the backup is empty and rejected by the transport.
+
 ## Steps
 
 1. Install the target app on your device.
