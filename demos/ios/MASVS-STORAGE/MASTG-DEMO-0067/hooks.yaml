@@ -1,0 +1,13 @@
+metadata:
+  id: MASTG-DEMO-0067
+  name: Runtime Tracking of Files Eligible for Backup with frooky
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: open
+        params:
+          - [const char *, path, { argFilter: { matches: "/Containers/Data/Application/[^/]+/(?!tmp/|Library/Caches/|Library/Saved Application State/)" } }]
+          - [int, flags, { decoder: { bitmask: openFlags } }]

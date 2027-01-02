@@ -1,0 +1,10 @@
+metadata:
+  id: MASTG-DEMO-0117
+  name: Extracting Sensitive Data from CCCrypt via frooky Hooking
+  platform: iOS
+
+hookCollections:
+  # Docs: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CCCrypt.3cc.html
+  - module: libcommonCrypto.dylib
+    hooks:
+      - CCCrypt

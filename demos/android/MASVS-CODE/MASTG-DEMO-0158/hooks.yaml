@@ -1,0 +1,36 @@
+metadata:
+  id: MASTG-DEMO-0158
+  name: Runtime Use of WebViewClient URL Loading Handlers with frooky
+  platform: Android
+
+types:
+  # Of a request, only show the URL
+  android.webkit.WebResourceRequest:
+    decoder: { call: [[getUrl, { decoder: string }]] }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/webkit/WebView#setWebViewClient(android.webkit.WebViewClient)
+  - javaClass: android.webkit.WebView
+    hooks:
+      - setWebViewClient
+
+  # Hook the overrides of the app's WebViewClient. The filter only records the requests to two third-party hosts
+  # Docs: https://developer.android.com/reference/android/webkit/WebViewClient
+  - javaClass: android.webkit.WebViewClient
+    includeSubclasses: true
+    hooks:
+      - shouldOverrideUrlLoading
+      - method: shouldInterceptRequest
+        params:
+          - [android.webkit.WebView, view]
+          - [android.webkit.WebResourceRequest, request, { argFilter: { fields: { getUrl: { matches: '^https://(fonts\.googleapis\.com|cdn\.datatables\.net)/' } } } }]
+
+  # Record URL component reads only when called from a WebViewClient URL handler
+  # Docs: https://developer.android.com/reference/android/net/Uri
+  - javaClass: android.net.Uri
+    settings:
+      callerFilter: { matches: "\\.(shouldOverrideUrlLoading|shouldInterceptRequest)$" }
+    hooks:
+      - getHost
+      - getScheme
+      - getPath

@@ -1,0 +1,52 @@
+[
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "objectId": "95faedd",
+    "objectClass": "android.widget.EditText",
+    "argsIn": [
+      {
+        "type": "int",
+        "name": "accessibilityDataSensitive",
+        "value": "ACCESSIBILITY_DATA_SENSITIVE_YES"
+      }
+    ],
+    "stackTrace": { "java": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:53)"] }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setFilterTouchesWhenObscured",
+    "objectId": "1894c7f",
+    "objectClass": "android.widget.EditText",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": { "java": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:58)"] }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "objectId": "5fe744c",
+    "objectClass": "android.widget.LinearLayout",
+    "argsIn": [
+      {
+        "type": "int",
+        "name": "accessibilityDataSensitive",
+        "value": "ACCESSIBILITY_DATA_SENSITIVE_YES"
+      }
+    ],
+    "stackTrace": { "java": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:65)"] }
+  },
+  {
+    "javaClass": "android.view.View",
+    "method": "setAccessibilityDataSensitive",
+    "objectId": "826f65f",
+    "objectClass": "android.widget.Button",
+    "argsIn": [
+      {
+        "type": "int",
+        "name": "accessibilityDataSensitive",
+        "value": "ACCESSIBILITY_DATA_SENSITIVE_NO"
+      }
+    ],
+    "stackTrace": { "java": ["org.owasp.mastestapp.MastgTest.mastgTest (MastgTest.kt:75)"] }
+  }
+]
