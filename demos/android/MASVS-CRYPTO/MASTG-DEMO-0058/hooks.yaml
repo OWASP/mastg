@@ -1,0 +1,12 @@
+metadata:
+  id: MASTG-DEMO-0058
+  name: Using KeyGenParameterSpec with a Broken ECB Block Mode
+  platform: Android
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder
+  # Docs: https://developer.android.com/reference/android/security/keystore/KeyProtection.Builder
+  - javaClass: android.security.keystore.Key*.Builder
+    hooks:
+      - setBlockModes
+      - setRandomizedEncryptionRequired

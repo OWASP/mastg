@@ -22,7 +22,7 @@ The following writing guidelines are available:
 ### Scripts and Automation
 
 - **[Frida Scripts](mastg-frida-scripts.instructions.md)** - Guidelines for writing Frida instrumentation scripts
-- **[Frooky Hooks](mastg-frooky-hooks.instructions.md)** - Guidelines for writing Frooky hooks
+- **[frooky Hooks](mastg-frooky-hooks.instructions.md)** - Guidelines for writing frooky hooks
 - **[MITMProxy Scripts](mastg-mitmproxy-scripts.instructions.md)** - Guidelines for writing MITMProxy scripts for network analysis
 - **[Radare2 Scripts](mastg-r2-scripts.instructions.md)** - Guidelines for writing Radare2 scripts for reverse engineering
 

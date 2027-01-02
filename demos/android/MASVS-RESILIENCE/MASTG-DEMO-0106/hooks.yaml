@@ -1,0 +1,10 @@
+metadata:
+  id: MASTG-DEMO-0106
+  name: Extracting Sensitive Data from Cipher.doFinal via Frida Hooking
+  platform: Android
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/javax/crypto/Cipher
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - doFinal

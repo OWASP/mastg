@@ -4,6 +4,7 @@ title: Using KeyGenParameterSpec with a Broken ECB Block Mode
 id: MASTG-DEMO-0058
 code: [kotlin]
 test: MASTG-TEST-0350
+kind: fail
 ---
 
 ## Sample
@@ -30,7 +31,7 @@ When executing the code, you will see the following results for each of the thre
 2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
 3. Run `run.sh` to spawn the app with Frida
 4. Click the **Start** button
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI
+5. Stop frooky by pressing `Ctrl+C` or `q`
 
 These are the relevant methods we are hooking to detect the use of ECB and whether randomized encryption is disabled:
 
@@ -41,11 +42,11 @@ These are the relevant methods we are hooking to detect the use of ECB and wheth
     - [`KeyGenParameterSpec.Builder#setRandomizedEncryptionRequired`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setRandomizedEncryptionRequired(boolean))
     - [`KeyProtection.Builder#setRandomizedEncryptionRequired`](https://developer.android.com/reference/android/security/keystore/KeyProtection.Builder#setRandomizedEncryptionRequired(boolean))
 
-{{ hooks.json # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows all instances of block modes that were found at runtime. A backtrace is also provided to help identify the location in the code. If randomized encryption is disabled, that is also indicated in the output.
+The output shows all instances of block modes that were found at runtime. If randomized encryption is disabled, that is also indicated in the output.
 
 {{ output.json }}
 
@@ -54,5 +55,7 @@ The output shows all instances of block modes that were found at runtime. A back
 The test fails because the `KeyGenParameterSpec.Builder#setBlockModes(...)` and `KeyProtection.Builder#setBlockModes(...)` methods have been called with ECB.
 
 {{ evaluation.txt # evaluate.sh }}
+
+The output also shows a call to `KeyProtection.Builder#setRandomizedEncryptionRequired(false)`. This isn't required for the test to fail, but it disables the protection that prevents keys from being used for encryption with ECB by default. The app can therefore encrypt data with ECB using this key.
 
 Regardless of whether the encryption succeeds or not, ECB should never be used in security-sensitive apps. Also, being present in the app may indicate issues in other parts of the app ecosystem (e.g., backend services).

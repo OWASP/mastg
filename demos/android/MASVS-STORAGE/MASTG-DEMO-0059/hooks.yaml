@@ -1,0 +1,31 @@
+metadata:
+  id: MASTG-DEMO-0059
+  name: Using SharedPreferences to Write Sensitive Data Unencrypted to the App Sandbox
+  platform: Android
+
+settings:
+  callerFilter: { equals: org.owasp.mastestapp.MastgTest.mastgTest }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/content/SharedPreferences.Editor
+  - javaClass: android.content.SharedPreferences.Editor
+    hooks:
+      - putString
+      - putStringSet
+
+  # Docs: https://developer.android.com/reference/javax/crypto/Cipher#doFinal(byte[])
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      # One overload: doFinal(byte[] input)
+      - method: doFinal
+        params:
+          - ["byte[]", input]
+
+  # Docs: https://developer.android.com/reference/android/util/Base64#encodeToString(byte[],%20int)
+  - javaClass: android.util.Base64
+    hooks:
+      # One overload: encodeToString(byte[] input, int flags)
+      - method: encodeToString
+        params:
+          - ["byte[]", input]
+          - [int, flags, { decoder: bitmask }]

@@ -1,0 +1,43 @@
+metadata:
+  id: MASTG-DEMO-0139
+  name: Path Traversal via Malicious ContentProvider Filename
+  platform: Android
+
+settings:
+  callerFilter: { equals: org.owasp.mastestapp.VulnerableActivity.onActivityResult }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri,%20java.lang.String[],%20android.os.Bundle,%20android.os.CancellationSignal)
+  - javaClass: android.content.ContentResolver
+    hooks:
+      # One overload, which the others call: query(Uri uri, String[] projection, Bundle queryArgs, CancellationSignal cancellationSignal)
+      - method: query
+        params:
+          - [Uri, uri]
+          - ["String[]", projection]
+          - [Bundle, queryArgs]
+          - [CancellationSignal, cancellationSignal]
+
+  # Docs: https://developer.android.com/reference/android/database/CursorWrapper#getString(int)
+  - javaClass: android.database.CursorWrapper
+    hooks:
+      - method: getString
+        params:
+          - [int, columnIndex]
+
+  # Docs: https://developer.android.com/reference/java/io/File#File(java.io.File,%20java.lang.String)
+  - javaClass: java.io.File
+    hooks:
+      # One overload: File(File parent, String child)
+      - method: $init
+        params:
+          - [File, parent]
+          - [String, child]
+
+  # Docs: https://developer.android.com/reference/java/io/FileOutputStream#FileOutputStream(java.io.File)
+  - javaClass: java.io.FileOutputStream
+    hooks:
+      # One overload: FileOutputStream(File file)
+      - method: $init
+        params:
+          - [File, file]

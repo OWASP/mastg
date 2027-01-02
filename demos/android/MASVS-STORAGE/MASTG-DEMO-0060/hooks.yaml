@@ -1,0 +1,15 @@
+metadata:
+  id: MASTG-DEMO-0060
+  name: App Writing Sensitive Data to Sandbox using EncryptedSharedPreferences
+  platform: Android
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/content/SharedPreferences.Editor
+  - javaClass: android.content.SharedPreferences.Editor
+    hooks:
+      - method: putString
+        params:
+          # Skip the Tink keysets written when EncryptedSharedPreferences is created
+          - [String, key, { argFilter: { not: { startsWith: __androidx_security_crypto_ } } }]
+          - [String, value]
+      - putStringSet

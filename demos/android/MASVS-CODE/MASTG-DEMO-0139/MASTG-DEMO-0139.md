@@ -21,20 +21,23 @@ The app reads `OpenableColumns.DISPLAY_NAME` from the returned `ContentProvider`
 ## Steps
 
 1. Use @MASTG-TECH-0005 to install the app.
-2. Make sure @MASTG-TOOL-0145 can connect to the app, for example via frida-server or Frida Gadget.
-3. Use @MASTG-TECH-0043 by running `run.sh` with @MASTG-TOOL-0145 to hook the relevant API calls.
-4. Exercise the app to trigger a flow that requests data from another app through an implicit intent.
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI.
+2. Use @MASTG-TECH-0005 to install the attacker app from @MASTG-DEMO-0141 on the same device.
+3. Make sure @MASTG-TOOL-0145 can connect to the app, for example via frida-server or Frida Gadget.
+4. Use @MASTG-TECH-0043 by running `run.sh` with @MASTG-TOOL-0145 to hook the relevant API calls.
+5. Click the **Start** button to request a file from another app through an implicit intent. If Android asks which app to use, select the attacker app.
+6. Stop frooky by pressing `Ctrl+C` or `q`.
 
-{{ hooks.json # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows runtime file API calls reached while the app handles the activity result:
+The output shows how the app reads the returned data and which file API calls it reaches. The `callerFilter` in `hooks.yaml` only records calls that come from `VulnerableActivity.onActivityResult`:
 
-- `java.io.File.$init` is called from `VulnerableActivity.onActivityResult` with base directory `/data/user/0/org.owasp.mastestapp/files` and filename `public`.
-- `java.io.File.$init` is called from `VulnerableActivity.onActivityResult` with base directory `/data/user/0/org.owasp.mastestapp/files/public` and filename `../private/secret.txt`.
-- `java.io.FileOutputStream.$init` is called from `VulnerableActivity.onActivityResult` with `/data/user/0/org.owasp.mastestapp/files/public/../private/secret.txt`.
+- `ContentResolver.query` is called with the returned URI `content://org.owasp.mastestapp.attacker.provider/fakeFile`, which belongs to the attacker app. It returns a cursor.
+- `CursorWrapper.getString` is called on this cursor, as its `objectId` is the one in the return value of `query`. It returns `../private/secret.txt`.
+- `java.io.File.$init` is called with base directory `/data/user/0/org.owasp.mastestapp/files` and filename `public`.
+- `java.io.File.$init` is called with base directory `/data/user/0/org.owasp.mastestapp/files/public` and filename `../private/secret.txt`.
+- `java.io.FileOutputStream.$init` is called with `/data/user/0/org.owasp.mastestapp/files/public/../private/secret.txt`.
 
 {{ output.json }}
 
@@ -44,4 +47,4 @@ The test case fails because data returned from an external intent result reaches
 
 The returned filename comes from `OpenableColumns.DISPLAY_NAME`, which is provider-controlled metadata obtained through `ContentResolver.query`. The app uses this value directly in `File(publicDir, fileName)` and then writes to the resulting path with `FileOutputStream`.
 
-The hook output shows this untrusted value as `../private/secret.txt`, which causes the destination path to become `files/public/../private/secret.txt`. No validation is performed before use: the app does not verify the returned URI/provider, reject path separators, normalize and check the canonical destination path, or otherwise constrain the filename to the intended `public/` directory, amongst other possible validations.
+The hook output shows that the provider of the attacker app returns `../private/secret.txt` and that the app passes this untrusted value on unchanged, which causes the destination path to become `files/public/../private/secret.txt`. No validation is performed before use: the app does not verify the returned URI/provider, reject path separators, normalize and check the canonical destination path, or otherwise constrain the filename to the intended `public/` directory, amongst other possible validations.
