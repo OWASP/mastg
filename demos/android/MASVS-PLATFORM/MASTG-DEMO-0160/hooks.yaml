@@ -1,0 +1,18 @@
+metadata:
+  id: MASTG-DEMO-0160
+  name: Runtime Accessibility Data Sensitivity of Sensitive Views with frooky
+  platform: Android
+
+settings:
+  javaStackTrace: true # Identifies which view in MastgTest.kt called each setter
+  maxStackFrames: 1
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/view/View
+  - javaClass: android.view.View
+    hooks:
+      - method: setAccessibilityDataSensitive
+        params:
+          - [int, accessibilityDataSensitive, { decoder: { constant: { names: "ACCESSIBILITY_DATA_SENSITIVE_*" } } }]
+      - setFilterTouchesWhenObscured

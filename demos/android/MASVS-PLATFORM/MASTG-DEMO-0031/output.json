@@ -1,0 +1,55 @@
+[
+  {
+    "javaClass": "com.android.webview.chromium.ContentSettingsAdapter",
+    "method": "setJavaScriptEnabled",
+    "objectId": "40482c8",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": {
+      "java": ["org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:30)"]
+    }
+  },
+  {
+    "javaClass": "com.android.webview.chromium.ContentSettingsAdapter",
+    "method": "setAllowFileAccess",
+    "objectId": "40482c8",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": {
+      "java": ["org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:37)"]
+    }
+  },
+  {
+    "javaClass": "com.android.webview.chromium.ContentSettingsAdapter",
+    "method": "setAllowFileAccessFromFileURLs",
+    "objectId": "40482c8",
+    "argsIn": [{ "type": "boolean", "value": true }],
+    "stackTrace": {
+      "java": ["org.owasp.mastestapp.MastgTestWebView.mastgTest (MastgTestWebView.kt:42)"]
+    }
+  },
+  {
+    "javaClass": "android.webkit.WebViewClient",
+    "method": "onPageFinished",
+    "objectId": "15613a5",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": {
+          "getSettings": {
+            "type": "com.android.webview.chromium.ContentSettingsAdapter",
+            "value": {
+              "javaScriptEnabled": true,
+              "allowContentAccess": true,
+              "allowFileAccess": true,
+              "allowFileAccessFromFileURLs": true,
+              "allowUniversalAccessFromFileURLs": false,
+              "mixedContentMode": "MIXED_CONTENT_NEVER_ALLOW",
+              "safeBrowsingEnabled": true
+            }
+          }
+        }
+      },
+      { "type": "java.lang.String", "name": "url", "value": "file:///" }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+metadata:
+  id: MASTG-DEMO-0125
+  name: Implementation Details Exposed in App Logs
+  platform: iOS
+
+hookCollections:
+  # Capture C stdio output used by Swift print / debugPrint
+  # Docs: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/fwrite.3.html
+  - module: libsystem_c.dylib
+    hooks:
+      - symbol: fwrite
+        params:
+          - [const void *, ptr, { slice: { length: nitems }, decoder: string, argFilter: { not: { equals: "\n" } } }]
+          - [size_t, size]
+          - [size_t, nitems]
+          - [FILE *, stream]
+
+  # Capture NSLogv format strings
+  # Docs: https://developer.apple.com/documentation/foundation/nslogv(_:_:)?language=objc
+  - module: Foundation
+    hooks:
+      - symbol: NSLogv
+        params:
+          - [CFStringRef, format]
+
+  # Capture unified logging calls originating directly from MASTestApp
+  # Docs: https://developer.apple.com/documentation/os/os_log?language=objc
+  - module: libsystem_trace.dylib
+    settings:
+      callerFilter: { startsWith: MASTestApp }
+    hooks:
+      - symbol: _os_log_impl
+        params:
+          - [void *, dso]
+          - [void *, log]
+          - [uint8_t, type]
+          - [const char *, format]

@@ -1,2 +1,2 @@
 #!/bin/bash
-frida -U -f org.owasp.mastestapp -l bypass.js -o output.txt
+frooky -U -f org.owasp.mastestapp --minimal --format json hooks.yaml

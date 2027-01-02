@@ -1,0 +1,147 @@
+[
+  {
+    "javaClass": "android.webkit.WebView",
+    "method": "setWebViewClient",
+    "objectId": "e46e2e0",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebViewClient",
+        "value": {
+          "type": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+          "value": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2@492c8e3"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.EY",
+          "value": {
+            "getUrl": "https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback"
+          }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.EY",
+          "value": { "getUrl": "https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.EY",
+          "value": { "getUrl": "https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldOverrideUrlLoading",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "value": { "type": "WV.EY", "value": { "getUrl": "https://mas.owasp.org/contact/" } }
+      }
+    ],
+    "returnValue": { "type": "boolean", "value": false }
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.EY",
+          "value": {
+            "getUrl": "https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback"
+          }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  },
+  {
+    "javaClass": "org.owasp.mastestapp.MastgTestWebView$mastgTest$2",
+    "method": "shouldInterceptRequest",
+    "objectId": "492c8e3",
+    "argsIn": [
+      {
+        "type": "android.webkit.WebView",
+        "name": "view",
+        "value": "android.webkit.WebView",
+        "objectId": "e46e2e0"
+      },
+      {
+        "type": "android.webkit.WebResourceRequest",
+        "name": "request",
+        "value": {
+          "type": "WV.EY",
+          "value": { "getUrl": "https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" }
+        }
+      }
+    ],
+    "returnValue": { "type": "android.webkit.WebResourceResponse", "value": null }
+  }
+]

@@ -1,0 +1,19 @@
+metadata:
+  id: MASTG-DEMO-0038
+  name: Detecting StrictMode Uses with frooky
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/os/StrictMode
+  - javaClass: android.os.StrictMode
+    hooks:
+      - setVmPolicy
+
+  # Docs: https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder
+  - javaClass: android.os.StrictMode.VmPolicy.Builder
+    hooks:
+      - "detect*"
+      - "penalty*"

@@ -1,0 +1,32 @@
+metadata:
+  id: MASTG-DEMO-0131
+  name: Detecting Virtual Device Detection Checks with frooky
+  platform: iOS
+
+settings:
+  callerFilter: { startsWith: MASTestApp }
+  nativeStackTrace: true # Shows which VirtualDeviceDetector check made each call
+  maxStackFrames: 1
+
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/metal/mtlcreatesystemdefaultdevice()?language=objc
+  - module: Metal
+    hooks:
+      - symbol: MTLCreateSystemDefaultDevice
+        returns: id
+
+  # Docs: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/sysctlbyname.3.html
+  - module: libsystem_c.dylib
+    hooks:
+      - symbol: sysctlbyname
+        params:
+          - [const char *, name, { argFilter: { equals: hw.machine } }]
+          - [char *, oldp, { direction: out }]
+          - [size_t *, oldlenp, { direction: inout }]
+
+  # Docs: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/stat.2.html
+  - module: libsystem_kernel.dylib
+    hooks:
+      - symbol: stat
+        params:
+          - [const char *, path, { argFilter: { equals: /usr/libexec/corelliumd } }]

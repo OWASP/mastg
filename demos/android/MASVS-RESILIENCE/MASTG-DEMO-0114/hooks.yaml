@@ -1,0 +1,59 @@
+metadata:
+  id: MASTG-DEMO-0114
+  name: Detecting Emulator Detection Checks with frooky
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest. }
+
+types:
+  # Show the size of returned lists instead of the unrelated apps and services on the device
+  java.util.List:
+    decoder: { call: [size] }
+
+hookCollections:
+  - javaClass: org.owasp.mastestapp.MastgTest
+    hooks:
+      - queryBuildValue
+
+  # Docs: https://developer.android.com/reference/android/os/Build
+  - javaClass: android.os.Build
+    hooks:
+      - getSerial
+      - getRadioVersion
+
+  # Docs: https://developer.android.com/reference/android/telephony/TelephonyManager
+  - javaClass: android.telephony.TelephonyManager
+    hooks:
+      - getLine1Number
+      - getNetworkCountryIso
+      - method: getNetworkType
+        returns:
+          decoder: { constant: { names: "NETWORK_TYPE_*" } }
+      - getNetworkOperator
+      - getNetworkOperatorName
+      - method: getPhoneType
+        returns:
+          decoder: { constant: { names: "PHONE_TYPE_*" } }
+      - getSimCountryIso
+      - getVoiceMailNumber
+
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager
+  - javaClass: android.content.pm.PackageManager
+    hooks:
+      - hasSystemFeature
+      - queryIntentActivities
+      - getPackageInfo
+
+  # Docs: https://developer.android.com/reference/android/app/ActivityManager#getRunningServices(int)
+  - javaClass: android.app.ActivityManager
+    hooks:
+      - getRunningServices
+
+  # Docs: https://developer.android.com/reference/android/opengl/GLES20#glGetString(int)
+  - javaClass: android.opengl.GLES20
+    hooks:
+      - method: glGetString
+        params:
+          # "GL_*" would include several constants with the same value
+          - [int, name, { decoder: { constant: { GL_VENDOR: 0x1F00, GL_RENDERER: 0x1F01, GL_VERSION: 0x1F02, GL_EXTENSIONS: 0x1F03 } } }]

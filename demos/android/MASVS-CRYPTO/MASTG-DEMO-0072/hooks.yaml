@@ -1,0 +1,38 @@
+metadata:
+  id: MASTG-DEMO-0072
+  name: Runtime Use of Asymmetric Key Pairs Used For Multiple Purposes with frooky
+  platform: Android
+
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp. }
+
+types:
+  # AndroidKeyStoreRSAPrivateKey overrides toString() using the underlying KeyStore key ID
+  java.security.PrivateKey: { decoder: string }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder
+  - javaClass: android.security.keystore.KeyGenParameterSpec.Builder
+    hooks:
+      - method: $init
+        params:
+          - [java.lang.String, keystoreAlias]
+          - [int, purposes, { decoder: { bitmask: { class: android.security.keystore.KeyProperties, names: "PURPOSE_*" } } }]
+
+  # Docs: https://developer.android.com/reference/javax/crypto/Cipher
+  - javaClass: javax.crypto.Cipher
+    hooks:
+      - method: getInstance
+        returns: { objectId: true } # Links the instance to its init events
+      - method: init
+        params:
+          - [int, opmode, { decoder: { constant: { names: "*_MODE" } } }]
+          - [java.security.Key, key]
+
+  # Docs: https://developer.android.com/reference/java/security/Signature
+  - javaClass: java.security.Signature
+    hooks:
+      - method: getInstance
+        returns: { objectId: true } # Links the instance to its initSign and initVerify events
+      - initSign
+      - initVerify

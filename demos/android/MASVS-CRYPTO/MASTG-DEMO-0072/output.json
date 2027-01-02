@@ -1,0 +1,139 @@
+[
+  {
+    "javaClass": "android.security.keystore.KeyGenParameterSpec.Builder",
+    "method": "$init",
+    "objectId": "23a4a54",
+    "argsIn": [
+      { "type": "java.lang.String", "name": "keystoreAlias", "value": "MultiPurposeKey" },
+      {
+        "type": "int",
+        "name": "purposes",
+        "value": ["PURPOSE_DECRYPT", "PURPOSE_ENCRYPT", "PURPOSE_SIGN", "PURPOSE_VERIFY"]
+      }
+    ]
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "value": "RSA/ECB/PKCS1Padding" }],
+    "returnValue": {
+      "type": "javax.crypto.Cipher",
+      "value": {
+        "algorithm": "RSA/ECB/PKCS1Padding",
+        "initialized": false,
+        "opmode": "UNINITIALIZED"
+      },
+      "objectId": "843f43e"
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "objectId": "843f43e",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "ENCRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100b57f4a05cba90d294f22ba640fb2987a2f4f33a46e7ecece7c58e5ef91f296e20102be22d32d66b702e69ad2385d696309d90e78ddd810e3b2c08aa3f793da0d7ddd702b1cc67320993782d22d9a9af07a5d1b78b73eb7b4c12929efb64af8f6a3c8dfac447fb836b47756f2b04e4394252236319ee3cdd0ff16adc6774a75b819f5ce9e964c3ba2a34187954b4f414ad6c4cf989492bd72c2d36e151062688a16d80f9fd842852c1a98e490a671b419ca8172391f2298553031baa76b7729fc57d0976be6422ae0383c8114f88d660b4d35cd367be1bed91f3b7ad0b79a7fb3ddaf2d945f81151b195d1a0432d5fee575b8fbefa0f24564c168536bb24c26b90203010001"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "value": "RSA/ECB/PKCS1Padding" }],
+    "returnValue": {
+      "type": "javax.crypto.Cipher",
+      "value": {
+        "algorithm": "RSA/ECB/PKCS1Padding",
+        "initialized": false,
+        "opmode": "UNINITIALIZED"
+      },
+      "objectId": "3e48fec"
+    }
+  },
+  {
+    "javaClass": "javax.crypto.Cipher",
+    "method": "init",
+    "objectId": "3e48fec",
+    "argsIn": [
+      { "type": "int", "name": "opmode", "value": "DECRYPT_MODE" },
+      {
+        "type": "java.security.Key",
+        "name": "key",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@f621cc56"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "value": "SHA256withRSA" }],
+    "returnValue": {
+      "type": "java.security.Signature",
+      "value": {
+        "type": "java.security.Signature.Delegate",
+        "value": { "algorithm": "SHA256withRSA", "state": "UNINITIALIZED" }
+      },
+      "objectId": "380bed8"
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initSign",
+    "objectId": "380bed8",
+    "objectClass": "java.security.Signature.Delegate",
+    "argsIn": [
+      {
+        "type": "java.security.PrivateKey",
+        "value": {
+          "type": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey",
+          "value": "android.security.keystore2.AndroidKeyStoreRSAPrivateKey@f621cc56"
+        }
+      }
+    ]
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "getInstance",
+    "argsIn": [{ "type": "java.lang.String", "value": "SHA256withRSA" }],
+    "returnValue": {
+      "type": "java.security.Signature",
+      "value": {
+        "type": "java.security.Signature.Delegate",
+        "value": { "algorithm": "SHA256withRSA", "state": "UNINITIALIZED" }
+      },
+      "objectId": "b284d16"
+    }
+  },
+  {
+    "javaClass": "java.security.Signature",
+    "method": "initVerify",
+    "objectId": "b284d16",
+    "objectClass": "java.security.Signature.Delegate",
+    "argsIn": [
+      {
+        "type": "java.security.PublicKey",
+        "value": {
+          "type": "com.android.org.conscrypt.OpenSSLRSAPublicKey",
+          "value": {
+            "algorithm": "RSA",
+            "format": "X.509",
+            "encoded": "0x30820122300d06092a864886f70d01010105000382010f003082010a0282010100b57f4a05cba90d294f22ba640fb2987a2f4f33a46e7ecece7c58e5ef91f296e20102be22d32d66b702e69ad2385d696309d90e78ddd810e3b2c08aa3f793da0d7ddd702b1cc67320993782d22d9a9af07a5d1b78b73eb7b4c12929efb64af8f6a3c8dfac447fb836b47756f2b04e4394252236319ee3cdd0ff16adc6774a75b819f5ce9e964c3ba2a34187954b4f414ad6c4cf989492bd72c2d36e151062688a16d80f9fd842852c1a98e490a671b419ca8172391f2298553031baa76b7729fc57d0976be6422ae0383c8114f88d660b4d35cd367be1bed91f3b7ad0b79a7fb3ddaf2d945f81151b195d1a0432d5fee575b8fbefa0f24564c168536bb24c26b90203010001"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "objcClass": "WKWebpagePreferences",
+    "method": "-setAllowsContentJavaScript:",
+    "objectId": "0x1060c4600",
+    "argsIn": [{ "type": "BOOL", "value": true }]
+  },
+  {
+    "objcClass": "WKPreferences",
+    "method": "-_setAllowFileAccessFromFileURLs:",
+    "objectId": "0x10c3e9680",
+    "argsIn": [{ "type": "BOOL", "value": true }]
+  },
+  {
+    "objcClass": "WKWebViewConfiguration",
+    "method": "-_setAllowUniversalAccessFromFileURLs:",
+    "objectId": "0x10cd27700",
+    "argsIn": [{ "type": "BOOL", "value": false }]
+  },
+  {
+    "objcClass": "WKWebView",
+    "method": "-loadFileURL:allowingReadAccessToURL:",
+    "objectId": "0x1060dc000",
+    "argsIn": [
+      {
+        "type": "id",
+        "value": {
+          "type": "NSURL",
+          "value": "file:///Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/269DC6C9-6DB5-4E56-88E8-D31A8802515B/Library/Caches/demoRoot/app/index.html"
+        }
+      },
+      {
+        "type": "id",
+        "value": {
+          "type": "NSURL",
+          "value": "file:///Users/stefan/Library/Developer/CoreSimulator/Devices/8A5EFD4F-D777-4DB4-8F28-C105B60D2C1A/data/Containers/Data/Application/269DC6C9-6DB5-4E56-88E8-D31A8802515B/Library/Caches/demoRoot/"
+        }
+      }
+    ],
+    "returnValue": {
+      "type": "id",
+      "value": {
+        "type": "WKNavigation",
+        "value": { "_navigation": "[struct AlignedStorage<API::Navigation, 16UL> not decoded]" }
+      }
+    }
+  }
+]
