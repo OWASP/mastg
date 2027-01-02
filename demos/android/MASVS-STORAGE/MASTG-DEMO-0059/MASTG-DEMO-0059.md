@@ -41,23 +41,25 @@ The unencrypted token and private-key values are visible in the XML file if the 
 2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
 3. Run `run.sh` to spawn the app with Frida
 4. Click the **Start** button
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI
+5. Stop frooky by pressing `Ctrl+C` or `q`
 
 These are the relevant methods we are hooking to detect the use of `SharedPreferences` to write strings:
-    - [`SharedPreferences.Editor.putString(...)`](https://developer.android.com/reference/android/content/SharedPreferences.Editor#putString(java.lang.String,%20java.lang.String))
-    - [`SharedPreferences.Editor.putStringSet(...)`](https://developer.android.com/reference/android/content/SharedPreferences.Editor#putStringSet(java.lang.String,%20java.util.Set))
 
-Our hooks also trace calls to cryptographic methods to help determine whether the written values are encrypted or not; whether the Android KeyStore is used; and whether Base64 encoding is used to convert binary data to strings:
-    - [`javax.crypto.Cipher.*(...)`](https://developer.android.com/reference/javax/crypto/Cipher)
-    - [`java.security.KeyStore.*(...)`](https://developer.android.com/reference/java/security/KeyStore)
-    - [`javax.crypto.KeyGenerator.*(...)`](https://developer.android.com/reference/javax/crypto/KeyGenerator)
-    - [`android.util.Base64.*(...)`](https://developer.android.com/reference/android/util/Base64)
+- [`SharedPreferences.Editor.putString(...)`](https://developer.android.com/reference/android/content/SharedPreferences.Editor#putString(java.lang.String,%20java.lang.String))
+- [`SharedPreferences.Editor.putStringSet(...)`](https://developer.android.com/reference/android/content/SharedPreferences.Editor#putStringSet(java.lang.String,%20java.util.Set))
 
-{{ hooks.json # run.sh }}
+Our hooks also trace these methods to help determine whether the written values are encrypted, and whether Base64 encoding is used to convert the encrypted data to strings:
+
+- [`javax.crypto.Cipher.doFinal(...)`](https://developer.android.com/reference/javax/crypto/Cipher#doFinal(byte[]))
+- [`android.util.Base64.encodeToString(...)`](https://developer.android.com/reference/android/util/Base64#encodeToString(byte[],%20int))
+
+The `callerFilter` only records calls that come from the `mastgTest` method, either directly or through other methods such as `encrypt`. If you don't know where an app writes its data, leave out the filter and enable `javaStackTrace` instead.
+
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows all instances of strings written via `SharedPreferences` that were found at runtime. A backtrace is also provided to help identify the corresponding locations in the code.
+The output shows all instances of strings written via `SharedPreferences` that were found at runtime.
 
 {{ output.json }}
 
@@ -78,7 +80,7 @@ After slightly processing the output using `jq`, we can get a high level view of
 Here we can see that:
 
 - the value `ghp_1234567890a...` is not preceded by any Cipher calls when written via `putString`.
-- the value `V1QyXhGV88RQLmMjoTLLl...` has several calls to Cipher and then a `putString`.
+- the value of `EncryptedAwsKey` is preceded by a call to `Cipher.doFinal` when written via `putString`.
 - the set of values `MIIEvAIBADAN...` and `gJXS9EwpuzK8...` are also not preceded by any Cipher calls when written via `putStringSet`.
 
 ### Option 2: Pattern matching
@@ -94,36 +96,39 @@ cat ./output.json | gitleaks -v stdin
     ○ ░
     ░    gitleaks
 
-Finding:     "value": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-...,-----BEGIN PRIVATE ...
-Secret:      -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-...
+Finding:     -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----
+Secret:      -----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBALfX7kbfFv3pc3JjOHQ=\n-----END PRIVATE KEY-----
 RuleID:      private-key
 Entropy:     4.884846
 
-Finding:     ...END PRIVATE KEY-----,-----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVAT...
-Secret:      -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVAT...
+Finding:     -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----
+Secret:      -----BEGIN PRIVATE KEY-----\ngJXS9EwpuzK8U1TOgfplwfKEVngCE2D5FNBQWvNmuHHbigmTCabsA=\n-----END PRIVATE KEY-----
 RuleID:      private-key
 Entropy:     4.945110
 
-Finding:     "value": "AKIAABCDEFGHIJKLMNOP
+Finding:     AKIAABCDEFGHIJKLMNOP
 Secret:      AKIAABCDEFGHIJKLMNOP
 RuleID:      aws-access-token
 Entropy:     3.884184
 
-Finding:     "value": "ghp_1234567890abcdefghijklmnopqrstuvABCD
+Finding:     ghp_1234567890abcdefghijklmnopqrstuvABCD
 Secret:      ghp_1234567890abcdefghijklmnopqrstuvABCD
 RuleID:      github-pat
 Entropy:     5.171928
 ```
 
+The AWS key `AKIAABCDEFGHIJKLMNOP` is a false positive. The tool finds it in the input of `Cipher.doFinal`, not in a value written to `SharedPreferences`. The other findings are values written by `putString` and `putStringSet`, so they are stored unencrypted.
+
 #### Option 3: Detailed trace inspection
 
-The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the `EncryptedAwsKey` with value `V1QyXhGV88RQLmMjoTLLl...`:
+The provided `output.json` in this case allows you to trace the written values back to cryptographic method calls and this way find out whether they are encrypted. For example, let's analyze the value of `EncryptedAwsKey`:
 
-- `V1QyXhGV88RQLmMjoTLLl...` is the return value of `Base64.encodeToString` for the input `0x5754325e1195f3c45...`.
-- `0xa132cb95022985be` is the return value of `Cipher.doFinal` for the input `AKIAABCDEFGHIJKLMNOP`.
+- The value written via `putString` is the return value of `Base64.encodeToString`.
+- The `input` of `Base64.encodeToString` is the 12-byte IV followed by the return value of `Cipher.doFinal`.
+- The `input` of `Cipher.doFinal` is the plaintext AWS key `AKIAABCDEFGHIJKLMNOP`.
 
-However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for the `preSharedKeys` values written by `putStringSet` (`MIIEvAIBADAN...` and `gJXS9EwpuzK8...`).
+However, we cannot find any calls to `Base64.encodeToString` or `Cipher.*` for the `UnencryptedPreSharedKeys` values written by `putStringSet` (`MIIEvAIBADAN...` and `gJXS9EwpuzK8...`).
 
 #### Option 4: Manual reverse engineering
 
-You can confirm this by reverse engineering the app and inspecting the code. Review the `stackTrace` of the `putString` and `putStringSet` entries, then navigate to the corresponding locations in the code. For example, open the `org.owasp.mastestapp.MastgTest.mastgTest` method and try to trace back the input parameters to determine whether they are encrypted.
+You can confirm this by reverse engineering the app and inspecting the code. The `callerFilter` in `hooks.yaml` shows which method the calls come from. Open the `org.owasp.mastestapp.MastgTest.mastgTest` method and trace back the values passed to `putString` and `putStringSet` to determine whether they are encrypted.

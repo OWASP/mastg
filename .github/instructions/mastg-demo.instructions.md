@@ -316,7 +316,7 @@ The snippet below shows sample code that sends sensitive data over the network u
 
 ### Steps
 
-A concise write-up of every action needed to reproduce the test result. Always include placeholders for any testing code and scripts involved (for example, SAST rules, `run.sh`, `hooks.json`).
+A concise write-up of every action needed to reproduce the test result. Always include placeholders for any testing code and scripts involved (for example, SAST rules, `run.sh`, `hooks.yaml`).
 
 Always reference official tool IDs (for example, `@MASTG-TOOL-0110`) and technique IDs (for example, `@MASTG-TECH-0005`). Only fall back to a well-known tool name when no official ID exists.
 
@@ -340,10 +340,10 @@ Use a **numbered list** for multi-step or interactive workflows (for example, dy
 1. Install the app on a device (@MASTG-TECH-0005).
 2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device.
 3. Run `run.sh` to spawn the app with Frida.
-4. Tap the **Start** button.
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI.
+4. Click the **Start** button.
+5. Stop frooky by pressing `Ctrl+C` or `q`.
 
-{{ hooks.json # run.sh }}
+{{ hooks.yaml # run.sh }}
 ```
 
 ### Observation
@@ -465,7 +465,7 @@ Example: semgrep
 
 Example: frooky (preferred, see [mastg-frooky-hooks.instructions](mastg-frooky-hooks.instructions.md))
 
-`frooky -U -f org.owasp.mastestapp --platform android hooks.json`
+`frooky -U -f org.owasp.mastestapp --minimal --format json hooks.yaml`
 
 Example: frida-trace
 

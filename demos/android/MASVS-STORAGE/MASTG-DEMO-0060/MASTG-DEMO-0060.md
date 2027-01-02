@@ -23,28 +23,31 @@ The code snippet below shows sample code which stores sensitive data using `Stri
 2. Make sure you have @MASTG-TOOL-0145 installed on your machine and the frida-server running on the device
 3. Run `run.sh` to spawn the app with Frida
 4. Click the **Start** button
-5. Stop the script by pressing `Ctrl+C` and/or `q` to quit the Frida CLI
+5. Stop frooky by pressing `Ctrl+C` or `q`
 
-{{ hooks.json # run.sh }}
+{{ hooks.yaml # run.sh }}
 
 ## Observation
 
-The output shows all instances of strings written using `EncryptedSharedPreferences` via `SharedPreferences` that were found at runtime. A backtrace is also provided to help identify the location in the code.
+The output shows all strings written via `SharedPreferences.Editor` that were found at runtime. Each secret appears in two calls with a different `objectClass`:
+
+- `androidx.security.crypto.EncryptedSharedPreferences.Editor` receives the plaintext from the app.
+- `android.app.SharedPreferencesImpl.EditorImpl` receives the encrypted key and value, which are written to the file. `EncryptedSharedPreferences` makes this call internally, so it returns first and comes first in the output.
 
 {{ output.json }}
 
 ## Evaluation
 
-This test **passes** because sensitive data is stored using `EncryptedSharedPreferences`, which encrypts both keys and values at rest. Even if an attacker gains access to the app's sandbox, the data remains encrypted.
+This test **passes** because sensitive data is stored using `EncryptedSharedPreferences`, which encrypts both keys and values at rest. The plaintext secrets in the output are only its input. All keys and values that reach `EditorImpl` are encrypted.
 
-For example, to confirm this, run the following command:
+To confirm this, run the following command on a rooted device:
 
 ```sh
-adb shell cat /data/data/org.owasp.mastestapp/shared_prefs/MasSharedPref_Sensitive_Data.xml
+adb shell su -c 'cat /data/data/org.owasp.mastestapp/shared_prefs/MasSharedPref_Sensitive_Data.xml'
 ```
 
 Which returns:
 
 {{ MasSharedPref_Sensitive_Data.xml }}
 
-The actual values are not visible in plain text, confirming that encryption is applied.
+The file contains the same encrypted keys and values as the `EditorImpl` calls in the output. An attacker who only gets a copy of this file can't read the secrets, because the key that protects them is stored in the Android KeyStore.

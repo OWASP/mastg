@@ -1,11 +1,10 @@
 #!/bin/bash
 
-jq -r -s '
-  flatten
-  | .[]
+jq -r '
+  .[]
   | select(
       .method=="setBlockModes"
-      and any(.inputParameters[]?.value[]?; . == "ECB")
+      and any(.argsIn[]?.value[]?; . == "ECB")
     )
-  | "Class: \(.class), Method: \(.method), Block modes: \([.inputParameters[]?.value[]?] | join(", "))"
+  | "Class: \(.javaClass), Method: \(.method), Block modes: \([.argsIn[]?.value[]?] | join(", "))"
 ' output.json > evaluation.txt

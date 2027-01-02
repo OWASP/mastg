@@ -1,0 +1,10 @@
+metadata:
+  id: MASTG-DEMO-0081
+  name: Sensitive User Data Sent to Firebase Analytics with Frida
+  platform: Android
+
+hookCollections:
+  # Docs: https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics#logEvent(java.lang.String,android.os.Bundle)
+  - javaClass: com.google.firebase.analytics.FirebaseAnalytics
+    hooks:
+      - logEvent

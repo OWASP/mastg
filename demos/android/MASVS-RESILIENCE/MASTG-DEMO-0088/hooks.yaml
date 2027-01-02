@@ -1,0 +1,42 @@
+metadata:
+  id: MASTG-DEMO-0088
+  name: Runtime Detection of Root Detection Mechanisms
+  platform: Android
+
+settings:
+  javaStackTrace: true
+  maxStackFrames: 2
+  callerFilter: { startsWith: org.owasp.mastestapp.MastgTest. }
+
+hookCollections:
+  # Docs: https://developer.android.com/reference/java/io/File#File(java.lang.String)
+  - javaClass: java.io.File
+    hooks:
+      - method: $init
+        params:
+          - [java.lang.String, pathname]
+
+  # Docs: https://developer.android.com/reference/java/lang/Runtime#exec(java.lang.String[])
+  - javaClass: java.lang.Runtime
+    hooks:
+      - method: exec
+        params:
+          - ["java.lang.String[]", cmdarray]
+
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager#getPackageInfo(java.lang.String,%20int)
+  - javaClass: android.content.pm.PackageManager
+    hooks:
+      # One overload: getPackageInfo(String packageName, int flags)
+      - method: getPackageInfo
+        params:
+          - type: java.lang.String
+            name: packageName
+          - type: int
+            name: flags
+            settings:
+              decoder:
+                bitmask:
+                  # Valid flags: https://developer.android.com/reference/android/content/pm/PackageManager.PackageInfoFlags#of(long)
+                  names:
+                    ["GET_*S", GET_META_DATA, GET_INSTRUMENTATION,
+                     MATCH_SYSTEM_ONLY, MATCH_APEX, MATCH_DIRECT_BOOT_AWARE, MATCH_DIRECT_BOOT_UNAWARE]
