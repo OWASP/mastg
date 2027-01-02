@@ -51,3 +51,7 @@ frooky -U -f com.example.app --minimal --format json hooks.yaml
 Add `-e` to also print the events to the terminal while the app is running. After changing a hook file, press `r` to reload it without restarting the app, or use `-w` (`--watch`) to watch the hook files and reload them automatically when they change.
 
 Refer to the [official documentation](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/README.md) for more details on command-line options and hook files.
+
+!!! tip "Writing your own hook files"
+    - Use the hook files of the [MASTG demos](https://mas.owasp.org/MASTG/demos/) as a starting point. They follow the [MASTG guide for frooky hook files](https://github.com/OWASP/mastg/blob/master/.github/instructions/mastg-frooky-hooks.instructions.md).
+    - Use the [frooky examples](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/examples/README.md) for more complex hooks.

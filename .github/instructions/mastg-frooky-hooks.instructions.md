@@ -3,42 +3,44 @@ name: 'Writing MASTG frooky Hook Files'
 applyTo: 'demos/**/hooks*.yaml'
 ---
 
-This guide defines how to write and use frooky hook files in MASTG demos. frooky (@MASTG-TOOL-0145) is a Frida-based dynamic analysis tool that uses YAML-based hook files, providing a declarative approach to method interception without writing custom Frida scripts.
+This guide defines how to write and use frooky hook files in [MASTG demos](mastg-demo.instructions.md). frooky (@MASTG-TOOL-0145) is a Frida-based dynamic analysis tool that uses YAML-based hook files, providing a declarative approach to method interception without writing custom Frida scripts.
 
-## Version Requirements
-
-- Python 3.12 or later
-- frooky 0.14.0rc2 or later, installed as described in @MASTG-TOOL-0145
-- Frida server 17.32.3 or later running on the target device
+!!! tip "Writing your own hook files"
+    This guide is only about MASTG demos. To write hook files for other purposes, such as testing your own app, see the [Best Practices](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/best-practices.md) in the frooky documentation. They also cover what matters less in a demo, such as how to keep the app fast and stable.
 
 ## Location and naming
 
 - Place hook files inside the demo folder and name them `hooks.yaml`.
-- If multiple hook files are needed, use specific names (for example, `hooks_ssl.yaml`, `hooks_keystore.yaml`) and document which to run in the demo Steps and `run.sh`.
+- Prefer one hook file per weakness that the demo demonstrates, so that readers can understand it by reading one compact file.
+- If a demo has several hook files, name them after what they show (for example, `hooks_ssl.yaml`, `hooks_keystore.yaml`) and document which to run in the demo Steps and `run.sh`.
 - Write one hook file per platform. frooky rejects a file with hooks for both Android and iOS.
 
 Example: `demos/android/MASVS-CRYPTO/MASTG-DEMO-0058/hooks.yaml`
 
 ## Runtime and invocation
 
-Typical spawn usage in `run.sh`:
+[Validate](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#validation-and-autocompletion) the hook file before you run it. This doesn't need a device or app:
+
+```bash
+frooky --validate hooks.yaml
+```
+
+Then run frooky with this command in `run.sh`:
 
 ```bash
 #!/bin/bash
 frooky -U -f org.owasp.mastestapp --minimal --format json hooks.yaml
 ```
 
-- `--minimal` writes only the essential fields of each event: the hooked method, the `objectId` and `objectClass` of its object, its arguments, return value, exception, and stack trace. Events with the same `objectId` are about the same object. A value such as `com.example.Session@75da55a` ends with the same ID.
-- `javaClass` is the class or interface from the hook file. `objectClass` is the actual class of the object, and only there if it is another one. For example, a hook on `android.content.SharedPreferences.Editor` has the `objectClass` `android.app.SharedPreferencesImpl.EditorImpl`.
-- `--format json` writes one readable JSON array to `output.json` instead of one event per line to `output.ndjson`.
+- On iOS, the app ID is `org.owasp.mastestapp.MASTestApp-iOS`.
+- [`--minimal`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/output.md#minimal-output) writes only the essential fields of each event, such as the hooked method, its arguments, and its return value.
+- [`--format json`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/output.md#json-output) writes one readable JSON array to `output.json`.
 
 For all options, see [Command Line](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/cli.md) in the frooky documentation.
 
-## Hook file format
+## Hook file structure
 
-Hook files are YAML files that declare which methods and native functions to hook.
-
-This example shows three ways to hook a method or function. Each one gives frooky more information than the one before. Use the simplest one that produces the output the demo needs.
+Hook files are YAML files that declare which methods and native functions to hook. This is their basic structure:
 
 ```yaml
 metadata:
@@ -46,206 +48,242 @@ metadata:
   name: Title of the Demo
   platform: Android
 
+# Global settings: apply to all hooks in this file, unless a closer setting overrides them
+settings:
+  callerFilter: { startsWith: org.owasp.mastestapp. } # On iOS: { startsWith: MASTestApp }
+
 hookCollections:
-  # 1. Only the name: hooks all overloads of a method, or a native function that frooky knows
-  - javaClass: android.content.SharedPreferences.Editor
-    hooks:
-      - putString
-
-  # 2. With parameters: hooks one overload and names its arguments in the output
-  - javaClass: java.io.File
-    settings:
-      callerFilter: { startsWith: org.owasp.mastestapp. }
-    hooks:
-      - method: $init
-        params:
-          - [java.lang.String, pathname]
-
-  # 3. With parameter settings: shows the name of the constant instead of its number
-  - javaClass: android.webkit.WebSettings
-    hooks:
-      - method: setMixedContentMode
-        params:
-          - [int, mode, { decoder: { constant: { names: "MIXED_CONTENT_*" } } }]
+  # Java, native, Objective-C, or Swift hooks
 ```
 
-Set `id` to the demo ID and `name` to the demo title. For all keys, settings, decoders, and filters, see [Hook Files](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md) in the frooky documentation. [Known Functions](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/known-functions.md) lists the native functions that only need a name.
+In [`metadata`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#metadata), set `id` to the demo ID and `name` to the demo title. `hookCollections` contains the hooks, grouped by the class or native library that they belong to. [Hook formatting](#hook-formatting) shows how to write them.
 
-frooky's Swift hooks are a preview. Prefer hooking an Objective-C API if it answers the same question. You can also hook a Swift class that extends `NSObject` as an [Objective-C class](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#swift-classes), but this misses the calls that Swift code makes directly, unless the method is `@objc dynamic`.
+For all keys, settings, decoders, and filters, see [Hook Files](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md) in the frooky documentation.
 
-## Formatting
+## Hook formatting
 
-Write all hook files in the same way, so that they are easy to read and compare:
+Readers should see at a glance which overload a hook records, what its signature is, and which settings and decoders it has. Write all hooks in the following forms. Use the simplest one that produces the output the demo needs.
 
-- Put a `# Docs: <url>` comment directly above each hook collection that hooks a public API, so that readers can check the signatures. Link the method if the collection hooks only one overload, and the class otherwise. The app's own classes don't need one. The examples in this guide leave it out to stay short.
-- Write settings in block style, with one key per line. Use the inline form `{ key: value }` only for a single setting that isn't nested (for example, `returns: { decoder: hex }`).
-- Put each parameter on its own line, also if there is only one. The settings of a parameter stay inline.
-- If a parameter is too long for one line (for example, because of a long list), use the long form with `type`, `name`, and `settings` for all parameters of the hook. Put the signature of the overload in a comment above the hook, and break the list by groups of entries. Don't start a list inside another one (`- - int`), because its entries look like separate parameters.
+Each entry below `hookCollections` is a [hook collection](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#hookcollections). It starts with a class (`javaClass`, `objcClass`, or `swiftType`) or a native library (`module`), followed by its `hooks`.
 
-    ```yaml
-    - javaClass: android.content.pm.PackageManager
-      hooks:
-        # One overload: getPackageInfo(String packageName, int flags)
-        - method: getPackageInfo
-          params:
-            - type: java.lang.String
-              name: packageName
-            - type: int
-              name: flags
-              settings:
-                decoder:
-                  bitmask:
-                    names:
-                      ["GET_*S", GET_META_DATA, GET_INSTRUMENTATION,
-                       MATCH_SYSTEM_ONLY, MATCH_APEX, MATCH_DIRECT_BOOT_AWARE, MATCH_DIRECT_BOOT_UNAWARE]
-    ```
+### Simple hook
 
-- Don't put spaces inside square brackets (for example, `[int, opmode]`).
-- Use quotes only where YAML needs them (for example, `"byte[]"`, `"*_MODE"`, or a selector that starts with `-`).
+Write only the name of the method or function. Prefer this form if it doesn't record additional events, such as calls of overloads that the demo doesn't need. For Java and Objective-C methods, the output then has no parameter names.
+
+```yaml
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/cryptokit/insecure/md5/finalize()
+  - swiftType: CryptoKit.Insecure.MD5
+    hooks:
+      - finalize
+```
+
+This form also works for native functions that frooky knows. See [Known Functions](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/known-functions.md).
+
+### One overload
+
+If a simple hook would record additional events, hook only the overload that the demo needs: write its signature below [`params`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#parameters-and-return-values), with one line per parameter: `[type, name]`. Always add the names, as the output shows them next to the values.
+
+```yaml
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager#getPackageInfo(java.lang.String,%20int)
+  - javaClass: android.content.pm.PackageManager
+    hooks:
+      - method: getPackageInfo
+        params:
+          - [String, packageName]
+          - [int, flags]
+```
+
+- Copy names and types from the official documentation. frooky doesn't notice a wrong C type and shows a wrong value.
+- Write [Java types](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#java-types) without the package (`String`), unless frooky warns that several overloads fit. Don't use Frida's types (`[B`) or `--frida-types`.
+- Write `$init` as the method to hook a Java constructor.
+- If the method has other overloads, put the signature in a comment, and check if the app calls the others too.
+- In [Swift](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#swift-types), the argument labels usually select the overload: `init(base64Encoded:options:)`. Add `params` only if they aren't enough.
+
+C functions and Objective-C methods have no overloads. Only write their parameters, in the same way, if one of them needs a setting or decoder. A [C function](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#c-functions) that frooky doesn't know always needs them, and the type of its return value in `returns`. Otherwise, the output only shows that it was called.
+
+### Settings
+
+Write the [settings](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#all-settings) of a parameter in braces after its type and name: `[type, name, { settings }]`. In this Objective-C example, `bytes` is a pointer, which doesn't say how much data it points to. With [`slice`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/settings.md#slice-decode-only-the-part-with-the-data), the output shows as many bytes as the parameter `length` says.
+
+```yaml
+hookCollections:
+  # Docs: https://developer.apple.com/documentation/foundation/nsdata/datawithbytes:length:
+  - objcClass: NSData
+    hooks:
+      - method: "+dataWithBytes:length:"
+        params:
+          - [const void *, bytes, { slice: { length: length } }]
+          - [NSUInteger, length]
+```
+
+- Write the settings of a parameter, a return value, or a type in `types` inline (for example, `returns: { decoder: hex }`). Write all other settings in block style, with one setting per line.
+- Set a setting once, at the highest level it applies to (hook file, hook collection, hook, or parameter), and override it only for exceptions. The [closest level wins](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#settings-precedence).
+- In a file with Java and native hooks, set the [`callerFilter`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/event-filters.md#filter-by-caller) for each hook collection. Java hooks compare the methods on the call stack, and all other hooks the name of the library or app that calls directly.
+
+### Named decoder
+
+A [named decoder](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#overview) defines how a value is shown in the output. In this native example, `u` points to the passphrase of a private key. By default, frooky only shows the address of a `void *`. With [`string`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#string-decode-bytes-as-text), the output shows the text. By default, `string` reads a pointer as a NUL-terminated C string. If the text has no NUL byte at its end, add a `slice` with its `length` as seen in the example above.
+
+```yaml
+hookCollections:
+  # Docs: https://docs.openssl.org/master/man3/PEM_read_bio_PrivateKey/
+  - module: libcrypto.so
+    hooks:
+      - symbol: PEM_read_bio_PrivateKey
+        params:
+          - [BIO *, bp]
+          - [EVP_PKEY **, x]
+          - [pem_password_cb *, cb]
+          - [void *, u, { decoder: string }]
+        returns: EVP_PKEY *
+```
+
+### Long settings
+
+If the settings of a parameter are too long for one line, such as the constants of a [`bitmask`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#constant-and-bitmask-decode-named-constants), break the line inside the braces, so that the type and name stay together.
+
+```yaml
+hookCollections:
+  # Docs: https://developer.android.com/reference/android/content/pm/PackageManager#getPackageInfo(java.lang.String,%20int)
+  - javaClass: android.content.pm.PackageManager
+    hooks:
+      - method: getPackageInfo
+        params:
+          - [String, packageName]
+          - [int, flags, { decoder: { bitmask: { names: [
+              GET_*S, GET_META_DATA, GET_INSTRUMENTATION,
+              MATCH_SYSTEM_ONLY, MATCH_APEX, MATCH_DIRECT_BOOT_AWARE, MATCH_DIRECT_BOOT_UNAWARE
+            ] } } }]
+```
+
+### Comments, quotes, and empty lines
+
+- Put a `# Docs: <url>` comment directly above each hook collection that hooks a public API, so that readers can check the signatures. Link the method if you hook only one overload, and the class otherwise.
+- Only add other comments if a hook or setting is really unclear without them (for example, why a filter skips certain keys). Don't describe what the YAML or the demo text already says, such as which calls a `callerFilter` matches.
+- Use quotes only where YAML needs them (for example, `"byte[]"`, `"*_MODE"`, or a selector that ends with `:`).
 - Separate top-level keys and hook collections with an empty line.
-- Set a setting once, at the highest level it applies to (hook file, hook collection, hook, or parameter), and override it only for exceptions. The closest level wins.
-- Only add a comment if a hook or setting is really unclear without it (for example, why a filter skips certain keys). Don't describe what the YAML or the demo text already says, such as which calls a `callerFilter` matches.
 
 ## Output format
 
-With the options above, frooky writes one JSON array with all events to `output.json`:
+With the command above, frooky writes one JSON array with all events to `output.json`. In this example, an app encrypts the text `We ❤️ MAS`:
 
 ```json
 [
   {
-    "javaClass": "org.owasp.mastestapp.MastgTest",
-    "method": "receiveString",
-    "objectId": "c437358",
-    "argsIn": [{ "type": "java.lang.String", "name": "receivedString", "value": "Hello" }],
-    "returnValue": { "type": "java.lang.String", "value": "Hello" }
+    "javaClass": "javax.crypto.Cipher",
+    "method": "doFinal",
+    "objectId": "4c8c346",
+    "argsIn": [
+      { "type": "byte[]", "name": "input", "value": "We ❤️ MAS" },
+      { "type": "int", "name": "inputOffset", "value": 0 },
+      { "type": "int", "name": "inputLen", "value": 13 }
+    ],
+    "argsOut": [
+      { "type": "byte[]", "name": "output", "value": "0x47b868aac7303c240987090f1fd2b680" }
+    ],
+    "returnValue": { "type": "int", "value": 16 }
   }
 ]
 ```
 
-Scripts that process the output (for example, `evaluate.sh`) must read it as an array, such as `jq '.[].method' output.json`. Without `--format json`, frooky writes JSON Lines (NDJSON) to `output.ndjson`. Without `--minimal`, the file also contains records about the session, so select the events with `select(.type == "call")`. For all fields of an event, see [Output Format](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/output.md).
+| Field | Shows |
+| --- | --- |
+| `javaClass`, `method` | What was called. Other hooks have `objcClass`, `swiftType`, or `module` and `symbol`. |
+| [`objectId`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/output.md#objectid) | The object that the method was called on. Events with the same ID belong together, such as the `init` and `doFinal` calls of a `Cipher`. Static methods have none: set `returns: { objectId: true }` on `getInstance` to link it to them. |
+| `argsIn` | The arguments when the method was called, here the plaintext. |
+| `argsOut` | The arguments that the method wrote its result into, here the ciphertext. Set [`direction: out`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/settings.md#direction-declare-the-time-of-decoding) on these parameters. |
+| `returnValue` | What the method returned, here the number of encrypted bytes. |
+
+Scripts that process the output (for example, `evaluate.sh`) must read it as an array, such as `jq '.[].method' output.json`. For all fields of an event, see [Output Format](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/output.md).
 
 ## Best practices
 
-These rules are about MASTG demos. For general advice, such as how to keep the app fast and stable, see [Best Practices](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/best-practices.md) in the frooky documentation.
+A MASTG demo demonstrates one weakness in a sample application. Its hook file and output must be simple, clear, and free of noise, so that readers understand the weakness at a glance. This is more important than covering every case, unlike in hook files for general use or for vulnerability scanners.
 
-How to choose the hooks:
+### Demonstrate one weakness
 
-- Start from the question that the demo must answer (for example, "does the app encrypt with AES in ECB mode?"), and hook the fewest methods that answer it.
-- Write hooks that also work for other apps, not only for the sample. Name all constants that are valid for a parameter, and don't fit limits such as `maxLength` to the values in the sample. Only filters for the code of the app, such as a `callerFilter`, may be specific to it.
-- Look up the exact class, method, and parameter types in the official documentation. A wrong name or type matches nothing.
-- Hook where the value is readable: the method that receives the plaintext, key, or path, not a lower-level one that only sees bytes.
-- Hook public [interfaces, protocols, and `abstract` classes](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#interfaces-and-abstract-classes) instead of private implementation classes. frooky automatically hooks all classes that implement or extend them. Add [`includeSubclasses: true`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#includesubclasses) when hooking a method of a non-abstract class that subclasses override.
+Start from the question that the demo must answer (for example, "does the app encrypt with AES in ECB mode?"), and hook the fewest methods that answer it.
+
+### Hook the right class
+
+- Hook public APIs, so that the hooks also work for other apps. Only filters may be specific to the sample.
+- Hook [interfaces, protocols, and `abstract` classes](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#interfaces-and-abstract-classes), not the private classes that implement them. frooky finds those automatically.
+- Add [`includeSubclasses: true`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#includesubclasses) for a method that the app overrides in a subclass, or if a hook on an iOS class such as `UIPasteboard` records nothing.
+- On iOS, use `objcClass`, also if the app is written in Swift: `UserDefaults` is `NSUserDefaults`. Only use [`swiftType`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-declaration.md#swift-hooks-preview) for APIs that exist only in Swift, such as CryptoKit.
 
     ```yaml
-    # An interface: frooky hooks every implementation automatically
+    # Docs: https://developer.android.com/reference/javax/net/ssl/HostnameVerifier#verify(java.lang.String,%20javax.net.ssl.SSLSession)
     - javaClass: javax.net.ssl.HostnameVerifier
       hooks:
-        - method: verify
-          params:
-            - [java.lang.String, hostname]
-            - [javax.net.ssl.SSLSession, session]
+        - verify
 
-    # A method that subclasses override: includeSubclasses hooks the app's version
+    # Docs: https://developer.android.com/reference/android/webkit/WebViewClient#onReceivedSslError(android.webkit.WebView,%20android.webkit.SslErrorHandler,%20android.net.http.SslError)
     - javaClass: android.webkit.WebViewClient
       includeSubclasses: true
       hooks:
         - onReceivedSslError
     ```
 
-- Use only the method name if the method has no overloads and its values are self-explanatory, or if you want to hook all overloads. Add `params` to select one overload, to add parameter names to the output, or if a parameter needs a setting such as a decoder or filter. As `params` selects a single overload, check that you don't miss other overloads that the app may call.
-- If overloads call each other, hooking all of them records the same call several times. Hook only the one that the others call, and say so in a comment.
+### Make the values readable
 
-Keep the output readable and free of noise:
-
-- Decode [integer constants with `constant` and combined flags with `bitmask`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#constant-and-bitmask-decode-named-constants) instead of leaving raw numbers in the output. Add `class` if another class declares the constants. Choose the constants of the parameter with `names`, which takes a name, a pattern, or a list of them: if [several of them have the same value](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#java-hooks-constants-with-the-same-value), frooky logs a warning and shows the number. To find the valid constants, look for "Value is one of" (`constant`) or "Value is either 0 or a combination of" (`bitmask`) in the official documentation of the parameter.
+- Hook where the value is readable: the method that receives the plaintext, key, or path, not a lower-level one that only sees bytes.
+- Add a decoder only if the [default output](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/README.md#how-frooky-chooses-a-decoder) isn't sufficient.
+- Show the [names of constants](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#constant-and-bitmask-decode-named-constants) instead of numbers. Use `constant` if the official documentation says "Value is one of", and `bitmask` if it says "Value is either 0 or a combination of". Select the constants with `names`, and add `class` if another class declares them.
 
     ```yaml
+    # Docs: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#Builder(java.lang.String,%20int)
     - javaClass: android.security.keystore.KeyGenParameterSpec.Builder
       hooks:
         - method: $init
           params:
-            - [java.lang.String, keystoreAlias]
-            - [int, purposes, { decoder: { bitmask: { class: android.security.keystore.KeyProperties, names: "PURPOSE_*" } } }]
+            - [String, keystoreAlias]
+            - [int, purposes, { decoder: { bitmask: { class: android.security.keystore.KeyProperties, names: PURPOSE_* } } }]
     ```
 
-- Add a decoder only if the default output isn't sufficient. An object that frooky doesn't know is shown by its own text, such as its `toString()`, or else only by its class and ID (for example, `com.example.Session@75da55a`). If the demo needs its content, declare the class once in [`types`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/README.md#types-decode-all-values-of-a-type), and use [`call`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#call-call-methods-of-an-object) to show what its getters return, or [`fields`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#fields-choose-the-fields-to-decode) to show its fields. An entry in `types` applies to every value of that class in the same hook file, while a `decoder` on a parameter or return value applies only to that value. Neither `types` nor `settings` affects other hook files in the same run. See [Settings Precedence](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/hook-files.md#settings-precedence).
+- If the output shows an object only by its class and ID (for example, `com.example.Session@75da55a`), use [`call`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/named-decoders.md#call-call-methods-of-an-object) to show what its getters return. Declare it once in [`types`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/README.md#types-decode-all-values-of-a-type) for all values of this class.
 
     ```yaml
     types:
-      javax.net.ssl.SSLSession: { decoder: { call: [getProtocol, getCipherSuite] } }
+      SSLSession: { decoder: { call: [getProtocol, getCipherSuite] } }
 
     hookCollections:
+      # Docs: https://developer.android.com/reference/javax/net/ssl/HostnameVerifier#verify(java.lang.String,%20javax.net.ssl.SSLSession)
       - javaClass: javax.net.ssl.HostnameVerifier
         hooks:
           - verify
     ```
 
-- Declare the types of a native library in `types` if frooky doesn't know them: its [own names for basic types](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/README.md#types-decode-all-values-of-a-type), and its [structs](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/native.md#structs).
-- Use [filters](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/event-filters.md#overview): `argFilter` or `returnFilter` to capture only certain values, and `callerFilter` to exclude calls that don't originate from the code relevant to the demo. Run once without the filter and compare the events, because dropped calls leave no trace in the output.
+### Minimize noise in the output
+
+- Use [filters](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/event-filters.md#overview) to record only the calls that matter: `callerFilter` for calls from certain code, `argFilter` for certain arguments, and `returnFilter` in `returns` for certain return values. Run once without the filter to see what it drops.
+- End a package in a `callerFilter` with a dot. Without it, `org.owasp.mastestapp` also matches `org.owasp.mastestapp2`.
 
     ```yaml
+    # Docs: https://developer.android.com/reference/java/io/File#File(java.lang.String)
     - javaClass: java.io.File
       settings:
         callerFilter: { startsWith: org.owasp.mastestapp. }
       hooks:
         - method: $init
           params:
-            - [java.lang.String, pathname, { argFilter: { matches: "/su$" } }]
+            - [String, pathname, { argFilter: { matches: /su$ } }]
     ```
 
-- Enable [stack traces](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/stack-traces.md) (`javaStackTrace` or `nativeStackTrace`) only when the demo needs to tell several callers apart or show the line of a call, and keep `maxStackFrames` low. To verify that the calls come from a known method or class, use `callerFilter` instead.
-
-    ```yaml
-    - module: libc.so
-      settings:
-        nativeStackTrace: true # Shows which library resolves the host name
-        javaStackTrace: true # Shows which Java method called into the library
-        maxStackFrames: 2
-      hooks:
-        - getaddrinfo
-    ```
-
+- Don't record the same call twice, such as with `- init` next to an `init` with `params`. If overloads call each other, hook only the one that the others call, and say so in a comment.
+- Record a [stack trace](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/stack-traces.md) (`javaStackTrace`, or `nativeStackTrace` on iOS) only if the demo must show where a call comes from, and keep `maxStackFrames` low. To only record calls from certain code, use `callerFilter`.
 - Lower [`maxLength` or `maxItems`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/decoders/settings.md#maxitems-maxlength-and-maxdepth-limit-large-and-nested-values) if the start of a large value is sufficient.
 
-Change values only if the demo must show how the app reacts to them:
+### Check the output
 
-- Use [`set`](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/set-values.md) to replace an argument or a return value with a fixed one, such as a number, boolean, or string. The original method still runs. Use a Frida script for anything beyond a fixed value.
-
-    ```yaml
-    # A return value: the app believes that the device has a secure lock screen
-    - javaClass: android.app.KeyguardManager
-      hooks:
-        - method: isDeviceSecure
-          returns: { set: true }
-
-    # An argument: WebView debugging stays enabled
-    - javaClass: android.webkit.WebView
-      hooks:
-        - method: setWebContentsDebuggingEnabled
-          params:
-            - [boolean, enabled, { set: true }]
-    ```
-
-- Use `originalValue` in the output to see what frooky changed. It contains the value before the change, and `value` contains what the app or the method received instead. Values that frooky didn't change have no `originalValue`.
-
-    ```json
-    "returnValue": { "type": "boolean", "originalValue": false, "value": true }
-    ```
-
-- Record the calls without `set` first, and add an `argFilter` or `callerFilter` if only some calls should change. A wrong value can crash the app.
-
-Check the result:
-
-- Validate the hook file with `frooky --validate hooks.yaml`. This doesn't need a device or app.
-- Run the demo and check that frooky reports no hook as `not found`, `waiting`, or `skipped`, and logs no warnings. Missing events only prove that the app doesn't call a method if its hook was installed.
-- Check that every event in `output.json` helps to answer the question, and that no relevant call is missing. Record `output.json` again after changing hooks, decoders, or filters.
+- Check that every event in `output.json` helps to answer the question of the demo, and that no relevant call is missing.
+- Record `output.json` again after every change to the hook file.
 - Reference the output in the demo's **Observation** section (for example, as `{{ output.json }}`).
 
 ## Troubleshooting
 
-- Ensure Frida server is running on the target device before executing frooky.
-- Use `-f` for spawn mode when early instrumentation is needed.
-- Use `-n` for attach mode when the app is already running.
+- Ensure Frida server is running on the target device before executing frooky. It should have the Frida version that `frooky --version` shows, see [Requirements](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/android.md#requirements).
 - Use `-e` to print the captured events to the terminal, and `-vv` to show debug logs.
 - Check that the class names, method names, and parameter types in `hooks.yaml` match the target app's actual implementation. frooky reports a hook as `not found` if the class has no such method or overload, as `waiting` if the class isn't loaded yet or its name is wrong, and as `skipped` if it can't install the hook. See [If Nothing Is Recorded](https://github.com/frooky-org/frooky/blob/v0.14.0rc2/docs/cli.md#if-nothing-is-recorded).
 - If frooky rejects the hook file or an option such as `--minimal`, check that `frooky --version` reports 0.14.0rc2 or later, and run `frooky --validate hooks.yaml` to see which key is invalid.

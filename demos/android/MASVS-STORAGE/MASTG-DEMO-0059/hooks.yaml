@@ -16,6 +16,7 @@ hookCollections:
   # Docs: https://developer.android.com/reference/javax/crypto/Cipher#doFinal(byte[])
   - javaClass: javax.crypto.Cipher
     hooks:
+      # One overload: doFinal(byte[] input)
       - method: doFinal
         params:
           - ["byte[]", input]
@@ -23,6 +24,7 @@ hookCollections:
   # Docs: https://developer.android.com/reference/android/util/Base64#encodeToString(byte[],%20int)
   - javaClass: android.util.Base64
     hooks:
+      # One overload: encodeToString(byte[] input, int flags)
       - method: encodeToString
         params:
           - ["byte[]", input]

@@ -10,6 +10,6 @@ hookCollections:
       - method: putString
         params:
           # Skip the Tink keysets written when EncryptedSharedPreferences is created
-          - [java.lang.String, key, { argFilter: { not: { startsWith: __androidx_security_crypto_ } } }]
-          - [java.lang.String, value]
+          - [String, key, { argFilter: { not: { startsWith: __androidx_security_crypto_ } } }]
+          - [String, value]
       - putStringSet
